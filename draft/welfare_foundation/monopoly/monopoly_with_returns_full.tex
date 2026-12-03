@@ -1,0 +1,1836 @@
+\documentclass[11pt]{article}
+
+\usepackage{amsmath,amssymb}
+\usepackage{amsthm}
+\usepackage{array}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\usepackage[round,authoryear]{natbib}
+
+\newtheorem{result}{Result}
+\newtheorem{corollary}{Corollary}
+
+\title{Pass-Through, Welfare, and Tax Design under Product Returns\\
+  in Monopoly (Full Reference Notes)}
+\author{Draft notes}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+These notes extend the competitive product-returns model of the companion
+note on perfect competition to a single-price monopolist.
+Section~\ref{sec:wf-recap} reviews the monopoly benchmark of
+\citet{weyl2013pass} without returns. Section~\ref{sec:mono-model} recalls
+the shared return notation, sets up the monopolist's problem, and
+establishes when monopoly dominates perfect competition.
+Sections~\ref{sec:mono-pt} and \ref{sec:mono-cs} derive pass-through,
+observable comparative statics, and cross-shock reciprocity.
+Sections~\ref{sec:mono-incidence} to \ref{sec:mono-summary} analyze local
+incidence, physical incidence neutrality, social surplus, revenue-neutral
+platform tax design, efficiency margins, global incidence, and summary
+comparisons.
+
+%=============================================================================
+\section{Benchmark without returns}
+\label{sec:wf-recap}
+%=============================================================================
+
+A single-price monopolist without returns faces twice continuously
+differentiable demand $Q=D(p)$ with $D'(p)<0$ and inverse demand $p(Q)$ with
+$p'(Q)=1/D'(p)<0$, satisfying tail integrability $\int_p^\infty D(x)\,dx<\infty$.
+Producing $Q$ units costs $C(Q)+cQ$, where $C(0)\geq 0$, $c$ is a unit
+production-cost shifter, and marginal production cost
+$mc(Q)\equiv C'(Q)+c>0$ is continuously differentiable and non-decreasing
+($mc'(Q)\geq 0$). The seller also pays a unit tax $t\geq 0$ on every sale,
+so profit as a function of output $Q$ is
+\[
+  \pi(Q;c,t) = \bigl[p(Q)-t\bigr]Q - C(Q) - cQ.
+\]
+If instead buyers remitted the unit tax $t$, their willingness to pay to the
+seller for quantity $Q$ would be $p(Q)-t$, generating the identical profit
+function. Physical tax incidence is therefore irrelevant without returns
+(Monopoly Principle~1 of \citealp{weyl2013pass}), and a one-dollar rise in
+production cost $c$ is identical to a one-dollar rise in the tax $t$.
+
+\subsection{Marginal consumer surplus and marginal revenue}
+
+Consumer surplus at list price $p$ is $CS(p)=\int_p^\infty D(x)\,dx$, so
+$CS'(p)=-Q$. Expressing consumer surplus as a function of quantity $Q$ gives
+\[
+  \frac{dCS}{dQ} = CS'(p)\,p'(Q) = -p'(Q)\,Q > 0.
+\]
+\citet{weyl2013pass} call this quantity marginal consumer surplus,
+\[
+  ms(Q) \equiv -p'(Q)\,Q = -\frac{D(p)}{D'(p)} > 0.
+\]
+To sell one extra unit, the monopolist must cut the price by $-p'(Q)>0$ not
+only for the marginal buyer, but also for all $Q$ existing buyers. That
+price cut transfers $-p'(Q)\,Q=ms(Q)$ dollars from the monopolist to
+existing buyers. Gross marginal revenue is therefore the price on the extra
+unit minus this inframarginal giveaway,
+\begin{equation}
+  MR_{\text{gross}}(Q)
+  \equiv
+  \frac{d}{dQ}\bigl[p(Q)\,Q\bigr]
+  =
+  p(Q) + p'(Q)\,Q
+  =
+  p(Q) - ms(Q).
+  \label{eq:wf-mr}
+\end{equation}
+At an interior optimum ($Q>0$), the monopolist equates net marginal revenue
+to marginal cost,
+\begin{equation}
+  MR_{\text{gross}}(Q) - t = mc(Q),
+  \label{eq:wf-foc}
+\end{equation}
+and the strict second-order condition requires
+$MR_{\text{gross}}'(Q)-mc'(Q)<0$.
+
+\subsection{Deriving the monopoly pass-through formula}
+
+Differentiating \eqref{eq:wf-foc} with respect to production cost $c$ (or
+the tax $t$) yields
+\[
+  \bigl[MR_{\text{gross}}'(Q) - mc'(Q)\bigr]\frac{dQ}{dc} = 1
+  \quad\Longrightarrow\quad
+  \frac{dQ}{dc} = \frac{1}{MR_{\text{gross}}'(Q) - mc'(Q)} < 0.
+\]
+Because $MR_{\text{gross}}'(Q)-mc'(Q)<0$ at a profit maximum, higher cost
+always reduces output. Pass-through $\rho\equiv dp/dc$ translates this
+quantity cut into a price increase along the demand curve,
+\begin{equation}
+  \rho
+  =
+  p'(Q)\,\frac{dQ}{dc}
+  =
+  \frac{p'(Q)}{MR_{\text{gross}}'(Q) - mc'(Q)}
+  =
+  \frac{1}{\dfrac{MR_{\text{gross}}'(Q)}{p'(Q)} - \dfrac{mc'(Q)}{p'(Q)}}
+  > 0.
+  \label{eq:wf-rho-raw}
+\end{equation}
+Since $p'(Q)<0$ and $dQ/dc<0$, monopoly pass-through without returns is
+always strictly positive.
+
+To write \eqref{eq:wf-rho-raw} in elasticity form, we unpack each term in
+the denominator. Differentiating \eqref{eq:wf-mr} gives
+$MR_{\text{gross}}'(Q)=p'(Q)-ms'(Q)$. Dividing by $p'(Q)$ and substituting
+$p'(Q)=-ms(Q)/Q$ gives
+\[
+  \frac{MR_{\text{gross}}'(Q)}{p'(Q)}
+  =
+  1 - \frac{ms'(Q)}{p'(Q)}
+  =
+  1 + \frac{ms'(Q)\,Q}{ms(Q)}
+  \equiv
+  1 + \frac{1}{\varepsilon_{ms}},
+\]
+where we define the inverse elasticity of marginal surplus directly as
+$1/\varepsilon_{ms}\equiv ms'(Q)\,Q/ms(Q)$ so that $1/\varepsilon_{ms}=0$ is
+well defined whenever $ms'(Q)=0$. Because $(\log D)'(p)=-1/ms(D(p))$,
+differentiating with respect to $p$ using $D'(p)=-Q/ms(Q)$ gives
+\[
+  (\log D)''(p)
+  =
+  \frac{ms'(Q)}{ms(Q)^2}\,D'(p)
+  =
+  -\frac{1/\varepsilon_{ms}}{ms(Q)^2}.
+\]
+Hence $1/\varepsilon_{ms}>0$ for strictly log-concave demand (for instance,
+linear demand $D(p)=a-bp$ gives $1/\varepsilon_{ms}=1$),
+$1/\varepsilon_{ms}=0$ for log-linear demand, and $1/\varepsilon_{ms}<0$ for
+strictly log-convex demand (for instance, constant-elasticity demand
+$D(p)=p^{-\eta}$ with $\eta>1$ gives $1/\varepsilon_{ms}=-1/\eta$).
+
+On the cost side, let $\varepsilon_D(p)\equiv pD'(p)/Q<0$ be the price
+elasticity of demand, and define the inverse elasticity of marginal cost
+directly as $1/\tilde\varepsilon_S\equiv Q\,mc'(Q)/mc(Q)\geq 0$ (which
+equals zero under constant marginal cost, where we maintain the shorthand
+$A/\tilde\varepsilon_S\equiv (1/\tilde\varepsilon_S)A=0$). Using
+$1/p'(Q)=D'(p)$ and Lerner's rule $mc(Q)=p-t+p/\varepsilon_D$ from
+\eqref{eq:wf-foc}, we obtain
+\[
+  -\frac{mc'(Q)}{p'(Q)}
+  =
+  \frac{Q\,mc'(Q)}{mc(Q)}\cdot\frac{mc(Q)}{p}\cdot\left(-\frac{pD'(p)}{Q}\right)
+  =
+  \frac{1}{\tilde\varepsilon_S}\bigl[(-\varepsilon_D)(1-t/p) - 1\bigr].
+\]
+Substituting both pieces into \eqref{eq:wf-rho-raw} gives Monopoly
+Principle~4 of \citet{weyl2013pass},
+\begin{equation}
+  \rho
+  =
+  \frac{1}{1 + \dfrac{(-\varepsilon_D)(1-t/p) - 1}{\tilde\varepsilon_S} + \dfrac{1}{\varepsilon_{ms}}},
+  \label{eq:wf-rho}
+\end{equation}
+which simplifies at $t=0$ to
+$\rho = \bigl[1 + (-\varepsilon_D-1)/\tilde\varepsilon_S + 1/\varepsilon_{ms}\bigr]^{-1}$.
+Under constant marginal cost ($1/\tilde\varepsilon_S=0$),
+$\rho=1/(1+1/\varepsilon_{ms})$, which is below one for strictly log-concave
+demand (for example $\rho=1/2$ for linear demand) and above one for strictly
+log-convex demand. Upward-sloping marginal cost ($1/\tilde\varepsilon_S>0$)
+lowers marginal cost automatically as output falls, reducing the required
+price hike and lowering $\rho$.
+
+\subsection{Local incidence, welfare, and global incidence}
+
+Buyers respond only to the price hike, so $dCS/dt = CS'(p)\,\rho = -Q\rho$.
+By the envelope theorem, the monopolist's first-order profit change equals
+the direct tax bill on existing sales, $d\pi/dt = \partial\pi/\partial t = -Q$.
+Two further principles of \citet{weyl2013pass} follow directly. First, total
+private burden $-d(CS+\pi)/dt = (1+\rho)Q$ strictly exceeds mechanical tax
+revenue $Q$ by the consumer burden $Q\rho$ (Monopoly Principle~2). Second,
+the local incidence ratio equals pass-through (Monopoly Principle~3),
+\[
+  I \equiv \frac{dCS/dt}{d\pi/dt} = \frac{-Q\rho}{-Q} = \rho > 0.
+\]
+Adding tax revenue $G=tQ$ gives social surplus $V=CS+\pi+G$, with
+$dV/dt = -Q\rho + t\,dQ/dt < 0$ for all $t\geq 0$. For a finite tax increase
+from $t_0$ to $t_1$ along a smooth path of interior optima, let
+$\Delta CS\equiv CS(t_1)-CS(t_0)$ and $\Delta\pi\equiv\pi(t_1)-\pi(t_0)$.
+Integrating $dCS/dt=-Q\rho$ and $d\pi/dt=-Q$ gives Monopoly Principle~5,
+\[
+  I_{t_0}^{t_1}
+  \equiv
+  \frac{\Delta CS}{\Delta\pi}
+  =
+  \frac{\int_{t_0}^{t_1} Q(t)\,\rho(t)\,dt}{\int_{t_0}^{t_1} Q(t)\,dt},
+\]
+the quantity-weighted average of pass-through along the path.
+
+%=============================================================================
+\section{Monopoly model with product returns}
+\label{sec:mono-model}
+%=============================================================================
+
+\subsection{Shared return notation and regularity assumptions}
+
+The consumer side and per-unit return accounting follow the companion
+competitive note, supplemented by explicit regularity assumptions needed for
+monopoly comparative statics. A unit mass of consumers indexed by $i$ draw
+post-purchase match quality $u\sim G_i$, where each distribution $G_i$ has a
+continuous density on the interior of its support and finite upper first
+moment $\mathbb{E}_{u\sim G_i}[\max(u,0)]<\infty$, and incur a strictly
+positive return hassle $\kappa_i>0$. Returns carry a full refund equal to
+the list price $p$, so buyer $i$ keeps the item if $u-p\geq -\kappa_i$ and
+returns it with probability $\phi_i(p)=\Pr(u<p-\kappa_i)$, earning expected
+consumer surplus $cs_i(p)=\mathbb{E}_{u\sim G_i}[\max(u-p,-\kappa_i)]$.
+Because $\kappa_i>0$ and $\mathbb{E}_{u\sim G_i}[\max(u,0)]<\infty$,
+willingness to pay $v_i$ solving $cs_i(v_i)=0$ exists and is unique, and
+consumer $i$ buys if and only if $p\leq v_i$. Across consumers, $v_i$ has
+cumulative distribution $F$ with twice continuously differentiable gross
+demand $Q=D(p)=1-F(p)$ and strictly positive density $f(p)=-D'(p)>0$ on an
+open price support $(\underline p,\overline p)$ (with $\overline p\leq\infty$
+and $F(\overline p)=1$) where $D(p)\in(0,1)$ and
+$\int_p^{\overline p} D(x)\,dx<\infty$. On this support, inverse demand
+$p(Q)$ satisfies $p'(Q)=-1/f(p)<0$ and gross marginal surplus is
+$ms(Q)=-p'(Q)\,Q=D(p)/f(p)>0$.
+
+Let $\phi(v,p)\equiv\mathbb{E}[\phi_i(p)\mid v_i=v]$ be the conditional
+return probability at willingness to pay $v$. Buyers pool at the single list
+price $p$, generating the twice continuously differentiable aggregate return
+rate
+\[
+  r(p)
+  =
+  \frac{1}{D(p)}\int_p^{\overline p} \phi(v,p)\,dF(v).
+\]
+Because $\kappa_i>0$, any marginal buyer with $cs_i(p)=0$ must keep the item
+with strictly positive probability ($\phi_i(p)<1$), so $\phi(p,p)<1$ and
+$r(p)<1$ strictly. We maintain $r(p)>0$ on $(\underline p,\overline p)$ so
+that returns are active and $r(p)\in(0,1)$. Moreover,
+$\partial\phi(v,p)/\partial p\geq 0$. The price slope of $r(p)$ splits into
+the behavioral channel $r'_b(p)$ and the selection channel $r'_s(p)$,
+\begin{equation}
+  \begin{aligned}
+    r'(p) &= r'_b(p) + r'_s(p), \\
+    r'_b(p) &\equiv \frac{1}{D(p)}\int_p^{\overline p}\frac{\partial\phi(v,p)}{\partial p}\,dF(v) \geq 0,
+    \qquad
+    r'_s(p) = \frac{f(p)}{D(p)}\bigl(r(p)-\phi(p,p)\bigr) = \frac{r(p)-\phi(p,p)}{ms(Q)}.
+  \end{aligned}
+  \label{eq:r-prime-decomp}
+\end{equation}
+Aggregate consumer surplus under returns is the integral of individual
+expected consumer surplus $cs_i(p)$ over all purchasing consumers
+($v_i\geq p$), which satisfies $CS(p)=\int_p^{\overline p} D(x)(1-r(x))\,dx$.
+Because returned units receive a full refund, a small price increase hurts
+consumers only on kept units, yielding
+\begin{equation}
+  CS'(p) = -Q\bigl(1-r(p)\bigr),
+  \qquad
+  \frac{dCS}{dQ} = \bigl(1-r(p)\bigr)\,ms(Q).
+  \label{eq:cs-prime}
+\end{equation}
+
+On the seller side, buyers pay only the list price $p$, while all shocks
+fall on the seller. The platform levies a unit tax $t\geq 0$ on every sale
+and retains a share $\beta\in[0,1]$ on each return, refunding $(1-\beta)t$
+to the seller. Each return also incurs net handling cost $h$ (gross handling
+cost minus scrap value, unrestricted in sign). On the relevant price domain
+inside $(\underline p,\overline p)$, we maintain $0\leq t<p$ and
+$p+h-(1-\beta)t>0$, the seller's net loss when a kept sale becomes a return
+(which implies $p+h>0$). Expected net receipt per unit sold, which we call
+\emph{effective per-unit revenue} to distinguish it from monopoly marginal
+revenue (and which equals the competitive firm's effective marginal revenue
+in the companion note), is
+\begin{equation}
+  \mu(p,h,t,\beta)
+  =
+  \bigl(1-r(p)\bigr)(p-t) - r(p)(\beta t + h),
+  \label{eq:mu}
+\end{equation}
+with price slope
+\begin{equation}
+  \mu_p
+  =
+  \bigl(1-r(p)\bigr) - r'(p)\bigl[p+h-(1-\beta)t\bigr],
+  \label{eq:mu-p}
+\end{equation}
+and expected tax weight per sale
+$\theta(p,\beta)\equiv 1-r(p)+\beta r(p) = 1-(1-\beta)r(p) > 0$.
+
+\subsection{The monopolist's problem and microfounded marginal revenue}
+
+Unlike competitive sellers, the monopolist chooses list price
+$p\in(\underline p,\overline p)$ (equivalently gross output $Q=D(p)\in(0,1)$)
+and internalizes how her price moves both $D(p)$ and $r(p)$. Total
+production cost is $C(Q)+cQ$ with $C(0)\geq 0$ and twice continuously
+differentiable $C$, giving continuously differentiable marginal production
+cost $mc(Q)=C'(Q)+c>0$ and $mc'(Q)\geq 0$. Monopoly profit as a function of
+output is
+\begin{equation}
+  \pi(Q;c,h,t,\beta)
+  =
+  \mu\bigl(p(Q),h,t,\beta\bigr)\,Q - C(Q) - cQ.
+  \label{eq:mono-profit}
+\end{equation}
+When working in price space, we write
+$\tilde\pi(p;c,h,t,\beta)\equiv\pi\bigl(D(p);c,h,t,\beta\bigr)$ with
+derivative $\tilde\pi_p\equiv\partial\tilde\pi/\partial p$. Non-negative
+profit at $Q>0$ requires $\mu Q\geq C(Q)+cQ>0$, so $\mu>0$ at any active
+optimum.
+
+Define net marginal revenue $MR(Q;h,t,\beta)$ from total effective revenue
+$\mu\bigl(p(Q),h,t,\beta\bigr)\,Q$. Differentiating with respect to $Q$
+yields aggregate marginal revenue,
+\begin{equation}
+  MR(Q;h,t,\beta)
+  \equiv
+  \frac{\partial}{\partial Q}\bigl[\mu\bigl(p(Q),h,t,\beta\bigr)\,Q\bigr]
+  =
+  \mu + Q\,\mu_p\,p'(Q)
+  =
+  \mu - \mu_p\,ms(Q).
+  \label{eq:mono-MR}
+\end{equation}
+To expose the microfoundations inside $MR$, define the expected net receipt
+on the marginal buyer at $v_i=p$ as
+\begin{equation}
+  \mu_{\text{marg}}(p)
+  \equiv
+  \bigl(1-\phi(p,p)\bigr)(p-t) - \phi(p,p)(\beta t + h)
+  =
+  \mu + \bigl(r(p)-\phi(p,p)\bigr)\bigl[p+h-(1-\beta)t\bigr].
+  \label{eq:mu-marg-def}
+\end{equation}
+Substituting \eqref{eq:r-prime-decomp} and \eqref{eq:mu-p} into
+\eqref{eq:mono-MR} cancels $r(p)[p+h-(1-\beta)t]$ identically because
+$r'_s(p)\,ms(Q)=r(p)-\phi(p,p)$, yielding the microfounded marginal revenue,
+\begin{equation}
+  MR(Q;h,t,\beta)
+  =
+  \mu_{\text{marg}}(p)
+  - \bigl(1-r(p)\bigr)\,ms(Q)
+  + ms(Q)\,r'_b(p)\bigl[p+h-(1-\beta)t\bigr].
+  \label{eq:mono-MR-micro}
+\end{equation}
+
+Equation \eqref{eq:mono-MR-micro} decomposes the revenue impact of cutting
+price to sell one additional unit into three terms. First, the monopolist
+earns $\mu_{\text{marg}}(p)$ on that marginal buyer, evaluated at the
+marginal buyer's own return probability $\phi(p,p)$. Second, she transfers
+$(1-r)\,ms(Q)=dCS/dQ$ to existing buyers on their kept units, while price
+and refund changes cancel on returned units. Third, the lower price reduces
+behavioral returns among existing buyers, saving
+$ms(Q)\,r'_b(p)\bigl[p+h-(1-\beta)t\bigr]$ in return losses. The selection
+channel $r'_s(p)$ vanishes from the inframarginal terms because it merely
+bridges the average return rate $r(p)$ and the marginal return rate
+$\phi(p,p)$.
+
+\subsection{Optimality, the Lerner condition, and comparison with competition}
+
+An interior output $Q\in(0,1)$ with $\pi(Q)\geq 0$ is a \emph{regular
+monopoly optimum} if it satisfies the first-order condition
+\begin{equation}
+  MR(Q;h,t,\beta) = mc(Q),
+  \label{eq:mono-FOC}
+\end{equation}
+and the strict second-order condition $MR'(Q)-mc'(Q)<0$. Substituting
+$ms(Q)=-p/\varepsilon_D(p)$ into \eqref{eq:mono-MR} and \eqref{eq:mono-FOC}
+gives the returns-adjusted Lerner condition,
+\begin{equation}
+  \frac{\mu - mc(Q)}{p}
+  =
+  -\frac{\mu_p}{\varepsilon_D(p)}.
+  \label{eq:mono-lerner}
+\end{equation}
+
+Two differences from classical monopoly theory follow directly from
+\eqref{eq:mono-lerner}. First, under constant marginal cost ($mc'=0$) and
+$C(0)\geq 0$, strictly positive profit requires $\mu>mc(Q)$, which forces
+$\mu_p>0$ (a zero-profit boundary optimum with $C(0)=0$ can have $\mu=mc$
+and $\mu_p=0$). Under strictly increasing marginal cost ($mc'>0$), however,
+an interior optimum with $\mu_p\leq 0$ and $\mu\leq mc(Q)$ is feasible
+whenever average production cost stays below $\mu$. In that region, the last
+unit acts as a return-prevention loss leader. When $\mu_p<0$, selling one more unit loses
+$\mu-mc(Q)<0$ on the unit itself, yet the lower price raises effective
+revenue on inframarginal sales by $-\mu_p\,ms(Q)>0$ (with return-rate
+reductions from behavioral responses or lower-return marginal buyers
+outweighing the inframarginal price giveaway), exactly offsetting the
+marginal loss at the optimum. Second, whenever
+$\mu_p\neq 0$, define the effective-revenue elasticity of demand as
+\[
+  \varepsilon_{D,\mu}
+  \equiv
+  \frac{\mu}{Q}\,\frac{dQ}{d\mu}
+  =
+  \frac{\mu}{p\,\mu_p}\,\varepsilon_D(p).
+\]
+Dividing \eqref{eq:mono-lerner} by $\mu/p>0$ gives
+$mc(Q)/\mu = 1 + 1/\varepsilon_{D,\mu} > 0$. When $\mu_p>0$, this requires
+$-\varepsilon_{D,\mu}>1$, yet rising returns ($r'(p)>0$) can push
+$p\mu_p<\mu$ and permit operation on the inelastic region of gross demand
+($-\varepsilon_D<1$). When $\mu_p<0$, $\varepsilon_{D,\mu}>0$, consistent
+with $mc(Q)/\mu>1$.
+
+The possibility that $\mu_p<0$ leads to an inversion of the textbook welfare
+comparison between monopoly and perfect competition. To compare market
+structures with identical production technology, suppose competitive sellers
+indexed by $j$ have strictly convex production cost functions $C_j(q_j)$
+with zero fixed costs ($C_j(0)=0$) generating a twice continuously
+differentiable, strictly convex aggregate industry cost function
+\[
+  C(Q) \equiv \min_{\sum q_j = Q,\, q_j\geq 0} \sum C_j(q_j)
+\]
+with $C(0)=0$, $mc(Q)=C'(Q)+c>0$, and $mc'(Q)>0$. Competitive aggregate
+supply $S(\mu)$ then satisfies $S(\mu)=0$ for $\mu\in[0,mc(0))$ and
+$mc(S(\mu))=\mu$ for $\mu\geq mc(0)$. At any interior competitive
+equilibrium $p^{\text{PC}}\in(\underline p,\overline p)$ solving
+$\mu(p^{\text{PC}})=mc(D(p^{\text{PC}}))$, competitive producer surplus
+equals industry profit,
+\[
+  PS^{\text{PC}}
+  =
+  \int_0^{\mu(p^{\text{PC}})} S(z)\,dz
+  =
+  \int_{mc(0)}^{\mu(p^{\text{PC}})} S(z)\,dz
+  =
+  \tilde\pi(p^{\text{PC}}).
+\]
+Denote platform tax revenue by $G(p)\equiv t\,D(p)\,\theta(p,\beta)$ and
+social surplus by $V(p)\equiv CS(p)+\tilde\pi(p)+G(p)$.
+
+\begin{result}[Monopoly versus perfect competition under returns]
+\label{res:mono-vs-pc}
+Suppose aggregate industry cost $C(Q)+cQ$ satisfies $C(0)=0$, $mc(Q)>0$, and
+$mc'(Q)>0$. Let $p^{\text{M}}\in(\underline p,\overline p)$ be a global
+interior monopoly optimum, and let $p^{\text{PC}}\in(\underline p,\overline p)$
+be an interior competitive equilibrium.
+\begin{enumerate}
+\item[(i)] Whenever $p^{\text{M}}<p^{\text{PC}}$, monopoly raises aggregate
+welfare across every stakeholder group relative to $p^{\text{PC}}$, yielding
+$CS(p^{\text{M}})>CS(p^{\text{PC}})$, $G(p^{\text{M}})>G(p^{\text{PC}})$
+for $t>0$ (and $G=0$ at $t=0$), $V(p^{\text{M}})>V(p^{\text{PC}})$, and
+$\tilde\pi(p^{\text{M}})\geq PS^{\text{PC}}$ (strictly whenever
+$\mu_p(p^{\text{PC}})\neq 0$).
+\item[(ii)] If $\mu_p(p^{\text{PC}})<0$ and $\mu(p)\leq\mu(p^{\text{PC}})$
+for all $p\in(p^{\text{PC}},\overline p)$ (for instance, when $\mu$ is
+quasiconcave and $p^{\text{PC}}$ lies on its downward-sloping arm), then
+every global interior monopoly optimum satisfies $p^{\text{M}}<p^{\text{PC}}$,
+strictly raising consumer surplus, industry profit, social surplus, and (for
+$t>0$) platform tax revenue relative to $p^{\text{PC}}$ and every higher
+competitive equilibrium.
+\item[(iii)] Conversely, if $\mu(p)-mc(D(p))$ crosses zero uniquely from
+below at $p^{\text{PC}}$ and $\mu_p(p^{\text{M}})>0$, then
+$p^{\text{M}}>p^{\text{PC}}$.
+\end{enumerate}
+\end{result}
+\begin{proof}
+For part~(i), suppose $p^{\text{M}}<p^{\text{PC}}$. On
+$[p^{\text{M}},p^{\text{PC}}]\subset(\underline p,\overline p)$, we have
+$D(p)>0$, $f(p)>0$, and $CS'(p)=-D(p)(1-r(p))<0$, so
+$CS(p^{\text{M}})>CS(p^{\text{PC}})$. For $t>0$, differentiating
+$G(p)=t\,D(p)\,\theta(p,\beta)$ using \eqref{eq:r-prime-decomp} and
+$D'(p)=-f(p)$ gives
+\[
+  G'(p)
+  =
+  -t\,f(p)\Bigl(\bigl[1-(1-\beta)\phi(p,p)\bigr] + (1-\beta)\,ms(D(p))\,r'_b(p)\Bigr)
+  < 0
+\]
+everywhere on $[p^{\text{M}},p^{\text{PC}}]$ because $\phi(p,p)<1$,
+$\beta\in[0,1]$, $ms>0$, and $r'_b\geq 0$. Hence
+$G(p^{\text{M}})>G(p^{\text{PC}})$ for $t>0$ (and $G=0$ at $t=0$). Global
+optimality gives $\tilde\pi(p^{\text{M}})\geq\tilde\pi(p^{\text{PC}})=PS^{\text{PC}}$.
+Differentiating $\tilde\pi(p)$ at $p^{\text{PC}}$ gives
+\[
+  \tilde\pi_p(p^{\text{PC}})
+  =
+  \bigl[\mu(p^{\text{PC}})-mc(D(p^{\text{PC}}))\bigr]D'(p^{\text{PC}})
+  + D(p^{\text{PC}})\,\mu_p(p^{\text{PC}})
+  =
+  D(p^{\text{PC}})\,\mu_p(p^{\text{PC}}).
+\]
+Hence $\mu_p(p^{\text{PC}})\neq 0$ rules out $p^{\text{PC}}$ as a maximizer
+and implies $\tilde\pi(p^{\text{M}})>PS^{\text{PC}}$. Summing $CS$,
+$\tilde\pi$, and $G$ yields $V(p^{\text{M}})>V(p^{\text{PC}})$.
+
+For part~(ii), let $Q^{\text{PC}}\equiv D(p^{\text{PC}})$ and define
+$\psi(q)\equiv\mu(p^{\text{PC}})\,q-C(q)-cq$. Because $mc'>0$ and
+$\psi'(Q^{\text{PC}})=\mu(p^{\text{PC}})-mc(Q^{\text{PC}})=0$, $Q^{\text{PC}}$
+is the unique global maximizer of $\psi$ on $[0,\infty)$. For any
+$p\in(p^{\text{PC}},\overline p)$, we have $Q=D(p)<Q^{\text{PC}}$ and
+$\mu(p)\leq\mu(p^{\text{PC}})$, so
+\[
+  \tilde\pi(p)
+  =
+  \mu(p)\,Q - C(Q) - cQ
+  \leq
+  \psi(Q)
+  <
+  \psi(Q^{\text{PC}})
+  =
+  \tilde\pi(p^{\text{PC}}).
+\]
+Moreover, $\tilde\pi_p(p^{\text{PC}})=Q^{\text{PC}}\mu_p(p^{\text{PC}})<0$,
+so prices slightly below $p^{\text{PC}}$ yield strictly higher profit than
+$\tilde\pi(p^{\text{PC}})$. Thus no $p\geq p^{\text{PC}}$ can maximize
+$\tilde\pi$, forcing $p^{\text{M}}<p^{\text{PC}}$ and
+$\tilde\pi(p^{\text{M}})>\tilde\pi(p^{\text{PC}})>\tilde\pi(p^{\text{PC}}_2)$
+for every higher competitive equilibrium $p^{\text{PC}}_2>p^{\text{PC}}$
+(even if $\mu_p(p^{\text{PC}}_2)=0$). Applying part~(i) for $CS$, $G$, and
+$V$ completes part~(ii). For part~(iii), \eqref{eq:mono-MR} and
+\eqref{eq:mono-FOC} give
+$\mu(p^{\text{M}})-mc(D(p^{\text{M}}))=\mu_p(p^{\text{M}})\,ms(D(p^{\text{M}}))>0$,
+so single-crossing from below implies $p^{\text{M}}>p^{\text{PC}}$.
+\end{proof}
+
+Result~\ref{res:mono-vs-pc} reflects a return-externality tragedy of the
+commons under competition. When $\mu_p<0$, a higher market price drives the aggregate
+return rate up so strongly (for instance through behavioral responses) that
+it reduces every seller's effective per-unit revenue. Price-taking competitive firms ignore how cutting price
+lowers the industry return rate, so they stop at $\mu=mc$ and remain trapped
+at a high price with high returns. A monopolist internalizes this price
+feedback, cuts the list price below $p^{\text{PC}}$, expands sales past
+$\mu=mc$, lowers the return rate, and raises consumer surplus, industry
+profit, social surplus, and (at $t>0$) platform revenue all at once. Note
+that part~(ii) needs no single-crossing assumption and holds even when
+multiple competitive equilibria exist, including negative-pass-through
+equilibria.\footnote{Consider $D(p)=1-p$ on $(0,1)$, $r(p)=p^4$,
+$C(Q)=Q^2$, $c=0.05$, $t=0.05$, $\beta=0$, and $h=0$ (microfounded by
+drawing $v_i\sim\mathrm{Uniform}(0,1)$, setting
+$\kappa_i=\int_{v_i}^1(1-x^4)\,dx>0$ for all $v_i\in(0,1)$, and setting
+$u_i=z-\kappa_i$ where $z\in(0,1)$ has distribution $H(z)=z^4$, with
+continuous density $4z^3$ on the support interior $(0,1)$, giving
+$\phi_i(p)=p^4$). Here $mc(Q)=2Q+0.05>0$ everywhere, and there are two
+interior competitive equilibria, $p^{\text{PC}}_1\approx 0.807$
+($\mu_p\approx -1.016$, $CS\approx 0.0077$, $PS\approx 0.0372$,
+$G\approx 0.0056$, $V\approx 0.0505$) and $p^{\text{PC}}_2\approx 0.966$
+($\mu_p\approx -3.179$, $V\approx 0.0014$). Because
+$\mu(p)=(1-p^4)(p-0.05)$ decreases strictly on $[p^{\text{PC}}_1,1)$, the
+unique global monopoly optimum is $p^{\text{M}}\approx 0.733<p^{\text{PC}}_1$
+($\mu_p\approx -0.366$, $CS\approx 0.0187$, $\tilde\pi\approx 0.0451$,
+$G\approx 0.0095$, $V\approx 0.0733$), strictly raising $CS$, industry
+profit, $G$, and $V$ above both competitive equilibria. The social planner
+chooses a still lower price $p^{\text{opt}}\approx 0.639$
+($V\approx 0.0856$).}
+
+%=============================================================================
+\section{Price and effective-revenue pass-through}
+\label{sec:mono-pt}
+%=============================================================================
+
+We analyze price pass-through $\rho_x\equiv dp/dx$ for production cost $c$,
+handling cost $h$, unit tax $t$, and retained tax share $\beta$.
+
+\subsection{Production-cost pass-through and the elasticity decomposition}
+
+Differentiating \eqref{eq:mono-FOC} with respect to $c$ yields
+\[
+  \bigl[MR'(Q)-mc'(Q)\bigr]\frac{dQ}{dc}=1
+  \quad\Longrightarrow\quad
+  \frac{dQ}{dc}=\frac{1}{MR'(Q)-mc'(Q)}<0,
+\]
+where the inequality holds by the strict second-order condition. Converting
+the output cut into a price change along demand gives
+\begin{equation}
+  \rho_c
+  =
+  p'(Q)\,\frac{dQ}{dc}
+  =
+  \frac{p'(Q)}{MR'(Q)-mc'(Q)}
+  =
+  \frac{1}{\dfrac{MR'(Q)}{p'(Q)} - \dfrac{mc'(Q)}{p'(Q)}}
+  > 0.
+  \label{eq:mono-rho-c}
+\end{equation}
+Unlike perfect competition with returns, where downward-sloping supply can
+generate negative production-cost pass-through, monopoly $\rho_c$ is always
+strictly positive. Because marginal profit slopes downward at an optimum, a
+higher marginal production cost strictly reduces output, and moving up a
+downward-sloping demand curve always raises list price.
+
+To decompose \eqref{eq:mono-rho-c} into elasticities, define effective
+marginal surplus as $\widetilde{ms}(Q)\equiv -\frac{d\mu}{dQ}\,Q=\mu_p\,ms(Q)$,
+so $MR(Q)=\mu-\widetilde{ms}(Q)$. Differentiating
+$MR(Q)=\mu(p(Q))-\mu_p(p(Q))\,ms(Q)$ with respect to $Q$ gives
+\[
+  MR'(Q)
+  =
+  \mu_p\,p'(Q) - \mu_{pp}\,p'(Q)\,ms(Q) - \mu_p\,ms'(Q),
+\]
+where differentiating \eqref{eq:mu-p} yields the price curvature of
+effective per-unit revenue,
+\[
+  \mu_{pp}(p)
+  \equiv
+  \frac{\partial^2\mu}{\partial p^2}
+  =
+  -2r'(p) - r''(p)\bigl[p+h-(1-\beta)t\bigr].
+\]
+Dividing $MR'(Q)$ by $p'(Q)$ and substituting $ms(Q)=-p/\varepsilon_D(p)$
+and $-ms'(Q)/p'(Q)=1/\varepsilon_{ms}$ gives
+\begin{equation}
+  \frac{MR'(Q)}{p'(Q)}
+  =
+  \mu_p\left(1 + \frac{1}{\varepsilon_{ms}}\right)
+  + \frac{p\,\mu_{pp}}{\varepsilon_D(p)}.
+  \label{eq:mono-MR-decomp}
+\end{equation}
+On the cost side, using $1/\tilde\varepsilon_S\equiv Q\,mc'(Q)/mc(Q)\geq 0$
+and $mc(Q)=\mu+p\mu_p/\varepsilon_D$ from \eqref{eq:mono-lerner} gives
+\begin{equation}
+  -\frac{mc'(Q)}{p'(Q)}
+  =
+  \frac{1}{\tilde\varepsilon_S}\cdot\frac{mc(Q)}{p}\cdot(-\varepsilon_D)
+  =
+  \frac{(-\varepsilon_D)\,\dfrac{\mu}{p} - \mu_p}{\tilde\varepsilon_S}.
+  \label{eq:mono-MC-decomp}
+\end{equation}
+Substituting \eqref{eq:mono-MR-decomp} and \eqref{eq:mono-MC-decomp} into
+\eqref{eq:mono-rho-c} yields the returns-adjusted pass-through formula.
+
+\begin{result}[Monopoly pass-through decomposition]
+\label{res:mono-wf-decomp}
+At any regular monopoly optimum, production-cost pass-through is
+\begin{equation}
+  \rho_c
+  =
+  \frac{1}
+       {\mu_p\left(1 + \dfrac{1}{\varepsilon_{ms}}\right)
+        + \dfrac{p\,\mu_{pp}}{\varepsilon_D(p)}
+        + \dfrac{(-\varepsilon_D)\dfrac{\mu}{p} - \mu_p}{\tilde\varepsilon_S}}
+  > 0.
+  \label{eq:mono-wf-unpacked}
+\end{equation}
+Whenever $\mu_p\neq 0$, define the inverse elasticity of effective marginal
+surplus directly as
+\[
+  \frac{1}{\varepsilon_{\widetilde{ms}}}
+  \equiv
+  \frac{\widetilde{ms}'(Q)\,Q}{\widetilde{ms}(Q)}
+  =
+  \frac{1}{\varepsilon_{ms}}
+  + \frac{p\,\mu_{pp}}{\mu_p\,\varepsilon_D(p)}.
+\]
+Then effective-revenue pass-through $d\mu/dc=\mu_p\,\rho_c$ takes the
+algebraic form of \citet{weyl2013pass}, and list-price pass-through scales
+it by $1/\mu_p$,
+\begin{equation}
+  \frac{d\mu}{dc}
+  =
+  \mu_p\,\rho_c
+  =
+  \frac{1}
+       {1 + \dfrac{-\varepsilon_{D,\mu} - 1}{\tilde\varepsilon_S}
+        + \dfrac{1}{\varepsilon_{\widetilde{ms}}}},
+  \qquad
+  \rho_c
+  =
+  \frac{1}{\mu_p}
+  \cdot
+  \frac{1}
+       {1 + \dfrac{-\varepsilon_{D,\mu} - 1}{\tilde\varepsilon_S}
+        + \dfrac{1}{\varepsilon_{\widetilde{ms}}}}.
+  \label{eq:mono-wf-compact}
+\end{equation}
+When $\mu_p<0$, effective-revenue demand slopes upward
+($\varepsilon_{D,\mu}>0$), effective marginal surplus is negative
+($\widetilde{ms}<0$), and $d\mu/dc<0$ even though list-price pass-through
+$\rho_c$ remains strictly positive.
+\end{result}
+\begin{proof}
+Combining \eqref{eq:mono-rho-c}, \eqref{eq:mono-MR-decomp}, and
+\eqref{eq:mono-MC-decomp} gives \eqref{eq:mono-wf-unpacked}. Differentiating
+$\widetilde{ms}(Q)=\mu_p\,ms(Q)$ and multiplying by $Q/\widetilde{ms}(Q)$
+using $p'(Q)\,Q=p/\varepsilon_D$ gives
+\[
+  \frac{\widetilde{ms}'(Q)\,Q}{\widetilde{ms}(Q)}
+  =
+  \frac{\mu_{pp}\,p'(Q)\,ms(Q)\,Q + \mu_p\,ms'(Q)\,Q}{\mu_p\,ms(Q)}
+  =
+  \frac{p\,\mu_{pp}}{\mu_p\,\varepsilon_D(p)} + \frac{1}{\varepsilon_{ms}}.
+\]
+For $\mu_p\neq 0$, factoring $\mu_p$ out of the denominator of
+\eqref{eq:mono-wf-unpacked} and substituting
+$(-\varepsilon_D)\mu/(p\mu_p)=-\varepsilon_{D,\mu}$ gives
+\[
+  \frac{1}{\rho_c}
+  =
+  \mu_p\left(
+    1 + \frac{-\varepsilon_{D,\mu} - 1}{\tilde\varepsilon_S}
+    + \frac{1}{\varepsilon_{\widetilde{ms}}}
+  \right),
+\]
+which rearranges directly to \eqref{eq:mono-wf-compact}. Because $\rho_c>0$,
+$d\mu/dc=\mu_p\,\rho_c$ shares the sign of $\mu_p$, and when $\mu_p<0$ we
+have $\varepsilon_{D,\mu}>0$ and $\widetilde{ms}=\mu_p\,ms<0$.
+\end{proof}
+
+Without returns ($r=r'=r''=0$), $\mu=p-t$, $\mu_p=1$, $\mu_{pp}=0$, and
+$1/\varepsilon_{\widetilde{ms}}=1/\varepsilon_{ms}$, recovering
+\eqref{eq:wf-rho} for every $t\geq 0$. With returns,
+\eqref{eq:mono-wf-unpacked} reveals two distinct return forces. First,
+holding curvature $\mu_{pp}$ and cost slope $mc'(Q)$ fixed when
+$1+1/\varepsilon_{ms}>0$, a smaller slope $\mu_p<1$ raises $\rho_c$ because
+one extra dollar on the price tag yields less than one extra dollar of
+effective revenue, requiring a larger price hike. Second, the curvature term
+$p\mu_{pp}/\varepsilon_D(p)$ enters under monopoly even though it is absent
+under perfect competition. Competitive firms take $r$ as given and ignore
+how price changes bend the return rate, whereas a monopolist notices whether
+higher prices make returns accelerate. When effective revenue is concave
+($\mu_{pp}<0$, as when $r'>0$ and $r''\geq 0$), $p\mu_{pp}/\varepsilon_D>0$
+adds to the denominator and pulls $\rho_c$ down. Notably, under constant
+marginal cost, concave effective revenue ($\mu_{pp}<0$) can stabilize a
+regular monopoly optimum even when demand is so log-convex
+($1+1/\varepsilon_{ms}\leq 0$) that no interior optimum would exist without
+returns.
+
+Under constant marginal cost ($1/\tilde\varepsilon_S=0$) with
+$1+1/\varepsilon_{ms}>0$, comparing \eqref{eq:mono-wf-unpacked} with the
+no-return formula $\rho_c^{\text{no-ret}}=1/(1+1/\varepsilon_{ms})$ pins
+down the exact bias of ignoring returns.
+
+\begin{corollary}[Bias of the no-return monopoly formula]
+\label{cor:mono-pt-bias}
+Suppose marginal cost is constant ($mc'=0$) and $1+1/\varepsilon_{ms}>0$.
+Relative to the returns-adjusted $\rho_c$, the no-return monopoly formula
+$\rho_c^{\text{no-ret}}=1/(1+1/\varepsilon_{ms})$ underestimates
+pass-through ($\rho_c>\rho_c^{\text{no-ret}}$) if and only if
+\begin{equation}
+  (1-\mu_p)\left(1 + \frac{1}{\varepsilon_{ms}}\right)
+  + \frac{p\,\mu_{pp}}{-\varepsilon_D(p)}
+  > 0,
+  \label{eq:mono-pt-bias}
+\end{equation}
+agrees with it under equality, and overestimates it when the reverse
+inequality holds. When $r'(p)=r''(p)=0$,
+$\rho_c=\rho_c^{\text{no-ret}}/(1-r)>\rho_c^{\text{no-ret}}$, whereas with
+$r'(p)>0$ and $\mu_{pp}<0$, the no-return formula can overestimate
+pass-through even though $\mu_p<1$.
+\end{corollary}
+\begin{proof}
+Under $mc'=0$, the denominators of $\rho_c$ and $\rho_c^{\text{no-ret}}$ are
+strictly positive. Hence $\rho_c>\rho_c^{\text{no-ret}}$ holds if and only
+if $\mu_p(1+1/\varepsilon_{ms})+p\mu_{pp}/\varepsilon_D<1+1/\varepsilon_{ms}$,
+which rearranges to \eqref{eq:mono-pt-bias} using
+$1/\varepsilon_D=-1/(-\varepsilon_D)$. Setting $r'=r''=0$ gives $\mu_p=1-r$
+and $\mu_{pp}=0$, yielding $\rho_c=\rho_c^{\text{no-ret}}/(1-r)$.
+\end{proof}
+
+In perfect competition, $0\leq\mu_p<1$ guarantees that ignoring returns
+underestimates pass-through. Under monopoly, Corollary~\ref{cor:mono-pt-bias}
+shows a tug of war between low slope ($\mu_p<1$, pushing $\rho_c$ up) and
+concave returns ($\mu_{pp}<0$, pulling $\rho_c$ down), and either force can
+dominate.\footnote{With $D(p)=1-p$ on $(0,1)$, $r(p)=p^2$, $C(Q)=0$,
+$c=0.1$, and $h=t=0$, the unique regular optimum is $p\approx 0.431$ with
+$\pi\approx 0.143>0$, $-\varepsilon_D\approx 0.76<1$,
+$-\varepsilon_{D,\mu}\approx 1.40>1$, and $\mu_p\approx 0.44<1$, yet
+$\mu_{pp}\approx -2.59<0$ yields
+$\rho_c\approx 0.425<0.50=\rho_c^{\text{no-ret}}$.}
+
+\subsection{Pass-through of handling cost, tax, and retained tax share}
+
+For $x\in\{h,t,\beta\}$, differentiating \eqref{eq:mono-FOC} with respect to
+$x$ gives
+\[
+  \bigl[MR'(Q) - mc'(Q)\bigr]\frac{dQ}{dx} + \frac{\partial MR}{\partial x} = 0
+  \quad\Longrightarrow\quad
+  \frac{dQ}{dx} = -\frac{\partial MR}{\partial x}\cdot\frac{dQ}{dc},
+\]
+and multiplying by $p'(Q)$ yields
+\begin{equation}
+  \rho_x = \left(-\frac{\partial MR}{\partial x}\right)\rho_c.
+  \label{eq:mono-rho-link-general}
+\end{equation}
+Separating total returns $Qr$ and the effective tax base $Q\theta$ in
+\eqref{eq:mono-profit} gives
+\[
+  \pi(Q;c,h,t,\beta)
+  =
+  p(Q)\,Q\bigl(1-r(p(Q))\bigr)
+  - h\,\bigl[Q\,r(p(Q))\bigr]
+  - t\,\bigl[Q\,\theta\bigl(p(Q),\beta\bigr)\bigr]
+  - C(Q) - cQ.
+\]
+Thus $-\partial MR/\partial h = d(Qr)/dQ$ is the marginal return volume per
+extra unit sold, $-\partial MR/\partial t = d(Q\theta)/dQ$ is the marginal
+effective tax base per extra unit sold, and
+$-\partial MR/\partial\beta = t\,d(Qr)/dQ$. Using $Q\,p'(Q)=-ms(Q)=p/\varepsilon_D$
+and substituting \eqref{eq:r-prime-decomp} cancels $r(p)$ identically,
+\begin{equation}
+  -\frac{\partial MR}{\partial h}
+  =
+  \frac{d(Qr)}{dQ}
+  =
+  \phi(p,p) - ms(Q)\,r'_b(p)
+  =
+  r(p) + \frac{p\,r'(p)}{\varepsilon_D(p)}.
+  \label{eq:dQr-dQ}
+\end{equation}
+Because $Q\theta = Q - (1-\beta)(Qr)$, differentiating gives the marginal
+tax base,
+\begin{align}
+  -\frac{\partial MR}{\partial t}
+  =
+  \frac{d(Q\theta)}{dQ}
+  &=
+  1 - (1-\beta)\,\frac{d(Qr)}{dQ}
+  \notag \\
+  &=
+  \bigl[1 - (1-\beta)\phi(p,p)\bigr] + (1-\beta)\,ms(Q)\,r'_b(p)
+  =
+  \theta - (1-\beta)\,\frac{p\,r'(p)}{\varepsilon_D(p)}
+  > 0.
+  \label{eq:dQtheta-dQ}
+\end{align}
+Substituting \eqref{eq:dQr-dQ} and \eqref{eq:dQtheta-dQ} into
+\eqref{eq:mono-rho-link-general} produces
+\begin{align}
+  \rho_h
+  &=
+  \bigl[\phi(p,p) - ms(Q)\,r'_b(p)\bigr]\rho_c
+  =
+  \left(r(p) + \frac{p\,r'(p)}{\varepsilon_D(p)}\right)\rho_c,
+  \qquad
+  \rho_\beta = t\,\rho_h,
+  \label{eq:mono-rho-h} \\
+  \rho_t
+  &=
+  \rho_c - (1-\beta)\,\rho_h
+  =
+  \Bigl(\bigl[1 - (1-\beta)\phi(p,p)\bigr]
+        + (1-\beta)\,ms(Q)\,r'_b(p)\Bigr)\rho_c
+  =
+  \left(\theta - (1-\beta)\,\frac{p\,r'(p)}{\varepsilon_D(p)}\right)\rho_c.
+  \label{eq:mono-rho-t}
+\end{align}
+
+\begin{result}[Monopoly pass-through signs and ranking across shocks]
+\label{res:mono-pt-signs}
+At any regular monopoly optimum, $\rho_c>0$ and $\rho_t>0$ always, whereas
+$\rho_h$ (and $\rho_\beta$ for $t>0$) can be negative, zero, or positive.
+\begin{enumerate}
+\item[(i)] $\rho_h<0$ (and $\rho_\beta<0$ for $t>0$) if and only if
+$ms(Q)\,r'_b(p)>\phi(p,p)$, equivalently $p\,r'(p)/r(p)>-\varepsilon_D(p)$.
+Equality $\rho_h=0$ holds if and only if $ms(Q)\,r'_b(p)=\phi(p,p)$, and
+$\rho_h>0$ if and only if $ms(Q)\,r'_b(p)<\phi(p,p)$.
+\item[(ii)] Whenever $r'(p)\leq 0$, we have $\rho_h\geq r\rho_c>0$.
+\item[(iii)] Tax pass-through satisfies $\rho_t=\rho_c-(1-\beta)\rho_h$.
+Hence $\rho_t>\rho_c$ if and only if $\beta<1$ and $\rho_h<0$. When
+$\beta=1$, $\rho_t=\rho_c>0$. When $r'(p)=0$, $\rho_h=r\rho_c>0$ and
+$\rho_t=\theta\rho_c>0$.
+\end{enumerate}
+\end{result}
+\begin{proof}
+Equation \eqref{eq:mono-rho-c} gives $\rho_c>0$. Because $\kappa_i>0$
+implies $\phi(p,p)<1$, and because $\beta\in[0,1]$, $ms(Q)>0$, and
+$r'_b(p)\geq 0$, equation \eqref{eq:dQtheta-dQ} is the sum of a strictly
+positive term $1-(1-\beta)\phi(p,p)>0$ and a non-negative term
+$(1-\beta)\,ms(Q)\,r'_b(p)\geq 0$, giving $d(Q\theta)/dQ>0$ and $\rho_t>0$.
+Parts~(i), (ii), and (iii) follow directly from \eqref{eq:mono-rho-h} and
+\eqref{eq:mono-rho-t} using $\rho_c>0$, $r>0$, and $\varepsilon_D<0$.
+\end{proof}
+
+Why does monopoly scale pass-through by marginal bases $d(Qr)/dQ$ and
+$d(Q\theta)/dQ$ rather than average shares $r$ and $\theta$? Selling one
+extra unit requires cutting list price for all buyers. That price cut adds
+$\phi(p,p)$ returns on the marginal buyer while eliminating
+$ms(Q)\,r'_b(p)$ behavioral returns among existing buyers. When existing
+buyers respond strongly ($ms(Q)\,r'_b(p)>\phi(p,p)$), expanding output
+reduces total returns, so a higher handling cost $h$ induces the monopolist
+to cut her list price and expand sales ($\rho_h<0$). For the unit tax $t$,
+however, the marginal buyer pays expected tax $1-(1-\beta)\phi(p,p)>0$ and
+fewer behavioral returns among existing buyers mean fewer tax refunds, so
+both forces expand the effective tax base ($d(Q\theta)/dQ>0$) and a higher
+tax always raises list price ($\rho_t>0$). When $\beta<1$ and $\rho_h<0$,
+raising price boosts total returns and generates extra tax refunds, giving
+the monopolist an added incentive to raise price when $t$ rises and pushing
+$\rho_t$ strictly above $\rho_c$. Raising $\beta$ increases the unrefunded
+tax on each return by $t$ dollars, acting identically to a $t$-dollar
+handling-cost increase ($\rho_\beta=t\rho_h$). Effective per-unit revenue
+responds by $d\mu/dc=\mu_p\,\rho_c$, $d\mu/dh=\mu_p\,\rho_h-r$,
+$d\mu/dt=\mu_p\,\rho_t-\theta$, and $d\mu/d\beta=t(\mu_p\,\rho_h-r)$.
+
+%=============================================================================
+\section{Observable comparative statics and cross-shock reciprocity}
+\label{sec:mono-cs}
+%=============================================================================
+
+We trace gross sales $Q=D(p)$, kept sales $Q(1-r(p))$,
+total returned units $Qr$, the aggregate return rate $r(p)$, and platform
+tax revenue $G=t\,Q\,\theta(p,\beta)$.
+
+Gross sales respond by $dQ/dx = D'(p)\,\rho_x$, opposite to the price
+change. Writing $Q(1-r)=Q-Qr$ and applying \eqref{eq:dQr-dQ} gives
+\begin{equation}
+  \frac{d\bigl[Q(1-r)\bigr]}{dQ}
+  =
+  1 - \frac{d(Qr)}{dQ}
+  =
+  \bigl(1 - \phi(p,p)\bigr) + ms(Q)\,r'_b(p)
+  > 0,
+  \label{eq:dQkept-dQ}
+\end{equation}
+which equals \eqref{eq:dQtheta-dQ} at $\beta=0$. Kept sales therefore always
+move in the same direction as gross sales, because a higher list price both
+deters marginal buyers who would have kept the good and induces remaining
+buyers to return more often.
+
+For total returns $Qr$ and the effective tax base $Q\theta$, the chain rule
+gives
+\begin{align}
+  \frac{d(Qr)}{dc}
+  &=
+  \frac{d(Qr)}{dQ}\,\frac{dQ}{dc},
+  \qquad
+  \frac{d(Qr)}{dt}
+  =
+  \frac{d(Qr)}{dQ}\,\frac{d(Q\theta)}{dQ}\,\frac{dQ}{dc},
+  \qquad
+  \frac{d(Q\theta)}{dt}
+  =
+  \left(\frac{d(Q\theta)}{dQ}\right)^2\frac{dQ}{dc} < 0,
+  \label{eq:dQr-cross} \\
+  \frac{d(Qr)}{dh}
+  &=
+  \left(\frac{d(Qr)}{dQ}\right)^2 \frac{dQ}{dc} \leq 0,
+  \qquad
+  \frac{d(Qr)}{d\beta}
+  =
+  t\left(\frac{d(Qr)}{dQ}\right)^2 \frac{dQ}{dc} \leq 0.
+  \label{eq:dQr-own}
+\end{align}
+Even when $\rho_h<0$ so higher handling cost expands gross sales $Q$, total
+returns $Qr$ still strictly fall. The monopolist cuts price only because
+avoided behavioral returns among existing buyers exceed the new returns
+brought in by marginal buyers. Conversely, when $\rho_h<0$, raising $c$ or
+$t$ raises list price and increases total returns $Qr$ even though gross
+sales contract.
+
+The aggregate return rate moves by $dr/dx=r'(p)\,\rho_x$. For $c$ and $t$,
+$dr/dx$ takes the sign of $r'(p)$. For $h$ (and $\beta$ at $t>0$, where
+$dr/d\beta=t\,dr/dh$), $r'(p)<0$ implies $\rho_h>0$ by
+Result~\ref{res:mono-pt-signs}(ii), while $\rho_h<0$ implies $r'(p)>0$ by
+Result~\ref{res:mono-pt-signs}(i). In both regimes $dr/dh<0$, either because
+the higher price screens out returners or because the lower price curbs
+behavioral returns. Only in the intermediate rising-return region
+$0<p\,r'(p)/r(p)<-\varepsilon_D(p)$ (where $r'>0$ and $\rho_h>0$) does
+higher $h$ raise $r(p)$, because gross sales shrink faster than total
+returns.
+
+Platform tax revenue $G=t\,Q\,\theta(p,\beta)$ responds by
+\begin{align}
+  \frac{dG}{dc}
+  &=
+  t\,\frac{d(Q\theta)}{dQ}\,\frac{dQ}{dc},
+  \qquad
+  \frac{dG}{dh}
+  =
+  t\,\frac{d(Q\theta)}{dQ}\,\frac{d(Qr)}{dQ}\,\frac{dQ}{dc},
+  \label{eq:dG-ch} \\
+  \frac{dG}{dt}
+  &=
+  Q\theta + t\left(\frac{d(Q\theta)}{dQ}\right)^2\frac{dQ}{dc},
+  \qquad
+  \frac{dG}{d\beta}
+  =
+  Qrt + t^2\,\frac{d(Q\theta)}{dQ}\,\frac{d(Qr)}{dQ}\,\frac{dQ}{dc}.
+  \label{eq:dG-tbeta}
+\end{align}
+At $t=0$, $dG/dt=Q\theta>0$ and $dG/dc=dG/dh=dG/d\beta=0$. At $t>0$, $dG/dc<0$
+always, $dG/dh>0$ if and only if $\rho_h<0$, and $dG/dt$ faces a standard
+Laffer trade-off. Raising $\beta$ at $t>0$ faces no Laffer trade-off
+whenever $\rho_h\leq 0$, because holding or cutting list price keeps or
+expands the effective tax base while raising the retained share on remaining
+returns, guaranteeing $dG/d\beta\geq Qrt>0$.
+
+\begin{result}[Observable comparative statics]
+\label{res:mono-qty-cs}
+At any regular monopoly optimum, observable market outcomes respond as
+follows.
+\begin{enumerate}
+\item[(i)] \emph{Own-base contraction.} $dQ/dc<0$, $d(Q\theta)/dt<0$,
+$d(Qr)/dh\leq 0$ (strictly negative if and only if $\rho_h\neq 0$), and
+$d(Qr)/d\beta\leq 0$ (strictly negative if and only if $t>0$ and
+$\rho_h\neq 0$).
+\item[(ii)] \emph{Gross and kept sales.} Both $Q$ and $Q(1-r)$ fall when $c$
+or $t$ rises, and both rise when $h$ or $\beta$ ($t>0$) rises if and only if
+$\rho_h<0$.
+\item[(iii)] \emph{Cross-shock return volume.} Both $d(Qr)/dc$ and
+$d(Qr)/dt$ are strictly positive if and only if $\rho_h<0$, zero if and only
+if $\rho_h=0$, and strictly negative if and only if $\rho_h>0$.
+\item[(iv)] \emph{Aggregate return rate.} For $c$ and $t$, $dr/dx$ shares
+the sign of $r'(p)$. For $h$ (and $\beta$ at $t>0$, where
+$dr/d\beta=t\,dr/dh$), $dr/dh>0$ if and only if $r'(p)>0$ and $\rho_h>0$
+($0<p\,r'(p)/r(p)<-\varepsilon_D(p)$), $dr/dh=0$ if and only if $r'(p)=0$
+or $\rho_h=0$, and $dr/dh<0$ if and only if $r'(p)<0$ or $\rho_h<0$.
+\item[(v)] \emph{Platform revenue.} At $t=0$, $dG/dt=Q\theta>0$ and
+$dG/dc=dG/dh=dG/d\beta=0$. At $t>0$, $dG/dc<0$, $dG/dh>0$ if and only if
+$\rho_h<0$, and $dG/d\beta>0$ whenever $\rho_h\leq 0$.
+\end{enumerate}
+\end{result}
+\begin{proof}
+Part~(i) follows from $dQ/dc<0$, $d(Q\theta)/dQ>0$, \eqref{eq:dQr-cross},
+and \eqref{eq:dQr-own}. Part~(ii) follows from $D'(p)<0$,
+\eqref{eq:dQkept-dQ}, and Result~\ref{res:mono-pt-signs}. Part~(iii) follows
+from \eqref{eq:dQr-cross} because $d(Qr)/dQ$ shares the sign of $\rho_h$.
+Part~(iv) follows from $dr/dx=r'(p)\rho_x$ and
+Result~\ref{res:mono-pt-signs}(i) and (ii). Part~(v) follows from
+\eqref{eq:dG-ch} and \eqref{eq:dG-tbeta}.
+\end{proof}
+
+These comparative statics satisfy an exact cross-shock symmetry. Near any
+regular monopoly optimum $Q^*$, the strict second-order condition and the
+implicit function theorem yield a continuously differentiable local optimum
+$Q(c,h,t,\beta)$ that uniquely maximizes $\pi(Q;c,h,t,\beta)$ over a fixed
+compact neighborhood $\overline U$ of $Q^*$ for $(c,h,t)$ in a small convex
+ball. The local value function
+\[
+  \pi^*_{\overline U}(c,h,t,\beta)
+  \equiv
+  \max_{Q\in\overline U}\pi(Q;c,h,t,\beta)
+\]
+is convex in $(c,h,t)$ as a pointwise maximum of affine functions, with
+envelope derivatives $-Q$, $-Qr$, and $-Q\theta$ and rank-one positive
+semidefinite Hessian
+$-(dQ/dc)\bigl(1,\tfrac{d(Qr)}{dQ},\tfrac{d(Q\theta)}{dQ}\bigr)^\top\bigl(1,\tfrac{d(Qr)}{dQ},\tfrac{d(Q\theta)}{dQ}\bigr)$.
+
+\begin{result}[Cross-shock reciprocity and conduct test]
+\label{res:mono-reciprocity}
+At any regular monopoly optimum, comparative statics satisfy exact
+reciprocity,
+\begin{equation}
+  \frac{dQ}{dh} = \frac{d(Qr)}{dc},
+  \qquad
+  \frac{dQ}{dt} = \frac{d(Q\theta)}{dc},
+  \qquad
+  \frac{d(Qr)}{dt} = \frac{d(Q\theta)}{dh}.
+  \label{eq:mono-reciprocity}
+\end{equation}
+Moreover, the linear identity $\rho_t=\rho_c-(1-\beta)\rho_h$ holds under
+both perfect competition and monopoly, whereas the observable ratio
+$\rho_h/\rho_c$ tests for market power whenever $r'(p)\neq 0$,
+\begin{equation}
+  \frac{\rho_h}{\rho_c} - r(p)
+  =
+  \begin{cases}
+    0 & \text{under perfect competition,} \\[3pt]
+    \dfrac{p\,r'(p)}{\varepsilon_D(p)} & \text{under monopoly.}
+  \end{cases}
+  \label{eq:conduct-test}
+\end{equation}
+\end{result}
+\begin{proof}
+Writing $A\equiv d(Qr)/dQ$ and $B\equiv d(Q\theta)/dQ$, equations
+\eqref{eq:mono-rho-link-general} and \eqref{eq:dQr-cross} give
+$dQ/dh=A(dQ/dc)=d(Qr)/dc$, $dQ/dt=B(dQ/dc)=d(Q\theta)/dc$, and
+$d(Qr)/dt=AB(dQ/dc)=d(Q\theta)/dh$ (matching symmetry of the Hessian of
+$\pi^*_{\overline U}$). Under perfect competition, $\rho_h=r\rho_c$ and
+$\rho_t=\theta\rho_c=[1-(1-\beta)r]\rho_c=\rho_c-(1-\beta)\rho_h$. Under
+monopoly, \eqref{eq:mono-rho-h} and \eqref{eq:mono-rho-t} give
+$\rho_t=\rho_c-(1-\beta)\rho_h$ and
+$\rho_h/\rho_c-r(p)=p\,r'(p)/\varepsilon_D(p)$, yielding
+\eqref{eq:conduct-test}.
+\end{proof}
+
+Why does $\rho_t=\rho_c-(1-\beta)\rho_h$ hold identically across market
+structures? Because a unit tax $t$ refunded at share $(1-\beta)$ on returns
+imposes per-unit seller cost $t-(1-\beta)tr$, which is algebraically
+identical to a one-dollar production-cost increase combined with a
+$-(1-\beta)$-dollar handling-cost shift. Own-base contraction in
+Result~\ref{res:mono-qty-cs}(i) corresponds to non-negativity of the
+diagonal Hessian entries of $\pi^*_{\overline U}$, while $d(Qr)/dc>0$ if and
+only if $\rho_h<0$ is reciprocity $d(Qr)/dc=dQ/dh=D'(p)\rho_h$. Empirically,
+\eqref{eq:conduct-test} uses only observable pass-through ratios and the
+return rate $r(p)$ to test for market power. Under perfect competition,
+$\rho_h/\rho_c$ equals $r(p)$ regardless of how returns vary with price. A
+non-zero gap $\rho_h/\rho_c-r(p)$ rejects perfect competition (and under
+monopoly identifies the sign of $r'(p)$, negative when $r'(p)>0$, as when
+behavior dominates, and positive when $r'(p)<0$, as when negative selection
+dominates, though distinguishing pure monopoly from oligopoly requires
+separate information on $r'(p)$ and $\varepsilon_D(p)$).
+
+%=============================================================================
+\section{Local incidence and physical incidence neutrality}
+\label{sec:mono-incidence}
+%=============================================================================
+
+By \eqref{eq:cs-prime}, consumers lose $dCS/dx=-Q(1-r)\rho_x$. By the
+envelope theorem applied to \eqref{eq:mono-profit}, the monopolist's
+first-order profit loss equals her direct exposure on current sales,
+\begin{equation}
+  \frac{d\pi}{dc}=-Q,
+  \qquad
+  \frac{d\pi}{dh}=-Qr,
+  \qquad
+  \frac{d\pi}{dt}=-Q\theta,
+  \qquad
+  \frac{d\pi}{d\beta}=-Qrt.
+  \label{eq:mono-dpi}
+\end{equation}
+Write $b_c\equiv 1$, $b_h\equiv r$, $b_t\equiv\theta$, and $b_\beta\equiv rt$,
+so $d\pi/dx=-Q b_x<0$ for $x\in\{c,h,t\}$ and for $x=\beta$ at $t>0$ (at
+$t=0$, $d\pi/d\beta=dCS/d\beta=0$). Unlike perfect competition, where
+negative pass-through can make a shock Pareto-improving, a Pareto-improving
+shock is impossible under monopoly because $d\pi/dx\leq 0$ always. Had a
+lower list price raised profit, the monopolist would already have chosen it.
+
+Table~\ref{tab:mono_incidence_components} collects local surplus changes and
+local incidence ratios $I_x\equiv(dCS/dx)/(d\pi/dx)$.
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{lcccc}
+\hline
+Shock $x$ & $\rho_x$ & $dCS/dx$ & $d\pi/dx$ & $I_x$ \\
+\hline
+Production cost $c$ & $\rho_c$ & $-Q(1-r)\rho_c$ & $-Q$ & $I_c=(1-r)\rho_c$ \\
+Handling cost $h$ & $\displaystyle\frac{d(Qr)}{dQ}\,\rho_c$ & $-Q(1-r)\rho_h$ & $-Qr$ & $\displaystyle I_c\left(1+\frac{p\,r'}{r\,\varepsilon_D}\right)$ \\
+Tax $t$ & $\displaystyle\frac{d(Q\theta)}{dQ}\,\rho_c$ & $-Q(1-r)\rho_t$ & $-Q\theta$ & $\displaystyle I_c\left(1-\frac{(1-\beta)\,p\,r'}{\theta\,\varepsilon_D}\right)$ \\
+Share $\beta$ ($t>0$) & $t\,\rho_h$ & $-Q(1-r)t\,\rho_h$ & $-Qrt$ & $I_h$ \\
+\hline
+\end{tabular}
+\caption{Local incidence under monopoly for each shock.}
+\label{tab:mono_incidence_components}
+\end{table}
+
+Without returns ($r=0$, $\theta=1$), every shock reduces to $I=\rho_c$
+(Monopoly Principle~3). With returns, production-cost incidence falls to
+$(1-r)\rho_c$ because buyers feel the price hike only on kept units while
+the seller pays $c$ on all units. Tax incidence satisfies
+$I_t=\frac{1-r}{\theta}\rho_t\leq\rho_t$, with equality at $\beta=0$ (both
+buyers and the tax hit kept units only) and strict inequality $I_t<\rho_t$
+for $\beta>0$ (the seller also pays $\beta t$ on returns). Unlike perfect
+competition, where incidence is identical across shocks and always positive,
+monopoly incidence varies across shocks whenever $r'(p)\neq 0$.
+
+\begin{result}[Monopoly local incidence]
+\label{res:mono-incidence}
+At any regular monopoly optimum, $I_c=(1-r)\rho_c>0$ and
+$I_t=\frac{1-r}{\theta}\rho_t>0$ always, whereas $I_h$ (and $I_\beta$ for
+$t>0$) satisfies
+\[
+  I_h
+  =
+  I_c\left(1+\frac{p\,r'(p)}{r(p)\,\varepsilon_D(p)}\right)
+  \quad\text{($=I_\beta$ for $t>0$)},
+  \qquad
+  I_t
+  =
+  I_c\left(1-\frac{(1-\beta)\,p\,r'(p)}{\theta\,\varepsilon_D(p)}\right)
+  > 0.
+\]
+Across all $\beta\in[0,1]$, $I_h<0$ if and only if $\rho_h<0$, and $I_h=0$
+if and only if $\rho_h=0$. Moreover,
+\begin{enumerate}
+\item[(i)] when $r'(p)=0$, all shocks share the same incidence,
+$I_h=I_c=I_t=(1-r)\rho_c>0$,
+\item[(ii)] when $\beta<1$ and $r'(p)>0$, $I_h<I_c<I_t$,
+\item[(iii)] when $\beta<1$ and $r'(p)<0$, $0<I_t<I_c<I_h$, and
+\item[(iv)] when $\beta=1$, $I_t=I_c>0$, with $I_h<I_c$ if and only if
+$r'(p)>0$ and $I_h>I_c$ if and only if $r'(p)<0$.
+\end{enumerate}
+\end{result}
+\begin{proof}
+Dividing $dCS/dx=-Q(1-r)\rho_x$ by $d\pi/dx=-Q b_x$ (with $t>0$ for
+$x=\beta$) and substituting \eqref{eq:mono-rho-h} and \eqref{eq:mono-rho-t}
+gives all four ratios. Result~\ref{res:mono-pt-signs} gives $I_c>0$ and
+$I_t>0$, and $I_h=\frac{1-r}{r}\rho_h$ shares the sign of $\rho_h$.
+Parts~(i) through (iv) follow from $\varepsilon_D<0$, $r>0$, and $\theta>0$.
+\end{proof}
+
+The incidence ordering reflects how the monopolist avoids each shock when
+$\beta<1$. If $r'(p)>0$, raising price increases returns, which generates
+extra tax refunds (encouraging higher tax pass-through $I_t$) while
+inflating handling bills (restraining handling pass-through $I_h$).
+Production cost sits between the two because it applies equally to kept and
+returned units, giving $I_h<I_c<I_t$. When $r'(p)<0$, both incentives
+reverse and $0<I_t<I_c<I_h$.
+
+We next check Monopoly Principle~1 of \citet{weyl2013pass} (physical
+incidence neutrality) under product returns. Under seller remittance at list
+price $p_S>t>0$, seller effective per-unit revenue is
+$\mu^S(p_S)\equiv\mu(p_S,h,t,\beta)$. Suppose instead that the buyer remits
+the unit tax $t>0$ at checkout and receives refund $(1-\beta)t$ on a return,
+losing $\beta t$ if returning. Let $p_B>0$ be the seller's list price under
+buyer remittance. Keeping yields $u-(p_B+t)$ and returning yields
+$-\kappa_i-\beta t$, so buyer $i$ returns if and only if
+$u<\tilde p-\kappa_i$, where $\tilde p\equiv p_B+(1-\beta)t$. Expected
+consumer surplus under buyer remittance is therefore
+\[
+  cs_i^B(p_B;t,\beta)
+  =
+  \mathbb{E}_{u\sim G_i}\bigl[\max(u-(p_B+t),\,-\kappa_i-\beta t)\bigr]
+  =
+  \mathbb{E}_{u\sim G_i}\bigl[\max(u-\tilde p,\,-\kappa_i)\bigr] - \beta t
+  =
+  cs_i(\tilde p) - \beta t.
+\]
+Buyer $i$ purchases if and only if $cs_i(\tilde p)\geq\beta t$. Letting
+$r^B$ denote the resulting aggregate return rate among buyers, the seller's
+expected net receipt per sale is
+$\mu^B=(1-r^B)p_B-r^B h=(1-r^B)\bigl[\tilde p-(1-\beta)t\bigr]-r^B h$.
+Comparing buyer and seller remittance yields the exact domain of Principle~1
+under returns.
+
+\begin{result}[Physical incidence neutrality under returns]
+\label{res:mono-principle1}
+Compare seller remittance at list price $p_S>t>0$ with buyer remittance at
+list price $p_B>0$.
+\begin{enumerate}
+\item[(i)] If $\beta=0$ (full tax refund on returns), seller remittance at
+$p_S$ and buyer remittance at $p_B=p_S-t>0$ induce the exact same purchase
+decisions, return decisions, allocation, consumer surplus, profit, and tax
+revenue for arbitrary return primitives.
+\item[(ii)] Let $\bar r\in(0,1)$ and $\bar\theta\equiv 1-(1-\beta)\bar r$.
+For any $\beta\in[0,1]$ with $p_S>\frac{\bar\theta}{1-\bar r}t$, set
+$p_B=p_S-\frac{\bar\theta}{1-\bar r}t>0$ (so
+$\tilde p=p_S-\frac{\beta t}{1-\bar r}$). Suppose $\phi_i(x)\equiv\bar r$
+for all types $i$ with $v_i\geq\tilde p$ and all
+$x\in[\tilde p,\min(p_S,v_i)]$ (as when each $G_i$ satisfies
+$G_i(\tilde p-\kappa_i)=\bar r$ and places zero mass on
+$[\tilde p-\kappa_i,\min(p_S,v_i)-\kappa_i]$). Then pointwise equivalence
+between seller remittance at $p_S$ and buyer remittance at $p_B$ holds, and
+equilibrium neutrality holds when this homogeneity applies across the
+relevant price range.
+\item[(iii)] When $\beta>0$ and $t>0$, neutrality generally fails under any
+of three return channels. With active behavioral responses
+($\partial\phi_i/\partial p>0$), buyer remittance lowers inframarginal
+return probabilities at fixed gross sales $Q$. With within-cohort
+heterogeneity in $\phi_i$, buyer remittance screens out higher-return buyers
+within each $v_i$ cohort. Under pure across-$v_i$ selection
+($\phi_i(p)\equiv\phi(v_i)$), let $g(v)\equiv(1-\phi(v))(v-\tilde p)$.
+Either $g(v)-\beta t$ fails to cross zero uniquely from below on
+$(\tilde p,\overline p)$ (yielding either $Q=0$ or a non-upper-tail buyer
+pool), or $g(v)-\beta t$ crosses zero uniquely from below at a single
+interior cutoff $\hat v\in(\tilde p,\overline p)$ solving
+$(1-\phi(\hat v))(\hat v-\tilde p)=\beta t$ (for instance when $g$ is
+strictly increasing on $(\tilde p,\overline p)$ with
+$\sup_{v<\overline p}g(v)>\beta t$, and $p_B>0$ when
+$\hat v>(1-\beta)t+\beta t/(1-\phi(\hat v))$), leaving a non-zero gap
+between buyer-remittance seller receipt $\mu^B(\hat v)$ and
+seller-remittance receipt $\mu^S(\hat v)$ at $p_S=\hat v$,
+\[
+  \mu^B(\hat v) - \mu^S(\hat v)
+  =
+  \beta t\,\frac{r(\hat v)-\phi(\hat v)}{1-\phi(\hat v)},
+\]
+whenever $r(\hat v)\neq\phi(\hat v)$.
+\end{enumerate}
+\end{result}
+\begin{proof}
+For part~(i), setting $\beta=0$ gives $\tilde p=p_B+t$ and
+$cs_i^B(p_B;t,0)=cs_i(p_B+t)$, so setting $p_S=p_B+t$ yields identical buyer
+decisions and identical per-unit seller receipt $(1-r)(p_S-t)-rh$. For
+part~(ii), the case $\beta=0$ is covered by part~(i), so suppose $\beta>0$
+and set $p_B=p_S-\frac{\bar\theta}{1-\bar r}t>0$, so
+$\tilde p=p_B+(1-\beta)t=p_S-\frac{\beta t}{1-\bar r}<p_S$. For every type
+$i$ with $v_i\geq p_S$, homogeneity on $[\tilde p,p_S]$ gives
+$cs_i(\tilde p)=cs_i(p_S)+\int_{\tilde p}^{p_S}(1-\bar r)\,dx=cs_i(p_S)+\beta t\geq\beta t$,
+so all seller-remittance buyers still purchase. For every type $i$ with
+$v_i\in(\tilde p,p_S)$, homogeneity on $[\tilde p,v_i]$ gives
+$cs_i(\tilde p)=(1-\bar r)(v_i-\tilde p)<(1-\bar r)(p_S-\tilde p)=\beta t$,
+and for $v_i\leq\tilde p$ we have $cs_i(\tilde p)\leq 0<\beta t$, so no
+non-buyer enters. Demand $D(p_S)$, return rate $\bar r$, and seller receipt
+$(1-\bar r)p_B-\bar r h=(1-\bar r)p_S-\bar\theta t-\bar r h=\mu^S(p_S)$
+therefore coincide identically.
+
+For part~(iii), when $\beta t>0$, any marginal buyer under buyer remittance
+satisfies $cs_i(\tilde p)=\beta t>0$ and hence $v_i>\tilde p$. If
+$\tilde p\geq p_S$, then every buyer under buyer remittance has
+$v_i>\tilde p\geq p_S$ and types near $p_S$ fail $cs_i(\tilde p)\geq\beta t$,
+forcing strictly lower gross sales than at $p_S$. Holding gross sales $Q$
+fixed therefore requires $\tilde p<p_S$, which reduces inframarginal return
+probabilities whenever $\partial\phi_i/\partial p>0$. If $\phi_i$ is locally
+constant in $p$ but varies across types with the same $v_i$, the cutoff
+$v_i\geq\tilde p+\beta t/(1-\phi_i)$ eliminates higher-return types within
+each $v_i$ cohort. Under pure across-$v_i$ selection
+$\phi_i(p)\equiv\phi(v_i)$, purchase requires $g(v)\geq\beta t$. If
+$g(v)-\beta t$ fails to cross zero uniquely from below on
+$(\tilde p,\overline p)$, then either no consumer purchases ($Q=0$) or the
+purchase set is not an upper tail $[\hat v,\overline p)$, breaking
+equivalence immediately. If $g(v)-\beta t$ crosses zero uniquely from below
+at $\hat v\in(\tilde p,\overline p)$ (for instance when $g$ is strictly
+increasing on $(\tilde p,\overline p)$, as under $\phi'(v)\leq 0$, with
+$\sup_{v<\overline p}g(v)>\beta t$), buyers purchase if and only if
+$v_i\geq\hat v$ where $(1-\phi(\hat v))(\hat v-\tilde p)=\beta t$,
+preserving $Q=1-F(\hat v)$ and $r^B=r(\hat v)$. Substituting
+$p_B=\hat v-(1-\beta)t-\beta t/(1-\phi(\hat v))$ into $\mu^B(\hat v)$ and
+comparing with $\mu^S(\hat v)=(1-r(\hat v))[\hat v-(1-\beta)t]-\beta t-r(\hat v)h$
+gives
+\[
+  \mu^B(\hat v) - \mu^S(\hat v)
+  =
+  \beta t\left(1 - \frac{1-r(\hat v)}{1-\phi(\hat v)}\right)
+  =
+  \beta t\,\frac{r(\hat v)-\phi(\hat v)}{1-\phi(\hat v)},
+\]
+which is non-zero whenever $r(\hat v)\neq\phi(\hat v)$.
+\end{proof}
+
+Under a full-refund constraint, a seller cannot levy a restocking or upfront
+entry fee. When buyers remit a partially retained tax ($\beta>0$), the
+non-refundable portion $\beta t$ operates as a non-refundable purchase fee
+that decouples the purchase margin ($cs_i(\tilde p)\geq\beta t$) from the
+return threshold $\tilde p$. Even under pure selection with a single cutoff,
+buyer remittance discounts the list price according to the marginal buyer's
+keep rate $1-\phi(\hat v)$ while seller revenue responds according to the
+average keep rate $1-r(\hat v)$. A fully refunded sales tax ($\beta=0$) is
+refunded just like the list price and preserves physical incidence
+neutrality.
+
+%=============================================================================
+\section{Welfare, platform tax design, and efficiency margins}
+\label{sec:mono-welfare}
+%=============================================================================
+
+\subsection{Joint surplus and the ex-ante ex-post decomposition}
+
+Joint surplus of buyers and the monopolist is $W\equiv CS+\pi$. Adding
+$dCS/dx$ and $d\pi/dx$ from Table~\ref{tab:mono_incidence_components} gives
+\begin{equation}
+  \frac{dW}{dx}
+  =
+  -Q\,b_x - Q(1-r)\,\rho_x
+  =
+  -Q\,b_x\,(1+I_x)
+  \qquad\text{(second equality requires $t>0$ when $x=\beta$)}.
+  \label{eq:mono-dW}
+\end{equation}
+Because $I_c>0$ and $I_t>0$ by Result~\ref{res:mono-incidence}, total
+private burden $Q\theta(1+I_t)$ from a tax always exceeds mechanical revenue
+$Q\theta$ by the consumer burden $Q(1-r)\rho_t$, extending Monopoly
+Principle~2 unconditionally to product returns. For handling cost $h$ (and
+$\beta$ at $t>0$), however, whenever $\rho_h<0$ we have $I_h<0$ so private
+burden falls below the direct cost $Qr$. If $I_h<-1$, consumer gains exceed
+monopoly profit losses and joint surplus rises ($dW/dh>0$ and
+$dW/d\beta>0$). At $t=0$, where $V=W$, a higher physical handling cost
+raises social surplus by the theory of the second best, because forcing the
+monopolist to slash her price to deter behavioral returns moves price closer
+to the social optimum by more than the direct handling drain.\footnote{With
+$D(p)=1-p$ on $(0,1)$, $r(p)=p^4$, $C(Q)=0$, $c=0.125$, and $h=t=0$, the
+unique regular optimum is $p=0.5$ with $\rho_c=8/21\approx 0.381$,
+$\rho_h=-1/14\approx -0.071$, $I_c=5/14\approx 0.357$, and
+$I_h=-15/14\approx -1.071<-1$, so $dW/dh>0$.}
+
+At a regular optimum, $\tilde\pi_p=D'(p)(\mu-mc(Q))+Q\mu_p=0$. Expanding
+$\mu_p$ via \eqref{eq:mu-p} yields
+\[
+  -Q(1-r)
+  =
+  \bigl(\mu - mc(Q)\bigr)D'(p)
+  - Q\,r'(p)\bigl[p+h-(1-\beta)t\bigr].
+\]
+Multiplying by $\rho_x$ and substituting into \eqref{eq:mono-dW} gives the
+ex-ante and ex-post decomposition,
+\begin{equation}
+  \frac{dW}{dx}
+  =
+  \underbrace{-Q\,b_x + \bigl(\mu - mc(Q)\bigr)\,\frac{dQ}{dx}}_{\text{ex-ante ($r$ fixed)}}
+  - \underbrace{Q\,r'(p)\,\rho_x\bigl[p+h-(1-\beta)t\bigr]}_{\text{ex-post ($r$ adjusts)}}.
+  \label{eq:mono-dW-decomp}
+\end{equation}
+Because the monopolist optimizes ($\tilde\pi_p=0$), the markup distortion
+plus the ex-post seller return loss must equal minus the inframarginal price
+transfer on kept units, collapsing cleanly to $-Q(1-r)\rho_x$ in
+\eqref{eq:mono-dW}.
+
+\subsection{Social surplus across all four shocks}
+
+Adding platform revenue $G=Qt\theta$ yields social surplus $V=W+G$. Holding
+$(c,h,t,\beta)$ fixed and evaluating $V'(p)=CS'(p)+\tilde\pi_p+G'(p)$ at a
+regular monopoly optimum ($\tilde\pi_p=0$) gives
+\begin{equation}
+  V'(p)
+  =
+  -Q(1-r) + t\,D'(p)\,\frac{d(Q\theta)}{dQ}
+  < 0,
+  \label{eq:mono-Vp}
+\end{equation}
+strictly negative for every $t\geq 0$ because $Q(1-r)>0$, $D'(p)<0$, and
+$d(Q\theta)/dQ>0$ by \eqref{eq:dQtheta-dQ}. From society's perspective, a
+monopolist's list price is therefore always too high, even when $r'(p)<0$
+and even when $\mu\leq mc(Q)$ (including when monopoly dominates perfect
+competition in Result~\ref{res:mono-vs-pc}).
+
+Differentiating $V=CS+\pi+G$ with respect to each shock cancels the direct
+transfers $-Q\theta$ and $-Qrt$ between the monopolist and the platform for
+$t$ and $\beta$, while retaining the real resource drains $-Q$ and $-Qr$ for
+$c$ and $h$,
+\begin{align}
+  \frac{dV}{dc}
+  &=
+  -Q + V'(p)\,\rho_c < -Q < 0,
+  \qquad
+  \frac{dV}{dh}
+  =
+  -Qr + V'(p)\,\rho_h,
+  \label{eq:mono-dV-ch} \\
+  \frac{dV}{dt}
+  &=
+  V'(p)\,\rho_t
+  =
+  -Q(1-r)\,\rho_t
+  + t\,D'(p)\,\rho_c\left(\frac{d(Q\theta)}{dQ}\right)^2
+  < 0,
+  \label{eq:mono-dV-dt} \\
+  \frac{dV}{d\beta}
+  &=
+  V'(p)\,\rho_\beta
+  =
+  t\,V'(p)\,\rho_h
+  =
+  \frac{t\,\rho_h}{\rho_t}\,\frac{dV}{dt}.
+  \label{eq:mono-dV-dbeta}
+\end{align}
+Using $D'(p)=-Q/ms(Q)$ in \eqref{eq:mono-Vp} factors $V'(p)$ cleanly as
+\begin{equation}
+  V'(p)
+  =
+  -Q(1-r)\left(1 + \frac{t}{(1-r)\,ms(Q)}\,\frac{d(Q\theta)}{dQ}\right),
+  \label{eq:mono-Vp-factored}
+\end{equation}
+which isolates $I_h=\frac{1-r}{r}\rho_h$ inside $dV/dh=-Qr+V'(p)\rho_h$.
+Differentiating $G=t\,Q\theta$ directly gives
+\[
+  \frac{dG}{dt}
+  =
+  Q\theta + t\theta\,\frac{dQ}{dt} - tQ(1-\beta)\,r'(p)\,\rho_t.
+\]
+Adding this expression to \eqref{eq:mono-dW-decomp} cancels both the direct
+tax transfer $Q\theta$ and the refunded-tax transfer
+$(1-\beta)tQ\,r'(p)\rho_t$, yielding the ex-ante and ex-post form of
+$dV/dt$,
+\begin{equation}
+  \frac{dV}{dt}
+  =
+  \bigl(\mu - mc(Q) + t\theta\bigr)\,\frac{dQ}{dt}
+  - Q\,r'(p)\,(p+h)\,\rho_t.
+  \label{eq:mono-dV-EAEP}
+\end{equation}
+
+\begin{result}[Social surplus under monopoly across all shocks]
+\label{res:mono-tax-welfare}
+At any regular monopoly optimum with $t\geq 0$, raising list price strictly
+lowers social surplus ($V'(p)<0$), and the four shocks affect social surplus
+as follows.
+\begin{enumerate}
+\item[(i)] \emph{Production cost and unit tax.} $dV/dc<-Q<0$ and $dV/dt<0$
+strictly for all $t\geq 0$.
+\item[(ii)] \emph{Retained tax share and stakeholder alignment.} For $t>0$,
+$dV/d\beta>0$ if and only if $\rho_h<0$ ($ms(Q)\,r'_b(p)>\phi(p,p)$),
+$dV/d\beta=0$ if and only if $\rho_h=0$, and $dV/d\beta<0$ if and only if
+$\rho_h>0$. Whenever $\rho_h<0$, raising $\beta$ simultaneously raises
+social surplus, consumer surplus, and platform revenue ($dV/d\beta>0$,
+$dCS/d\beta>0$, $dG/d\beta>0$). Whenever $\rho_h>0$, raising $\beta$ lowers
+both social surplus and consumer surplus, while along any smooth branch of
+regular optima extending to $t=0$ it still raises platform revenue for
+sufficiently small $t>0$.
+\item[(iii)] \emph{Handling cost.} Whenever $\rho_h\geq 0$,
+$dV/dh\leq -Qr<0$. In general, $dV/dh>0$ if and only if
+\begin{equation}
+  I_h
+  <
+  -\left(1 + \frac{t}{(1-r)\,ms(Q)}\,\frac{d(Q\theta)}{dQ}\right)^{-1},
+  \label{eq:mono-dVdh-thresh}
+\end{equation}
+where the right-hand side equals $-1$ at $t=0$ and lies strictly in $(-1,0)$
+for all $t>0$.
+\end{enumerate}
+\end{result}
+\begin{proof}
+Equation \eqref{eq:mono-Vp} gives $V'(p)<0$, and Result~\ref{res:mono-pt-signs}
+gives $\rho_c>0$ and $\rho_t>0$, yielding part~(i). For part~(ii),
+\eqref{eq:mono-dV-dbeta} signs $dV/d\beta$ opposite to $\rho_h$ for $t>0$.
+Combined with $dCS/d\beta=-Q(1-r)t\rho_h$ and Result~\ref{res:mono-qty-cs}(v),
+$\rho_h<0$ gives $dV/d\beta>0$, $dCS/d\beta>0$, and $dG/d\beta>0$, whereas
+$\rho_h>0$ gives $dV/d\beta<0$ and $dCS/d\beta<0$. Along a smooth branch of
+regular optima extending to $t=0$, $Q(t)r(p(t))$ stays strictly positive and
+the $t^2$ term in \eqref{eq:dG-tbeta} stays $O(t^2)$, so $dG/d\beta>0$ for
+sufficiently small $t>0$. For part~(iii), substituting
+\eqref{eq:mono-Vp-factored} and $(1-r)\rho_h=r I_h$ into
+$dV/dh=-Qr+V'(p)\rho_h$ gives
+\[
+  \frac{dV}{dh}
+  =
+  -Qr\left[1 + I_h\left(1 + \frac{t}{(1-r)\,ms(Q)}\,\frac{d(Q\theta)}{dQ}\right)\right].
+\]
+Since $Qr>0$ and the inner parenthesis equals $1$ at $t=0$ and strictly
+exceeds $1$ for $t>0$, $dV/dh>0$ holds if and only if
+\eqref{eq:mono-dVdh-thresh}.
+\end{proof}
+
+Two policy insights stand out in Result~\ref{res:mono-tax-welfare}. First,
+part~(ii) reverses the competitive policy prescription for $\beta$. Under
+perfect competition, negative selection ($r'<0$ at small $t$) calls for
+raising $\beta$ to screen out returners, whereas rising returns ($r'>0$ with
+positive competitive pass-through) call for refunding the tax ($\beta=0$).
+Under monopoly, negative selection always gives $\rho_h>0$ so raising
+$\beta$ strictly hurts welfare, whereas strong behavioral returns
+($ms\cdot r'_b>\phi(p,p)$, which can hold even when $\mu_p>0$ and
+competitive pass-through is positive) make raising $\beta$ strictly
+beneficial for social surplus, consumers, and platform revenue alike.
+Second, in part~(iii), why does a positive tax $t>0$ relax the threshold for
+$dV/dh>0$ from $-1$ into $(-1,0)$? When $\rho_h<0$, the handling-cost
+increase induces a price cut that expands the effective tax base $Q\theta$
+and raises platform revenue ($dG/dh>0$). Social surplus can therefore rise
+even when joint buyer-seller surplus falls ($I_h\in(-1,0)$), provided the
+fiscal externality $dG/dh$ outweighs the private loss $-dW/dh$.
+
+\subsection{Revenue-neutral platform tax design}
+
+Suppose the platform holds its tax revenue $G=t\,Q\,\theta(p,\beta)$
+constant while shifting tax weight between the general unit tax $t>0$ and
+the retained return share $\beta\in[0,1]$. Under perfect competition,
+price-taking sellers care only about expected tax per sale $t\theta$, so
+holding $G=Q(t\theta)$ fixed leaves $p$, $Q$, $CS$, $PS$, and $V$ unchanged
+($\left.dV/d\beta\right|_G=0$ whenever $dG/dt\neq 0$). Under monopoly,
+internalizing $r'(p)$ breaks this neutrality.
+
+Assume the equilibrium lies on the upward-sloping side of the Laffer curve
+($dG/dt>0$). If instead $dG/dt\leq 0$, cutting $t$ at fixed $\beta$ already
+raises consumer surplus, monopoly profit, social surplus, and weakly raises
+platform revenue. Along $dG=0$ with $dG/dt>0$, the compensating tax
+adjustment is $\left.dt/d\beta\right|_G=-(dG/d\beta)/(dG/dt)$. Let
+$A\equiv d(Qr)/dQ$ and $B\equiv d(Q\theta)/dQ>0$, so $\rho_h=A\rho_c$ and
+$\rho_t=B\rho_c$. Substituting \eqref{eq:dG-tbeta} into
+\[
+  \left.\frac{dp}{d\beta}\right|_{G}
+  =
+  \frac{\rho_\beta\dfrac{dG}{dt} - \rho_t\dfrac{dG}{d\beta}}{dG/dt}
+\]
+cancels the $t^2 A B^2 (dQ/dc)$ terms identically, leaving
+\[
+  \left.\frac{dp}{d\beta}\right|_{G}
+  =
+  \frac{t\,Q\,\rho_c}{dG/dt}\bigl(\theta A - r B\bigr).
+\]
+Using \eqref{eq:dQr-dQ}, \eqref{eq:dQtheta-dQ}, and $\theta+(1-\beta)r=1$,
+the bracket simplifies to a single term,
+\begin{equation}
+  \theta\,\frac{d(Qr)}{dQ} - r\,\frac{d(Q\theta)}{dQ}
+  =
+  \theta\left(r + \frac{p\,r'(p)}{\varepsilon_D(p)}\right)
+  - r\left(\theta - (1-\beta)\,\frac{p\,r'(p)}{\varepsilon_D(p)}\right)
+  =
+  \frac{p\,r'(p)}{\varepsilon_D(p)}.
+  \label{eq:thetaA-rB}
+\end{equation}
+Differentiating $G=t\,Q\theta$ and substituting the envelope relation
+$d\pi=-Q\theta\,dt-Qrt\,d\beta$ yields
+$dG=-d\pi+t\,D'(p)\,B\,dp$, so setting $dG=0$ gives
+$\left.d\pi/d\beta\right|_G=t\,D'(p)\,B\left.dp/d\beta\right|_G$.
+
+\begin{result}[Revenue-neutral tax reform under monopoly]
+\label{res:mono-rev-neutral}
+At any regular monopoly optimum with $t>0$ and $dG/dt>0$, a local
+revenue-neutral shift between $t$ and $\beta$ (requiring $\beta<1$ to raise
+$\beta$ and $\beta>0$ to lower $\beta$) satisfies
+\begin{align}
+  \left.\frac{dp}{d\beta}\right|_{G}
+  &=
+  \frac{t\,Q\,\rho_c}{dG/dt}\cdot\frac{p\,r'(p)}{\varepsilon_D(p)},
+  &
+  \left.\frac{dCS}{d\beta}\right|_{G}
+  &=
+  -Q(1-r)\left.\frac{dp}{d\beta}\right|_{G},
+  \label{eq:rev-neutral-p-CS} \\
+  \left.\frac{d\pi}{d\beta}\right|_{G}
+  &=
+  t\,D'(p)\,\frac{d(Q\theta)}{dQ}\left.\frac{dp}{d\beta}\right|_{G},
+  &
+  \left.\frac{dV}{d\beta}\right|_{G}
+  &=
+  V'(p)\left.\frac{dp}{d\beta}\right|_{G}.
+  \label{eq:rev-neutral-pi-V}
+\end{align}
+Consequently, $\left.dp/d\beta\right|_G$ has the opposite sign of $r'(p)$,
+and consumer surplus, monopoly profit, and social surplus all share the
+exact sign of $r'(p)$,
+\[
+  \operatorname{sgn}\!\left(\left.\frac{dCS}{d\beta}\right|_{G}\right)
+  =
+  \operatorname{sgn}\!\left(\left.\frac{d\pi}{d\beta}\right|_{G}\right)
+  =
+  \operatorname{sgn}\!\left(\left.\frac{dV}{d\beta}\right|_{G}\right)
+  =
+  \operatorname{sgn}\!\bigl(r'(p)\bigr).
+\]
+Whenever $r'(p)>0$ (even if $\rho_h>0$) and $\beta<1$, raising $\beta$ and
+cutting $t$ at fixed platform revenue is a strict Pareto improvement for
+consumers, the monopolist, and society. Whenever $r'(p)<0$ and $\beta>0$,
+cutting $\beta$ and raising $t$ at fixed platform revenue is a strict Pareto
+improvement. When $r'(p)=0$, the $(t,\beta)$ mix is locally neutral.
+\end{result}
+\begin{proof}
+Equations \eqref{eq:rev-neutral-p-CS} and \eqref{eq:rev-neutral-pi-V} follow
+from \eqref{eq:thetaA-rB}, $dCS=-Q(1-r)\,dp$,
+$dV=dCS+d\pi+dG=V'(p)\,dp$, and the iso-revenue identity
+\[
+  0 = dG = -d\pi + t\,D'(p)\,\frac{d(Q\theta)}{dQ}\,dp.
+\]
+Because $t>0$, $Q>0$, $\rho_c>0$, $dG/dt>0$, $\varepsilon_D<0$, $D'<0$,
+$d(Q\theta)/dQ>0$, and $V'(p)<0$, $\left.dp/d\beta\right|_G$ has the
+opposite sign of $r'(p)$, while $\left.dCS/d\beta\right|_G$,
+$\left.d\pi/d\beta\right|_G$, and $\left.dV/d\beta\right|_G$ all have the
+exact sign of $r'(p)$.
+\end{proof}
+
+To see the economic mechanism in Result~\ref{res:mono-rev-neutral}, first
+hold the monopolist's mechanical tax bill $Q t\theta$ fixed by setting
+$dt=-\frac{rt}{\theta}\,d\beta$, shifting tax from kept sales onto returned
+sales. When $r'(p)>0$, cutting the list price to sell one extra unit lowers
+the return rate and shifts sales away from returned units (now taxed more)
+toward kept units (now taxed less). That lowers the monopolist's marginal
+tax burden and raises marginal revenue, inducing her to cut price and expand
+output. Expanding output strictly expands the effective tax base $Q\theta$
+(since $d(Q\theta)/dQ>0$), creating a platform revenue windfall. To keep
+platform revenue $G$ fixed, the platform rebates that windfall by cutting
+$t$ further, making the change in the monopolist's mechanical tax bill
+strictly negative ($Q\theta\,dt+Qrt\,d\beta<0$). By the envelope theorem,
+monopoly profit strictly rises, consumers strictly gain from the lower
+price, platform revenue stays unchanged, and social surplus rises. When
+$r'(p)<0$, cutting price raises the return rate, so the reverse swap
+($\beta\downarrow$, $t\uparrow$) lowers price and yields a strict Pareto
+improvement. Along any smooth iso-revenue path of regular optima maintaining
+$dG/dt>0$, $t\in(0,p)$, and $p+h-(1-\beta)t>0$, welfare therefore improves
+monotonically up to full retention ($\beta=1$) or the feasibility boundary
+if $r'(p)>0$ throughout, and down to full refund ($\beta=0$) or the
+feasibility boundary if $r'(p)<0$ throughout.
+
+\subsection{Purchase margin and return margin}
+
+Starting from \eqref{eq:mono-dV-EAEP}, substituting
+$r'(p)=r'_b(p)+\frac{f(p)}{D(p)}(r(p)-\phi(p,p))$ with
+$Q\frac{f(p)}{D(p)}\rho_t=-D'(p)\rho_t=-dQ/dt$ and $\mu+t\theta=(1-r)p-rh$
+cancels $r(p)$ identically,
+\begin{equation}
+  \frac{dV}{dt}
+  =
+  \Bigl[
+    \bigl(1-\phi(p,p)\bigr)p - \bigl(mc(Q) + \phi(p,p)h\bigr)
+  \Bigr]\frac{dQ}{dt}
+  - Q(p+h)\,r'_b(p)\,\rho_t.
+  \label{eq:mono-dV-margins-raw}
+\end{equation}
+The bracket is the marginal social surplus of the marginal sale at $v_i=p$
+(expected payment $\bigl(1-\phi(p,p)\bigr)p$ minus marginal social cost
+$mc(Q)+\phi(p,p)h$). Using
+$\bigl(1-\phi(p,p)\bigr)p-\phi(p,p)h=\mu_{\text{marg}}(p)+t\bigl[1-(1-\beta)\phi(p,p)\bigr]$
+and substituting $\mu_{\text{marg}}(p)-mc(Q)$ from \eqref{eq:mono-MR-micro}
+and \eqref{eq:mono-FOC} gives
+\begin{equation}
+  \frac{dV}{dt}
+  =
+  \Bigl[
+    ms(Q)\Bigl((1-r) - r'_b(p)\bigl[p+h-(1-\beta)t\bigr]\Bigr)
+    + t\bigl(1 - (1-\beta)\phi(p,p)\bigr)
+  \Bigr]\frac{dQ}{dt}
+  - Q(p+h)\,r'_b(p)\,\rho_t.
+  \label{eq:mono-dV-margins}
+\end{equation}
+
+\begin{result}[Monopoly purchase and return margins]
+\label{res:mono-margins}
+At any regular monopoly optimum, the selection cross-subsidy wedge
+$\bigl(\phi(p,p)-r(p)\bigr)(p+h)$ cancels out identically from the purchase
+margin in \eqref{eq:mono-dV-margins}.
+\begin{enumerate}
+\item[(i)] On the purchase margin, there is underprovision if and only if
+\[
+  ms(Q)\Bigl((1-r) - r'_b(p)\bigl[p+h-(1-\beta)t\bigr]\Bigr)
+  + t\bigl(1 - (1-\beta)\phi(p,p)\bigr)
+  > 0,
+\]
+and overprovision if and only if the reverse inequality holds. When
+$r'_b(p)=0$, a monopolist strictly underprovides on the purchase margin for
+all $t\geq 0$, regardless of selection.
+\item[(ii)] On the return margin, because $p+h>0$ and $\rho_t>0$ always, a
+higher tax weakly lowers social surplus on the return margin (strictly
+whenever $r'_b(p)>0$).
+\end{enumerate}
+\end{result}
+\begin{proof}
+Part~(i) follows directly from \eqref{eq:mono-dV-margins-raw} and
+\eqref{eq:mono-dV-margins}. Setting $r'_b(p)=0$ leaves
+$ms(Q)(1-r)+t\bigl[1-(1-\beta)\phi(p,p)\bigr]>0$. Part~(ii) follows from
+$-Q(p+h)\,r'_b(p)\,\rho_t\leq 0$ since $Q>0$, $p+h>(1-\beta)t\geq 0$,
+$r'_b(p)\geq 0$, and $\rho_t>0$.
+\end{proof}
+
+Competitive firms take the average return rate $r(p)$ as given, so
+high-return marginal buyers ($\phi(p,p)>r(p)$) are cross-subsidized by
+inframarginal buyers, creating purchase-margin overprovision. A monopolist
+evaluates the marginal sale at $\phi(p,p)$ directly in
+\eqref{eq:mono-MR-micro} and never cross-subsidizes marginal returners by
+mistake. Purchase-margin overprovision under monopoly can arise only when
+the monopolist holds price down to prevent behavioral returns among existing
+buyers ($r'_b(p)$ large). Even then, by Result~\ref{res:mono-tax-welfare}(i),
+the return-margin loss outweighs any purchase-margin gain from raising $t$.
+
+%=============================================================================
+\section{Global incidence}
+\label{sec:mono-global}
+%=============================================================================
+
+Suppose $x\in\{c,h,t,\beta\}$ increases smoothly from $x_0$ to $x_1>x_0$
+(with $t>0$ when $x=\beta$) along a smooth path of regular monopoly optima
+with no discrete price jumps across local maxima or market exit. Write
+$\Delta CS\equiv CS(x_1)-CS(x_0)$ and $\Delta\pi\equiv\pi(x_1)-\pi(x_0)$.
+Integrating local derivatives gives
+\[
+  \Delta CS
+  =
+  -\int_{x_0}^{x_1} Q(x)\bigl(1-r(p(x))\bigr)\,\rho_x(x)\,dx,
+  \qquad
+  \Delta\pi
+  =
+  -\int_{x_0}^{x_1} Q(x)\,b_x(x)\,dx < 0.
+\]
+Writing $dCS/dx = I_x(x)\,(d\pi/dx)$ yields the global incidence ratio,
+\begin{equation}
+  I_{x_0}^{x_1}
+  \equiv
+  \frac{\Delta CS}{\Delta\pi}
+  =
+  \int_{x_0}^{x_1} I_x(x)\,\tilde\omega_x(x)\,dx,
+  \qquad
+  \tilde\omega_x(x)
+  \equiv
+  \frac{Q(x)\,b_x(x)}{\int_{x_0}^{x_1} Q(z)\,b_x(z)\,dz}
+  > 0.
+  \label{eq:mono-global-incidence}
+\end{equation}
+
+\begin{result}[Monopoly global incidence]
+\label{res:mono-global}
+Along any smooth path of regular monopoly optima from $x_0$ to $x_1>x_0$
+(with $t>0$ when $x=\beta$), global incidence \eqref{eq:mono-global-incidence}
+is a convex average of local incidence $I_x(x)$ with strictly positive
+weights $\tilde\omega_x(x)>0$. In particular, $I_{c_0}^{c_1}>0$ and
+$I_{t_0}^{t_1}>0$ always, and $I_{h_0}^{h_1}$ (and $I_{\beta_0}^{\beta_1}$)
+share the sign of $\rho_h$ whenever $\rho_h$ keeps a constant sign along the
+path.
+\end{result}
+\begin{proof}
+Because $Q(x)>0$ and $b_x(x)>0$ everywhere on $[x_0,x_1]$,
+$d\pi/dx=-Q(x)b_x(x)<0$, so $\Delta\pi<0$ and $\tilde\omega_x(x)>0$ with
+$\int_{x_0}^{x_1}\tilde\omega_x(x)\,dx=1$. Sign preservation follows from
+Result~\ref{res:mono-incidence}.
+\end{proof}
+
+In perfect competition, $dPS/dx$ can switch sign along a path when
+pass-through flips sign, causing global incidence weights to take both signs.
+Under monopoly, every step along a smooth path strictly lowers profit, so
+the weights remain strictly positive. Relative to Monopoly Principle~5 of
+\citet{weyl2013pass}, returns replace gross quantity weights $Q$ with
+exposure weights $Q b_x$ and replace pass-through $\rho$ with local
+incidence $I_x$, while non-concavity of $\tilde\pi(p)$ under nonlinear
+$r(p)$ makes smooth-path continuity a substantive requirement because a
+discrete jump across local profit peaks causes $CS$ to jump even though
+$\pi^*$ remains continuous.
+
+%=============================================================================
+\section{Summary tables}
+\label{sec:mono-summary}
+%=============================================================================
+
+Table~\ref{tab:mono_cs_master} summarizes all local comparative statics
+under monopoly, and Table~\ref{tab:pc_vs_mono} contrasts perfect competition
+(where $\varepsilon_S\equiv S'(\mu)\,\mu_p\,p/S(\mu)$ denotes the
+competitive price elasticity of supply) with monopoly across every dimension
+of the theory.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabular}{l>{\raggedright\arraybackslash}p{0.15\textwidth}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\raggedright\arraybackslash}p{0.21\textwidth}}
+\hline
+Outcome & Cost $c$ & Handling cost $h$ & Unit tax $t$ & Share $\beta$ ($t>0$) \\
+\hline
+List price $p$ & $\rho_c>0$ & $<0\Leftrightarrow ms\cdot r'_b>\phi(p,p)$ & $\rho_t>0$ & Same sign as $\rho_h$ \\
+Gross sales $Q$ & $<0$ & $>0\Leftrightarrow\rho_h<0$ & $<0$ & $>0\Leftrightarrow\rho_h<0$ \\
+Kept sales $Q(1-r)$ & $<0$ & $>0\Leftrightarrow\rho_h<0$ & $<0$ & $>0\Leftrightarrow\rho_h<0$ \\
+Total returns $Qr$ & $>0\Leftrightarrow\rho_h<0$ & $\leq 0$ ($<0\Leftrightarrow\rho_h\neq 0$) & $>0\Leftrightarrow\rho_h<0$ & $\leq 0$ ($<0\Leftrightarrow\rho_h\neq 0$) \\
+Return rate $r(p)$ & Sign of $r'(p)$ & $>0\Leftrightarrow r'>0,\rho_h>0$, $<0\Leftrightarrow r'<0$ or $\rho_h<0$ & Sign of $r'(p)$ & $>0\Leftrightarrow r'>0,\rho_h>0$, $<0\Leftrightarrow r'<0$ or $\rho_h<0$ \\
+Consumer surplus $CS$ & $<0$ & $>0\Leftrightarrow\rho_h<0$ & $<0$ & $>0\Leftrightarrow\rho_h<0$ \\
+Monopoly profit $\pi$ & $-Q<0$ & $-Qr<0$ & $-Q\theta<0$ & $-Qrt<0$ \\
+Joint surplus $W$ & $<-Q<0$ & $>0\Leftrightarrow I_h<-1$ & $<-Q\theta<0$ & $>0\Leftrightarrow I_h<-1$ \\
+Platform revenue $G$ & $0$ ($t=0$), $<0$ ($t>0$) & $0$ ($t=0$), $>0\Leftrightarrow\rho_h<0$ ($t>0$) & $>0$ ($t=0$), Laffer ($t>0$) & $>0$ if $\rho_h\leq 0$, Laffer if $\rho_h>0$ \\
+Social surplus $V$ & $<-Q<0$ & $>0\Leftrightarrow$ \eqref{eq:mono-dVdh-thresh} holds & $<0$ & $>0\Leftrightarrow\rho_h<0$ \\
+\hline
+\end{tabular}
+\caption{Summary of local monopoly comparative statics across all four shocks.}
+\label{tab:mono_cs_master}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.24}
+\begin{tabular}{l>{\raggedright\arraybackslash}p{0.31\textwidth}>{\raggedright\arraybackslash}p{0.35\textwidth}}
+\hline
+Dimension & Perfect competition & Monopoly \\
+\hline
+Equilibrium comparison & Benchmark $p^{\text{PC}}$ ($C(0)=0,mc'>0$) & $p^{\text{M}}<p^{\text{PC}}$ and dominates PC if $\mu_p(p^{\text{PC}})<0$ and $\mu\leq\mu(p^{\text{PC}})$ above $p^{\text{PC}}$ \\
+$\rho_c$ & Can be $<0$ ($\mu_p<0$, $|\varepsilon_S|>-\varepsilon_D$) & Always $>0$ (by SOC) \\
+Return curvature $\mu_{pp}$ & Absent from $\rho_c$ & Enters $\rho_c$, and $\mu_{pp}<0$ lowers $\rho_c$ \\
+$\rho_h/\rho_c$, $\rho_t/\rho_c$ & $r$, $\theta$ (all share sign of $\rho_c$) & $\frac{d(Qr)}{dQ}$ (can be $<0$), $\frac{d(Q\theta)}{dQ}>0$ \\
+$\rho_t$ vs $\rho_c$ & $|\rho_t|\leq |\rho_c|$ always & $\rho_t>\rho_c\Leftrightarrow\beta<1$ and $\rho_h<0$ \\
+Local incidence $I_x$ & Identical across $c,h,t$ (and $\beta$ at $t>0$), $>0$ & Shock-specific, $I_c,I_t>0$, $I_h$ can be $<0$ \\
+Pareto-improving shock & Possible when $\rho_c<0$ & Impossible ($d\pi/dx\leq 0$ always) \\
+Tax and social surplus & $dV/dt>0$ if $\rho_c<0$, or $r'<0$ at small $t$ & $dV/dt<0$ strictly for all $t\geq 0$ \\
+Unilateral $dV/d\beta$ ($t>0$) & Same sign as $dV/dt$ & $>0\Leftrightarrow\rho_h<0$ (aligns $V$, $CS$, $G$) \\
+Revenue-neutral $(t,\beta)$ & Neutral ($\left.dV/d\beta\right|_G=0$ for $dG/dt\neq 0$) & When $t>0$ and $dG/dt>0$, $CS,\pi,V$ move with $\operatorname{sgn}(r')$ \\
+Purchase overprovision & Driven by selection ($r'_s<0$) & Selection cancels, needs strong $r'_b>0$ \\
+Global incidence weights & Can take both signs & Strictly positive on smooth paths \\
+\hline
+\end{tabular}
+\caption{Perfect competition versus monopoly under product returns.}
+\label{tab:pc_vs_mono}
+\end{table}
+
+\bibliographystyle{plainnat}
+\bibliography{../references}
+
+\end{document}
