@@ -148,9 +148,23 @@ On the cost side, let $\varepsilon_D(p)\equiv pD'(p)/Q<0$ be the price
 elasticity of demand, and define the inverse elasticity of marginal cost
 directly as $1/\tilde\varepsilon_S\equiv Q\,mc'(Q)/mc(Q)\geq 0$ (which
 equals zero under constant marginal cost, where we maintain the shorthand
-$A/\tilde\varepsilon_S\equiv (1/\tilde\varepsilon_S)A=0$). Using
-$1/p'(Q)=D'(p)$ and Lerner's rule $mc(Q)=p-t+p/\varepsilon_D$ from
-\eqref{eq:wf-foc}, we obtain
+$A/\tilde\varepsilon_S\equiv (1/\tilde\varepsilon_S)A=0$). Equation
+\eqref{eq:wf-foc} and $\varepsilon_D(p)=pD'(p)/Q$ give
+\begin{align}
+  ms(Q)
+  &=
+  -\frac{D(p)}{D'(p)}
+  =
+  -\frac{p}{\varepsilon_D(p)},
+  \label{eq:wf-ms-ed} \\
+  mc(Q)
+  &=
+  p - ms(Q) - t
+  =
+  p - t + \frac{p}{\varepsilon_D(p)}.
+  \label{eq:wf-lerner}
+\end{align}
+Using $1/p'(Q)=D'(p)$ and \eqref{eq:wf-lerner}, we obtain
 \[
   -\frac{mc'(Q)}{p'(Q)}
   =
@@ -171,9 +185,12 @@ $\rho = \bigl[1 + (-\varepsilon_D-1)/\tilde\varepsilon_S + 1/\varepsilon_{ms}\bi
 Under constant marginal cost ($1/\tilde\varepsilon_S=0$),
 $\rho=1/(1+1/\varepsilon_{ms})$, which is below one for strictly log-concave
 demand (for example $\rho=1/2$ for linear demand) and above one for strictly
-log-convex demand. Upward-sloping marginal cost ($1/\tilde\varepsilon_S>0$)
-lowers marginal cost automatically as output falls, reducing the required
-price hike and lowering $\rho$.
+log-convex demand. When marginal cost slopes upward
+($1/\tilde\varepsilon_S>0$), the same rise in $c$ still leads the firm to
+cut quantity, and that cut lowers $C'(Q)$. Marginal cost therefore rises by
+less than the rise in $c$. Quantity does not have to fall as far as it does
+under constant marginal cost. Price moves with quantity along demand, so
+price does not have to rise as far either, and $\rho$ is lower.
 
 \subsection{Local incidence, welfare, and global incidence}
 
