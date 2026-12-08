@@ -20,28 +20,117 @@
 
 \begin{abstract}
 We study a multiproduct monopolist selling two complementary goods individually
-under free full-refund returns when partial returns are allowed. Even though a
-consumer may keep a working item and return only a defective one, consumption
-complementarity induces \emph{endogenous cascade returns}: marginal buyers
-purchase an item only for its synergy with the companion good and voluntarily
-return both items whenever either fails. For a general continuous valuation
-distribution, we decompose demand into standalone orders (return rate $1-q$)
-and cascade orders (return rate $1-q^2$) and characterize the pricing and
-welfare effects of complementarity solely through demand curvature $E$ and a
-dimensionless cascade-return burden $H$. Under free-return mandates, product
-returns can reverse standard Cournot-complements pricing, create a
+under free, full-refund returns when consumers are free to return a single item
+and keep the other. Even under permissive partial returns, consumption
+complementarity generates \emph{endogenous cascade returns}: marginal buyers
+purchase an item solely for its synergy with a companion product and voluntarily
+return both items whenever either fails to fit. Because returning an item is
+free, these marginal buyers ignore the seller's reverse-logistics handling cost.
+For a general continuous valuation distribution, we show that the pricing and
+welfare consequences of complementarity depend solely on two forces: the
+curvature of demand (which governs price pass-through) and the seller's
+cascade-return burden. Under free-return mandates, cascade returns can reverse
+standard Cournot-complements pricing by inducing defensive price hikes, create a
 private--social conflict in which a monopolist profits from complementarity
-while destroying social surplus, or turn a genuine utility synergy into a
-universal Pareto deterioration. Endogenous quality investment is strictly
-stimulated by complementarity and can overturn fixed-quality welfare losses.
-Finally, while free returns and cost-based restocking fees are equivalent for
-independent goods, complementarity breaks this equivalence: a cost-based
-restocking fee eliminates cascade returns and strictly Pareto-dominates a
-free-return mandate.
+while destroying total welfare, or even turn a costless utility synergy into a
+universal Pareto deterioration that harms the firm, consumers, and society
+alike. Allowing the seller to invest in product quality mitigates these losses:
+complementarity strictly stimulates quality investment and can reverse
+fixed-quality welfare losses when quality is responsive. Finally, while free
+returns and cost-based restocking fees are equivalent for independent goods,
+complementarity breaks this equivalence: a modest, cost-based restocking fee
+eliminates cascade returns and strictly improves profit, consumer surplus, and
+total welfare relative to a free-return mandate.
 \end{abstract}
 
 %=============================================================================
+\section{Introduction}
+%=============================================================================
+
+Online retail increasingly revolves around complementary products—matching
+apparel outfits, camera bodies and lenses, smartphones and accessories, or
+coordinated home furnishings—sold individually under generous free-return
+policies. Unlike pure bundles with all-or-nothing return rules, modern retailers
+and platforms routinely allow \emph{partial returns}: a shopper who buys a
+jacket and matching trousers can keep the item that fits and return only the
+one that does not. At the same time, consumer-protection statutes (such as the
+EU Consumer Rights Directive and statutory no-reason full-refund laws) and
+platform guarantees frequently prohibit sellers from charging restocking fees,
+leaving sellers to absorb substantial reverse-logistics, inspection, and
+repackaging costs on every returned item.
+
+This paper asks a basic policy and managerial question: \emph{when products are
+subject to free partial returns, does complementarity raise or lower social
+welfare, and how should regulators and platforms respond?}
+
+At first glance, allowing partial returns might seem to eliminate joint-return
+risk. We show that it does not. When two goods generate consumption synergy, a
+marginal consumer buys an item whose standalone value lies below its price
+purely because she enjoys it alongside the companion product. If the companion
+item fails to fit, the synergy vanishes; even though partial return is freely
+available, the consumer now prefers to return the working item as well.
+Complementarity therefore creates \emph{endogenous cascade returns}—orders
+whose per-unit return rate jumps strictly above the standalone defect rate.
+
+Under free returns, these cascade orders impose an unpriced handling-cost
+externality on the seller. Analyzing a multiproduct monopolist facing a general
+continuous distribution of consumer valuations, we uncover four main results.
+First, every ordered unit splits cleanly into \emph{standalone units} (which
+incur ordinary defect returns) and \emph{cascade units} (which incur both
+ordinary and cascade returns). Locally around independence, the entire pricing
+and welfare impact of complementarity collapses to two sufficient statistics:
+the curvature of demand (equivalently, the monopoly cost pass-through rate) and
+a dimensionless \emph{cascade-return burden} measuring the extra reverse-logistics
+cost relative to the seller's gross cascade margin.
+
+Second, under fixed quality, free returns fundamentally reshape both pricing
+and welfare. To screen out costly cascade orders, the monopolist raises price—a
+screening force that can overturn the classic Cournot complementarity price cut
+and trigger sharp welfare divergences. When demand is convex (high pass-through),
+the seller passes a large share of the screening price hike onto inframarginal
+consumers, creating a \emph{private--social conflict} wedge in which the
+monopolist strictly profits from complementarity while both consumer surplus
+and total welfare fall. When the return burden is still larger, a costless
+utility synergy produces a \emph{curse of complementarity}—a universal Pareto
+deterioration that reduces profit, consumer surplus, and total welfare
+simultaneously. By contrast, when demand is concave (low pass-through), the
+monopolist absorbs more of the return cost itself, leading to market
+\emph{under-provision} of socially beneficial complementarity. A closed-form
+Exponential benchmark confirms that this pricing reversal and welfare conflict
+hold globally for finite complementarity, not merely at the margin.
+
+Third, when product quality is endogenous, complementarity strictly strengthens
+the seller's incentive to invest in reliability or fit across the entire
+privately profitable region. Because cascade orders are retained only when both
+items work, higher quality yields a double dividend on the synergy margin while
+also lowering baseline prices. The resulting positive spillover on inframarginal
+consumers can completely overturn fixed-quality welfare losses when quality is
+sufficiently responsive.
+
+Fourth, our model uncovers a striking policy implication for return regulation.
+For independent products, a free-return mandate and a cost-based restocking fee
+are payoff- and welfare-equivalent: the seller simply lowers the sticker price
+under a restocking fee so that consumers face the exact same effective purchase
+threshold. The moment products are complements, this equivalence breaks down. A
+cost-based restocking fee induces marginal consumers to internalize the
+handling cost on the keep-or-return margin, eliminating cascade returns
+completely for moderate complementarity and strictly Pareto-dominating a
+free-return mandate across profit, consumer surplus, and total welfare. Rather
+than restricting product complementarity, policymakers can cure the distortion
+directly by permitting modest, cost-based restocking fees.
+
+The rest of the paper is organized as follows. Section~\ref{sec:model} sets up
+the model. Section~\ref{sec:behavior} characterizes consumer basket choice,
+partial returns, and endogenous cascade returns. Section~\ref{sec:fixed-q}
+derives the fixed-quality pricing and welfare regimes for general demand and
+verifies them globally in the Exponential benchmark. Section~\ref{sec:quality}
+introduces endogenous quality investment. Section~\ref{sec:restocking} analyzes
+restocking fees and proves the breakdown of return-policy equivalence.
+Section~\ref{sec:discussion} summarizes policy implications.
+
+%=============================================================================
 \section{Model}
+\label{sec:model}
 %=============================================================================
 
 A monopolist sells two symmetric products, $i\in\{1,2\}$, individually at a
@@ -66,9 +155,10 @@ denote the standard curvature of demand, so that $\rho_c(p)\equiv
 1/(2-E(p))$ is the single-product monopoly cost pass-through rate. We maintain
 the standard regularity condition $E(p)<2$ everywhere (strict quasi-concavity
 of single-product profit), ensuring a unique interior monopoly price $p_0>0$
-under independence. Concave demand satisfies $E<0$, linear (Uniform) demand
-satisfies $E=0$, Exponential demand satisfies $E=1$, and Pareto demand
-satisfies $E\in(1,2)$.
+under independence. Concave demand satisfies $E<0$ ($\rho_c<\frac{1}{2}$),
+linear (Uniform) demand satisfies $E=0$ ($\rho_c=\frac{1}{2}$), Exponential
+demand satisfies $E=1$ ($\rho_c=1$), and Pareto demand satisfies $E\in(1,2)$
+($\rho_c>1$).
 
 After purchase, each purchased product $i\in B$ independently fits or works
 with probability $q\in(0,1]$, which measures product quality. Let
@@ -200,9 +290,9 @@ $1-q^2>1-q$.}
 \label{fig:regions}
 \end{figure}
 
-Figure~\ref{fig:regions} illustrates the partition. A key structural property
-follows immediately from Lemma~\ref{lem:regions}: every unit ordered in the
-market belongs to one of two exact categories.
+Figure~\ref{fig:regions} illustrates the partition. A clean structural
+decomposition follows immediately from Lemma~\ref{lem:regions}: every unit
+ordered in the market belongs to one of two categories.
 \begin{enumerate}
 \item \emph{Standalone units}, ordered because $v_i\ge p$ (from $HH$, $S_i$,
   and the primary good in $A_i$), have total volume
@@ -251,12 +341,12 @@ with returns:
   -\frac{\partial\mathrm{CS}(p,\gamma)}{\partial p}
   = q\,Q_S(p) + q^2\,Q_C(p,\gamma),
 \]
-equal to total expected units kept. Notice from \eqref{eq:mC} and
-\eqref{eq:r-gen} the central distortion created by complementarity under free
-returns: cascade units carry a strictly higher return probability ($1-q^2$
-versus $1-q$) and earn a strictly lower margin ($m_C(p)<q\,m_S(p)$ whenever
-$h>0$). In fact, cascade units can lose money ($m_C(p)<0$) even when standalone
-units are strictly profitable ($m_S(p)>0$).
+equal to total expected units kept. Equations~\eqref{eq:mC} and \eqref{eq:r-gen}
+capture the core distortion created by complementarity under free returns:
+cascade units carry a strictly higher return probability ($1-q^2$ versus $1-q$)
+and earn a strictly lower margin ($m_C(p)<q\,m_S(p)$ whenever $h>0$). In fact,
+cascade units can lose money ($m_C(p)<0$) even when standalone units are
+strictly profitable ($m_S(p)>0$).
 
 %=============================================================================
 \section{Monopoly Pricing and Welfare under Fixed Quality}
@@ -271,31 +361,33 @@ the Lerner condition
 \begin{equation}\label{eq:p0}
   m_S(p_0) = q p_0 - (1-q)h = \frac{q}{\eta(p_0)},
 \end{equation}
-with second-order derivative $\Pi_{pp}(p_0,0)=-2f(p_0)q(2-E(p_0))<0$. Define
-the dimensionless \emph{cascade-return burden} at the independent benchmark:
+with second-order derivative $\Pi_{pp}(p_0,0)=-2f(p_0)q(2-E(p_0))<0$. To
+summarize how costly cascade returns are relative to the seller's margin,
+define the dimensionless \emph{cascade-return burden} at $p_0$:
 \begin{equation}\label{eq:H-def}
   H \equiv \frac{(1-q)h}{q\,m_S(p_0)} = \frac{(1-q)h}{q^2/\eta(p_0)} \ge 0.
 \end{equation}
-From \eqref{eq:mC} and \eqref{eq:p0}, the cascade margin at $p_0$ is simply
+From \eqref{eq:mC} and \eqref{eq:p0}, the seller's margin on a cascade unit at
+$p_0$ simplifies to
 \[
-  m_C(p_0) = \frac{q^2}{\eta(p_0)}\,(1-H),
+  m_C(p_0) = \frac{q^2}{\eta(p_0)}\,(1-H).
 \]
-so $H$ measures the extra cascade-return handling cost $(1-q)h$ as a fraction
-of the gross cascade margin $q\,m_S(p_0)$. When $q=1$ or $h=0$, we have $H=0$;
-when $H>1$, every cascade unit ordered at $p_0$ loses money for the seller.
+Thus $H$ measures the extra reverse-logistics cost $(1-q)h$ created by a
+cascade return as a share of the gross cascade margin $q\,m_S(p_0)$. When there
+are no returns ($q=1$) or returns are costless ($h=0$), we have $H=0$; when
+$H>1$, every cascade order at $p_0$ is unprofitable for the seller.
 
 Let $p^\ast(\gamma)$, $\Pi^\ast(\gamma)$, $\mathrm{CS}^\ast(\gamma)$, and
-$W^\ast(\gamma)=\Pi^\ast(\gamma)+\mathrm{CS}^\ast(\gamma)$ denote the
-equilibrium price, profit, consumer surplus, and total social welfare. All
-evaluations below are at $p_0$ (writing $S=S(p_0)$, $\eta=\eta(p_0)$, and
-$E=E(p_0)$).
+$W^\ast(\gamma)=\Pi^\ast(\gamma)+\mathrm{CS}^\ast(\gamma)$ denote equilibrium
+price, profit, consumer surplus, and total social welfare. All evaluations
+below are at $p_0$ (writing $S=S(p_0)$, $\eta=\eta(p_0)$, and $E=E(p_0)$).
 
 \begin{proposition}[Local effects of complementarity]\label{prop:general}
 At $\gamma=0$, introducing complementarity shifts the equilibrium price,
 profit, consumer surplus, and total social welfare according to:
 \begin{align}
   \left.\frac{dp^\ast}{d\gamma}\right|_{\gamma=0}
-  &= \frac{q}{\eta}\,\frac{(1+E)H - E}{2-E},
+  &= S q\,\frac{(1+E)H - E}{2-E},
   \label{eq:dp-dg}\\
   \left.\frac{d\Pi^\ast}{d\gamma}\right|_{\gamma=0}
   &= 2S^2 q^2(1 - H),
@@ -335,7 +427,7 @@ By the implicit function theorem,
   \left.\frac{dp^\ast}{d\gamma}\right|_{\gamma=0}
   = -\frac{\Pi_1'(p_0)}{\Pi_0''(p_0)}
   = \frac{2Sfq^2[(1+E)H-E]}{2fq(2-E)}
-  = \frac{q}{\eta}\,\frac{(1+E)H-E}{2-E},
+  = S q\,\frac{(1+E)H-E}{2-E},
 \]
 proving \eqref{eq:dp-dg}. Next, differentiating $\mathrm{CS}(p^\ast(\gamma),\gamma)$
 at $\gamma=0$ using $\mathrm{CS}_0'(p_0)=-2qS$ yields
@@ -349,19 +441,21 @@ giving \eqref{eq:dCS-dg}. Adding \eqref{eq:dPi-dg} and \eqref{eq:dCS-dg}
 yields \eqref{eq:dW-dg}.
 \end{proof}
 
-Proposition~\ref{prop:general} reveals how returns fundamentally alter the
-pricing and welfare economics of complementarity. Without returns ($H=0$),
-\eqref{eq:dp-dg} reduces to $dp^\ast/d\gamma = -(q/\eta)\frac{E}{2-E}$:
-complementarity lowers price under convex demand ($E>0$, the classic Cournot
-complements effect), raises price under concave demand ($E<0$), and leaves
-price unchanged under linear demand ($E=0$); moreover, profit, consumer
-surplus (for $E>-2$), and total welfare all strictly increase.
+Proposition~\ref{prop:general} clarifies how returns overturn standard
+multiproduct pricing. Without returns ($H=0$), \eqref{eq:dp-dg} reduces to
+$dp^\ast/d\gamma = -Sq\frac{E}{2-E}$: complementarity lowers price under convex
+demand ($E>0$, the classic Cournot complements effect), raises price under
+concave demand ($E<0$), and leaves price unchanged under linear demand ($E=0$);
+moreover, profit, consumer surplus (for $E>-2$), and total welfare all strictly
+increase.
 
-With free returns ($H>0$), cascade returns introduce a \emph{screening force}
-proportional to $(1+E)H$: for every distribution with $E>-1$, higher return
-burden pushes the equilibrium price \emph{upward} to screen out costly
-asymmetric cascade buyers ($A_1, A_2$). The interaction between curvature $E$
-and return burden $H$ generates sharp policy regimes.
+With free returns ($H>0$), cascade returns add a \emph{defensive screening
+force} proportional to $(1+E)H$: for every distribution with $E>-1$, higher
+return burden pushes the equilibrium price \emph{upward} to screen out costly
+asymmetric cascade buyers ($A_1, A_2$). Crucially, how severely this screening
+price hike harms consumers depends on demand curvature $E$—because $E$ governs
+the pass-through rate $\rho_c=1/(2-E)$. The resulting interaction between $E$
+and $H$ produces sharp policy regimes.
 
 \begin{corollary}[Policy regimes under fixed quality]\label{cor:regimes}
 Assume $E\in(-1,2)$ and define the four thresholds
@@ -462,26 +556,29 @@ complementarity while total welfare falls.}
 \label{fig:regimes}
 \end{figure}
 
-Figure~\ref{fig:regimes} maps the full $(E,H)$-plane. Two economic insights
-stand out. First, under free returns, a \emph{costless utility improvement}
-($\gamma>0$) can make every market participant strictly worse off ($H>1$).
-Because marginal cascade buyers ignore the seller's handling cost $h$,
-complementarity induces socially wasteful cascade orders; to screen them out,
-the monopolist raises price so sharply that consumer surplus falls alongside
-profit and total welfare. Second, whenever demand is convex ($E>0$), there is
-a non-empty conflict wedge $H\in(1-E/6,1)$ in which the monopolist still
-strictly profits from complementarity even though the induced price hike and
-cascade-return waste reduce total welfare.
+Figure~\ref{fig:regimes} maps the full $(E,H)$-plane, and pass-through explains
+every region intuitively. First, under convex demand ($E>0$), monopoly
+pass-through $\rho_c=1/(2-E)$ exceeds $1/2$: when the seller raises price to
+screen out cascade returners, it passes a large share of the return burden onto
+inframarginal buyers. Consumer surplus therefore turns negative first (at
+$H_{\mathrm{CS}}$), pulling total welfare negative (at $H_W=1-E/6$) while the
+monopolist still profits ($H<1$), creating the \emph{over-provision conflict
+wedge}. Second, under concave demand ($E<0$), pass-through is below $1/2$, so
+the monopolist absorbs most of the return burden itself; profit turns negative
+at $H=1$ while consumers and total welfare still gain, creating
+\emph{under-provision}. Third, once $H$ exceeds both $1$ and $H_{\mathrm{CS}}$,
+the cascade-return externality is so severe that a costless utility improvement
+($\gamma>0$) makes every market participant strictly worse off.
 
 \subsection{Global Closed-Form Benchmark: Exponential Valuations}
 \label{sec:exp}
 
-To confirm that these mechanisms hold globally for finite complementarity
-$\gamma>0$ (not merely locally around $\gamma=0$), specialize to the
-Exponential distribution $F(v)=1-e^{-v}$ on $[0,\infty)$, for which
-$\eta(p)=1$, $E(p)=1$, $p_0=1+\frac{1-q}{q}h$, and $H=(1-q)h/q^2$. For any
-$p\ge\gamma\ge 0$, direct integration in \eqref{eq:QC} and \eqref{eq:CS-gen}
-gives exact closed forms:
+Because Proposition~\ref{prop:general} characterizes local effects around
+$\gamma=0$, we next specialize to the Exponential distribution $F(v)=1-e^{-v}$
+on $[0,\infty)$ ($E=1$, $\eta=1$, $p_0=1+\frac{1-q}{q}h$, and $H=(1-q)h/q^2$)
+to verify that the same pricing reversal and welfare conflicts hold globally
+for finite $\gamma>0$. For any $p\ge\gamma\ge 0$, direct integration in
+\eqref{eq:QC} and \eqref{eq:CS-gen} yields exact closed forms:
 \begin{align}
   Q_S(p) &= 2e^{-p}, &
   Q_C(p,\gamma) &= 2\gamma e^{\gamma-2p}, \label{eq:exp-Q}\\
@@ -570,13 +667,18 @@ $1.10$ & $1.0$ & $+0.1981$ & $+0.0006$ & $-0.0174$ & $-0.0168$ & $0.527$ \\
 \label{sec:quality}
 %=============================================================================
 
-We now allow the monopolist to choose product quality $q\in(0,1]$ and price $p$
-jointly, incurring a strictly increasing, twice-differentiable, strictly convex
-investment cost $\Phi(q)$. Let $\Pi^\ast(q,\gamma)=\max_p\Pi(p,q,\gamma)$ and
-suppose that at $\gamma=0$, the firm's net profit $\Pi^\ast(q,0)-\Phi(q)$ has
-an interior maximizer $q_0\in(0,1)$ satisfying the strict second-order
-condition $\Phi''(q_0) > \Pi^\ast_{qq}(q_0,0)$. Denote the jointly optimal
-quality by $q^\ast(\gamma)$ and net total welfare by
+So far, product quality $q$ has been fixed, leaving price as the monopolist's
+only response to cascade returns. In practice, however, sellers can also reduce
+returns by investing in better sizing, reliability, or fit guidance. We now
+allow the monopolist to choose quality $q\in(0,1]$ and price $p$ jointly,
+incurring a strictly increasing, twice-differentiable, strictly convex
+investment cost $\Phi(q)$.
+
+Let $\Pi^\ast(q,\gamma)=\max_p\Pi(p,q,\gamma)$ and suppose that at $\gamma=0$,
+the firm's net profit $\Pi^\ast(q,0)-\Phi(q)$ has an interior maximizer
+$q_0\in(0,1)$ satisfying the strict second-order condition
+$\Phi''(q_0) > \Pi^\ast_{qq}(q_0,0)$. Denote the jointly optimal quality by
+$q^\ast(\gamma)$ and net total welfare by
 $W_{\mathrm{tot}}^\ast(\gamma)=\Pi^\ast(q^\ast(\gamma),\gamma)
 -\Phi(q^\ast(\gamma))+\mathrm{CS}^\ast(q^\ast(\gamma),\gamma)$.
 
@@ -661,14 +763,14 @@ dominates any negative fixed-quality term when quality is sufficiently
 responsive.
 \end{proof}
 
-The economics behind Proposition~\ref{prop:quality} is transparent. Because
-cascade orders are kept only when \emph{both} goods work ($q^2$), marginal
-quality improvements prevent cascade returns twice as effectively on the
-synergy margin ($2q$ versus $1$) while also lowering the independent price
-$p_0(q)$ and expanding profitable cascade volume. Higher quality creates a
-first-order positive externality on inframarginal consumers—both directly via
-fewer defective units and indirectly via lower prices—which can fully overturn
-the fixed-quality welfare loss in the conflict wedge.
+The intuition behind Proposition~\ref{prop:quality} is straightforward. Because
+cascade orders are kept only when \emph{both} goods work (probability $q^2$),
+improving quality prevents cascade returns twice as effectively on the synergy
+margin while also lowering the baseline price $p_0(q)$ and expanding profitable
+cascade volume. Higher quality generates a first-order positive externality on
+inframarginal consumers—both directly through fewer defective units and
+indirectly through lower prices—which can fully overturn the fixed-quality
+welfare loss in the conflict wedge.
 
 %=============================================================================
 \section{Return-Policy Design: Breakdown of Restocking-Fee Equivalence}
@@ -676,19 +778,23 @@ the fixed-quality welfare loss in the conflict wedge.
 %=============================================================================
 
 A natural policy question is whether the distortions in
-Section~\ref{sec:fixed-q} arise from complementarity itself or from the
-free-return constraint ($\tau=0$). Suppose the seller (or regulator) instead
-permits a per-unit \emph{restocking fee} $\tau\in[0,h]$: a consumer pays $p$
-upon purchase and receives a partial refund $p-\tau$ upon returning an item.
-The seller's net return loss per returned unit falls to $h-\tau$.
+Section~\ref{sec:fixed-q} stem from complementarity itself or from the
+free-return constraint ($\tau=0$). Consumer-protection laws often mandate free
+full-refund returns on the implicit premise that restocking fees merely shift
+costs onto buyers. We show that while this neutrality premise holds for
+independent goods, it fails sharply for complements.
 
-Let $r\equiv p-\tau>0$ be the ex-post keep-alone threshold. Ex ante, ordering a
-single good $i$ yields expected utility $q(v_i-p)-(1-q)\tau=q(v_i-P_S)$, where
+Suppose the seller (or regulator) permits a per-unit \emph{restocking fee}
+$\tau\in[0,h]$: a consumer pays $p$ upon purchase and receives a partial refund
+$p-\tau$ upon returning an item, reducing the seller's net return loss per
+returned unit to $h-\tau$. Let $r\equiv p-\tau>0$ be the ex-post keep-alone
+threshold. Ex ante, ordering a single good $i$ yields expected utility
+$q(v_i-p)-(1-q)\tau=q(v_i-P_S)$, where
 \[
   P_S \equiv p + \frac{1-q}{q}\,\tau
 \]
 is the consumer's effective standalone purchase threshold. Conditional on
-ordering good $1$ ($v_1\ge P_S$), adding good $2$ yields two cases:
+ordering good $1$ ($v_1\ge P_S$), adding good $2$ splits into two cases:
 \begin{itemize}
 \item If $v_2\ge r$, the consumer keeps good $2$ even when good $1$ fails
   (\emph{no cascade return}), earning incremental expected surplus
@@ -705,14 +811,13 @@ Comparing $P_S-q\gamma$ and $P_C$ against $r=p-\tau$ yields the exact boundary
 \]
 Thus, whenever $\gamma\le\tau/q^2$, \emph{every} buyer of good $2$ has
 $v_2\ge r$: the restocking fee completely eliminates cascade returns in
-equilibrium!
+equilibrium.
 
 Now consider the \emph{cost-based (Pigouvian) restocking fee} $\tau=h$, under
 which the seller incurs zero net loss on returns ($\tau-h=0$) and earns
 $qp=qP_S-(1-q)h=m_S(P_S)$ per ordered unit. Let $\Pi_\tau^\ast(\gamma)$,
 $\mathrm{CS}_\tau^\ast(\gamma)$, and $W_\tau^\ast(\gamma)$ denote the
-resulting equilibrium outcomes under $\tau=h$ (with fixed quality $q$ and
-$h>0$).
+resulting equilibrium outcomes under $\tau=h$ (with fixed quality $q$).
 
 \begin{proposition}[Breakdown of return-policy equivalence under complementarity]
 \label{prop:restocking}
@@ -758,11 +863,13 @@ $qp=qP_S-(1-q)h=m_S(P_S)$. Choosing $p$ is equivalent to choosing $P_S$, so the
 profit function $2S(P_S)m_S(P_S)$ and consumer surplus
 $2q\int_{P_S}^{\bar{v}}(v-P_S)\,dF(v)$ are identical to the free-return problem
 with $p$ replaced by $P_S$. Hence $P_S^\ast(0)=p_0$ (the seller simply lowers
-the sticker price to $p_0-\frac{1-q}{q}h$), and all payoffs coincide.
+the sticker price to $p_0-\frac{1-q}{q}h=\frac{1}{\eta(p_0)}>h$), and all
+payoffs coincide.
 
 For (ii), for any $\gamma\in(0,h/q^2]$, we have $P_S-q\gamma\ge r$, so no
-cascade returns occur. Every ordered unit is kept with probability $q$ and
-earns seller profit $m_S(P_S)$. Total demand is
+cascade returns occur. (Consumers with $v_i<r$ cannot earn positive surplus
+from a cascade order because $r\le P_C$.) Every ordered unit is kept with
+probability $q$ and earns seller profit $m_S(P_S)$. Total demand is
 \[
   Q_\tau(P_S,\gamma)
   = 2S(P_S) + 2S(P_S)\bigl[F(P_S)-F((P_S-q\gamma)^+)\bigr] + O(\gamma^2)
