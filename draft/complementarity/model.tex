@@ -193,9 +193,10 @@ Timing is as follows: (1)~the monopolist sets per-unit price $p$ (and, in
 Section~\ref{sec:quality}, quality $q$ at cost $\Phi(q)$); (2)~each consumer
 observes $(v_1,v_2)$ and chooses a purchase basket $B\subseteq\{1,2\}$;
 (3)~fit indicators $(W_i)_{i\in B}$ are realized and the consumer chooses
-$K\subseteq B$ to maximize $U(K)-p|K|$. Under free returns, consumers do not
-order an item that yields zero expected incremental surplus (equivalently, the
-unique limit as an infinitesimal ordering or return hassle cost $k\to 0^+$).
+$K\subseteq B$ to maximize $U(K)-p|K|$. As a standard tie-breaking rule, when
+indifferent between two baskets, a consumer chooses the smaller basket (in
+particular, she does not order an item that yields zero expected incremental
+surplus).
 
 %=============================================================================
 \section{Partial Returns and Endogenous Cascade Returns}
@@ -1029,6 +1030,57 @@ $\tau=h$, nominal sticker price $p=0.942$ with strictly positive refund
 $r=0.337$), raises profit from $0.2488$ to $0.2623$, raises consumer surplus
 from $0.2431$ to $0.2698$, and raises total welfare from $0.4919$ to $0.5321$—turning
 a welfare loss relative to independence ($W(0)=0.4933$) into a $7.9\%$ gain.
+
+\subsection{Extension: Consumer Return Hassle Costs}
+
+Our baseline model abstracts from non-pecuniary return friction so that the
+free-return externality is completely transparent. Suppose instead that
+returning an item imposes a deadweight \emph{return hassle cost} $\kappa\ge 0$
+on the consumer (packing, printing labels, or drop-off time) that is \emph{not}
+transferred to the seller, while the seller still charges no restocking fee
+($\tau=0$) and incurs handling cost $h$.
+
+Because the consumer pays $\kappa$ upon every return, her ex-post keep-alone
+threshold ($r=p-\kappa$), effective standalone buy threshold
+($P_S=p+\frac{1-q}{q}\kappa$), and cascade buy threshold
+($P_C=p-\gamma+\frac{1-q^2}{q^2}\kappa$) are \emph{identical} to those under a
+restocking fee $\tau=\kappa$. Consequently, the cascade window is
+$\max\{0,\,\gamma-\kappa/q^2\}$, yielding two crisp implications:
+\begin{enumerate}
+\item \emph{Why cascade returns are acute in frictionless e-commerce.} Cascade
+  returns arise only once complementarity exceeds the return-friction threshold
+  ($\gamma>\kappa/q^2$). High return friction naturally suppresses cascade
+  returns; our main mechanism bites precisely in modern online retail where
+  platforms have driven consumer return hassle $\kappa$ close to zero (one-click
+  labels and doorstep pickup) while prohibiting restocking fees ($\tau=0$).
+\item \emph{Restocking fees strictly Pareto-dominate return friction
+  (``sludge'').} Although a deadweight return hassle $\kappa>0$ and an equal
+  restocking fee $\tau=\kappa$ eliminate cascade returns on the exact same range
+  $\gamma\le\kappa/q^2$, they have sharply different welfare consequences. A
+  restocking fee is a \emph{transfer} that the seller rebates through a lower
+  sticker price, leaving profit per ordered unit at $m_S(P_S)=qP_S-(1-q)h$. By
+  contrast, return hassle $\kappa$ is a \emph{deadweight loss} that is not
+  captured by the seller, lowering unit profit to
+  $qp-(1-q)h=qP_S-(1-q)(h+\kappa)$—effectively raising the seller's handling
+  cost from $h$ to $h+\kappa$. Because total demand $Q_\tau(P_S,\gamma)$ is
+  strictly decreasing in $P_S$, profit $Q_\tau(P_S,\gamma)[qP_S-(1-q)\tilde{h}]$
+  is strictly supermodular in $(P_S,\tilde{h})$. Replacing a restocking fee
+  $\tau=\kappa$ with an equal deadweight hassle $\kappa$ therefore strictly
+  reduces seller profit, strictly raises the equilibrium effective price
+  $P_S^\ast$, and—by Roy's identity—strictly reduces consumer surplus and total
+  welfare for \emph{every} distribution $F$ and every $\gamma\in[0,\kappa/q^2]$.
+\end{enumerate}
+Returning to our Exponential example ($q=0.55$, $H=0.90$, $\gamma=0.4$), a
+modest restocking fee $\tau=0.15$ (just above $q^2\gamma=0.121$) raises
+$(\Pi^\ast,\mathrm{CS}^\ast,W^\ast)$ from $(0.2488,0.2431,0.4919)$ under free
+returns to $(0.2623,0.2698,0.5321)$. Achieving the exact same elimination of
+cascade returns via an equal deadweight return hassle $\kappa=0.15$ instead
+pushes the effective price up to $1.566$ and lowers
+$(\Pi^\ast,\mathrm{CS}^\ast,W^\ast)$ to $(0.2304,0.2363,0.4666)$—strictly worse
+than both the restocking fee and free returns. Platforms and regulators should
+therefore keep the return process operationally frictionless ($\kappa\approx 0$)
+while permitting modest, cost-based restocking fees ($\tau>0$) rather than
+deterring returns through administrative hassle.
 
 %=============================================================================
 \section{Discussion and Policy Implications}
