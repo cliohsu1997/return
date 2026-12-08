@@ -107,17 +107,24 @@ also lowering baseline prices. The resulting positive spillover on inframarginal
 consumers can completely overturn fixed-quality welfare losses when quality is
 sufficiently responsive.
 
-Fourth, our model uncovers a striking policy implication for return regulation.
-For independent products, a free-return mandate and a cost-based restocking fee
-are payoff- and welfare-equivalent: the seller simply lowers the sticker price
-under a restocking fee so that consumers face the exact same effective purchase
-threshold. The moment products are complements, this equivalence breaks down. A
-cost-based restocking fee induces marginal consumers to internalize the
-handling cost on the keep-or-return margin, eliminating cascade returns
-completely for moderate complementarity and strictly Pareto-dominating a
-free-return mandate across profit, consumer surplus, and total welfare. Rather
-than restricting product complementarity, policymakers can cure the distortion
-directly by permitting modest, cost-based restocking fees.
+Fourth, our model uncovers a sharp policy implication for return regulation
+rooted in a simple ``two margins, one instrument'' logic. For independent
+products, consumers face only one active decision—whether to buy—because a
+working item is always kept. A restocking fee is therefore completely neutral:
+the seller simply cuts the sticker price to offset the expected fee
+one-for-one, leaving the effective purchase threshold, profit, consumer
+surplus, and total welfare unchanged. Once products are complements, however, a
+second margin opens up: whether to keep a working item or return it anyway when
+its companion fails. Under a free-return mandate, the seller has only one
+instrument (the sticker price) to control both margins; discouraging costly
+cascade orders forces a blunt price hike that penalizes all buyers, including
+those who never return an item. Permitting a modest, cost-capped restocking fee
+restores a targeted second instrument that charges only returned items. It
+closes the keep-or-return gap that drives cascade returns, removes the need for
+defensive price hikes, and allows the seller to lower the effective price—strictly
+improving profit, consumer surplus, and total welfare relative to a free-return
+mandate. Rather than restricting product complementarity, policymakers can cure
+the distortion directly by permitting modest, cost-based restocking fees.
 
 The rest of the paper is organized as follows. Section~\ref{sec:model} sets up
 the model. Section~\ref{sec:behavior} characterizes consumer basket choice,
@@ -783,54 +790,90 @@ welfare loss in the conflict wedge.
 \label{sec:restocking}
 %=============================================================================
 
-A natural policy question is whether the distortions in
+A natural policy question is whether the pricing reversals and welfare losses in
 Section~\ref{sec:fixed-q} stem from complementarity itself or from the
-free-return constraint ($\tau=0$). Consumer-protection laws often mandate free
-full-refund returns on the implicit premise that restocking fees merely shift
-costs onto buyers. We show that while this neutrality premise holds for
-independent goods, it fails sharply for complements.
+free-return mandate ($\tau=0$). Consumer-protection statutes often prohibit
+restocking fees on the intuitive premise that such fees merely shift costs onto
+buyers. We show that this neutrality logic holds for independent goods but
+breaks down sharply for complements because of a simple \emph{two margins, one
+instrument} mechanism.
 
-Suppose the seller (or regulator) permits a per-unit \emph{restocking fee}
-$\tau\in[0,h]$: a consumer pays $p$ upon purchase and receives a partial refund
-$p-\tau$ upon returning an item, reducing the seller's net return loss per
-returned unit to $h-\tau$. Let $r\equiv p-\tau>0$ be the ex-post keep-alone
-threshold. Ex ante, ordering a single good $i$ yields expected utility
-$q(v_i-p)-(1-q)\tau=q(v_i-P_S)$, where
-\[
-  P_S \equiv p + \frac{1-q}{q}\,\tau
-\]
-is the consumer's effective standalone purchase threshold. Conditional on
-ordering good $1$ ($v_1\ge P_S$), adding good $2$ splits into two cases:
-\begin{itemize}
-\item If $v_2\ge r$, the consumer keeps good $2$ even when good $1$ fails
-  (\emph{no cascade return}), earning incremental expected surplus
-  $q(v_2-P_S)+q^2\gamma\ge 0 \iff v_2\ge P_S - q\gamma$.
-\item If $v_2<r$, good $2$ is cascade-returned whenever good $1$ fails, earning
-  incremental expected surplus $q^2(v_2+\gamma-p)-(1-q^2)\tau\ge 0
-  \iff v_2\ge P_C \equiv p-\gamma+\frac{1-q^2}{q^2}\tau$.
-\end{itemize}
-Comparing $P_S-q\gamma$ and $P_C$ against $r=p-\tau$ yields the exact boundary
-\[
+When products are independent, consumers face only one active decision: whether
+to buy, because any purchased item that works is always kept. A restocking fee
+raises the consumer's expected cost of buying, and the seller neutralizes it
+one-for-one by lowering the sticker price. Once products are complements, a
+second decision margin opens up: whether to keep a working item or return it
+anyway when its companion fails. Under free returns, the seller has only one
+instrument (the sticker price $p$) to manage both margins; screening out costly
+cascade orders requires raising $p$ for everyone, including high-valuation
+buyers who never cascade-return. A modest restocking fee acts directly on the
+second margin—penalizing only returned units—so it eliminates cascade returns
+without distorting the sticker price upward.
+
+\subsection{How a Restocking Fee Closes the Cascade Window}
+
+Suppose the seller is permitted to charge a per-unit \emph{restocking fee}
+$\tau\in(0,h]$ (capped at actual reverse-logistics cost) with a strictly
+positive partial refund $r\equiv p-\tau>0$: a buyer pays $p$ at checkout and
+receives $p-\tau$ upon returning an item, so the seller's net cash flow on a
+returned unit is $\tau-h\le 0$. Because $r>0$, a failed item ($W_i=0$) is
+always returned (yielding $-\tau>-p$). Consumer behavior is governed by three
+transparent thresholds:
+\begin{enumerate}
+\item \emph{Keep-alone threshold ($r=p-\tau$).} If only good $i$ works, keeping
+  it yields $v_i-p$ while returning it yields $-\tau$; thus the consumer keeps
+  a working item alone if and only if $v_i\ge r$.
+\item \emph{Standalone buy threshold ($P_S$).} Ordering a single good $i$ yields
+  expected utility $q(v_i-p)-(1-q)\tau=q(v_i-P_S)$ (for $v_i\ge r$, and
+  $-\tau<0$ for $v_i<r$), where
+  \[
+    P_S \equiv p + \frac{1-q}{q}\,\tau = r + \frac{\tau}{q} > r
+  \]
+  is the consumer's effective standalone purchase price.
+\item \emph{Cascade buy threshold ($P_C$).} Conditional on ordering good $1$
+  ($v_1\ge P_S$), adding good $2$ splits into two cases:
+  \begin{itemize}
+  \item If $v_2\ge r$, the consumer keeps good $2$ even when good $1$ fails
+    (\emph{no cascade return}), earning incremental expected surplus
+    $q(v_2-P_S)+q^2\gamma\ge 0 \iff v_2\ge P_S - q\gamma$.
+  \item If $v_2<r$, the consumer cascade-returns good $2$ whenever good $1$
+    fails, earning incremental expected surplus
+    $q^2(v_2+\gamma-p)-(1-q^2)\tau\ge 0 \iff v_2\ge P_C$, where
+    \[
+      P_C \equiv p - \gamma + \frac{1-q^2}{q^2}\,\tau.
+    \]
+  \end{itemize}
+\end{enumerate}
+
+The fee shifts the two margins in opposite, mutually reinforcing directions: it
+\emph{lowers} the keep-alone threshold $r=p-\tau$ (making a working item more
+attractive to keep) while \emph{raising} the cascade buy threshold $P_C$ (making
+a speculative synergy order more expensive). Comparing both purchase thresholds
+against $r$ yields
+\begin{equation}\label{eq:cascade-window}
   (P_S - q\gamma) - r = q\left(\frac{\tau}{q^2}-\gamma\right),
   \qquad
   r - P_C = \gamma - \frac{\tau}{q^2}.
-\]
-Thus, whenever $\gamma\le\tau/q^2$, \emph{every} buyer of good $2$ has
-$v_2\ge r$: the restocking fee completely eliminates cascade returns in
-equilibrium.
+\end{equation}
+Under free returns ($\tau=0$), the cascade window $[P_C,r)=[p-\gamma,p)$ has
+width $\gamma>0$ for every positive synergy. Under any positive restocking fee
+$\tau>0$, the window shrinks to $\max\{0,\,\gamma-\tau/q^2\}$ and
+\emph{vanishes completely} whenever $\gamma\le\tau/q^2$.
 
-Now consider the \emph{cost-based (Pigouvian) restocking fee} $\tau=h$, under
-which the seller incurs zero net loss on returns ($\tau-h=0$) and earns
-$qp=qP_S-(1-q)h=m_S(P_S)$ per ordered unit. Let $\Pi_\tau^\ast(\gamma)$,
-$\mathrm{CS}_\tau^\ast(\gamma)$, and $W_\tau^\ast(\gamma)$ denote the
-resulting equilibrium outcomes under $\tau=h$ (with fixed quality $q$).
+\subsection{Equivalence under Independence, Pareto Dominance under Complementarity}
+
+Fix quality $q\in(0,1)$ and any handling cost $h>0$. Because $r=P_S-\tau/q$, a
+restocking fee $\tau$ leaves consumers with a strictly positive refund at the
+independent optimum ($P_S=p_0$) whenever $\tau<q p_0$. Let
+$\Pi_\tau^\ast(\gamma)$, $\mathrm{CS}_\tau^\ast(\gamma)$, and
+$W_\tau^\ast(\gamma)$ denote equilibrium profit, consumer surplus, and total
+welfare under a fixed, cost-capped restocking fee $\tau\in(0,\min\{h,qp_0\})$.
 
 \begin{proposition}[Breakdown of return-policy equivalence under complementarity]
 \label{prop:restocking}
-Compare a cost-based restocking fee ($\tau=h$) against a free-return mandate
-($\tau=0$) with fixed quality $q\in(0,1)$ and handling cost
-$0<h<1/\eta(p_0)$ (so that the partial refund $r=p-h$ is strictly positive at
-equilibrium).
+Compare any modest, cost-capped restocking fee $\tau\in(0,\min\{h,qp_0\})$
+against a free-return mandate ($\tau=0$) with fixed quality $q\in(0,1)$ and
+handling cost $h>0$.
 \begin{enumerate}
 \item[(i)] \emph{Equivalence under independence ($\gamma=0$).} Both policies
   yield identical effective standalone thresholds ($P_S^\ast(0)=p_0$), profit,
@@ -841,8 +884,8 @@ equilibrium).
     W_\tau^\ast(0)=W^\ast(0).
   \]
 \item[(ii)] \emph{Strict Pareto dominance under complementarity ($\gamma>0$).}
-  At $\gamma=0$, the cost-based restocking fee removes the cascade-return
-  burden ($H_{\mathrm{eff}}=0$), yielding
+  At $\gamma=0$, the restocking fee eliminates cascade returns completely and
+  removes the cascade-return burden ($H_{\mathrm{eff}}=0$), yielding
   \begin{align*}
     \left.\frac{d\Pi_\tau^\ast}{d\gamma}\right|_{\gamma=0}
     - \left.\frac{d\Pi^\ast}{d\gamma}\right|_{\gamma=0}
@@ -854,65 +897,138 @@ equilibrium).
     - \left.\frac{dW^\ast}{d\gamma}\right|_{\gamma=0}
     &= \frac{6}{2-E}\,D^2 q^2 H > 0.
   \end{align*}
-  In particular, for every $E\in(-1,2)$, a cost-based restocking fee strictly
-  increases profit, consumer surplus, and total social welfare relative to free
-  returns for small complementarity $\gamma>0$, and restores strictly positive
-  welfare gains from complementarity ($d\Pi_\tau^\ast/d\gamma>0$,
-  $d\mathrm{CS}_\tau^\ast/d\gamma>0$, $dW_\tau^\ast/d\gamma>0$).
+  In particular, for every $E\in(-1,2)$, permitting any modest restocking fee
+  $\tau\in(0,\min\{h,qp_0\})$ strictly increases profit, consumer surplus, and
+  total social welfare relative to a free-return mandate for small
+  complementarity $\gamma>0$, and restores strictly positive gains from
+  complementarity ($d\Pi_\tau^\ast/d\gamma>0$, $d\mathrm{CS}_\tau^\ast/d\gamma>0$,
+  $dW_\tau^\ast/d\gamma>0$).
 \end{enumerate}
 \end{proposition}
 
 \begin{proof}
-For (i), at $\gamma=0$ under $\tau=h$, a consumer orders good $i$ iff
-$v_i\ge P_S$, keeps it with probability $q$, and yields seller profit
-$qp=qP_S-(1-q)h=m_S(P_S)$. Choosing $p$ is equivalent to choosing $P_S$, so the
-profit function $2D(P_S)m_S(P_S)$ and consumer surplus
-$2q\int_{P_S}^{\bar{v}}(v-P_S)\,dF(v)$ are identical to the free-return problem
-with $p$ replaced by $P_S$. Hence $P_S^\ast(0)=p_0$ (the seller simply lowers
-the sticker price to $p_0-\frac{1-q}{q}h=\frac{1}{\eta(p_0)}>h$), and all
-payoffs coincide.
+For (i), at $\gamma=0$, a consumer orders good $i$ iff $v_i\ge P_S$, keeps it
+with probability $q$, and returns it only when it fails (probability $1-q$).
+The seller's expected profit per ordered unit is therefore
+\[
+  qp + (1-q)(\tau - h)
+  = q\left(p + \frac{1-q}{q}\tau\right) - (1-q)h
+  = qP_S - (1-q)h = m_S(P_S),
+\]
+which depends on $(p,\tau)$ solely through $P_S$. Because $r=P_S-\tau/q>0$ at
+$P_S=p_0$, choosing $p$ is equivalent to choosing $P_S$: the profit function
+$2D(P_S)m_S(P_S)$ and consumer surplus $2q\int_{P_S}^{\bar{v}}(v-P_S)\,dF(v)$
+coincide identically with the free-return problem upon replacing $p$ by $P_S$.
+Hence $P_S^\ast(0)=p_0$ (the seller simply lowers the sticker price to
+$p_0-\frac{1-q}{q}\tau$, maintaining strictly positive refund
+$r^\ast(0)=p_0-\tau/q>0$), and all payoffs are identical.
 
-For (ii), for any $\gamma\in(0,h/q^2]$, we have $P_S-q\gamma\ge r$, so no
-cascade returns occur. (Consumers with $v_i<r$ cannot earn positive surplus
-from a cascade order because $r\le P_C$.) Every ordered unit is kept with
-probability $q$ and earns seller profit $m_S(P_S)$. Total demand is
+For (ii), fix $\tau\in(0,\min\{h,qp_0\})$ and consider any small
+$\gamma\in(0,\tau/q^2]$ with $P_S$ in a neighborhood of $p_0$ so that
+$r=P_S-\tau/q>0$. We first verify that \emph{no} consumer with
+$\min\{v_1,v_2\}<r$ orders an item with valuation below $r$, so cascade returns
+never occur. By symmetry, suppose $v_2<r$ and consider all three cases for $v_1$:
+\begin{itemize}
+\item If $v_1\ge P_S$ (asymmetric candidate), adding good $2$ yields incremental
+  expected utility at most $q^2(v_2-P_C)<0$, because $v_2<r\le P_C$ by
+  \eqref{eq:cascade-window}.
+\item If $r\le v_1<P_S$ (mixed candidate), buying $\{1,2\}$ keeps good $1$ in
+  $(1,0)$, returns both in $(0,1)$ and $(0,0)$, and keeps at most both in
+  $(1,1)$, yielding expected utility at most
+  \[
+    q(v_1-r)+q^2(v_2+\gamma-r)-2\tau
+    = q(v_1-P_S) + q^2(v_2-P_C) < 0,
+  \]
+  since both $v_1<P_S$ and $v_2<r\le P_C$.
+\item If $v_1<r$ (bilateral candidate), neither item is kept alone, so buying
+  $\{1,2\}$ yields expected utility at most
+  $q^2(v_1+v_2+\gamma-2r)-2\tau < q^2(\gamma-2\tau/q^2) < 0$, because
+  $\gamma\le\tau/q^2<2\tau/q^2$.
+\end{itemize}
+Thus every purchased unit satisfies $v_i\ge r$: it is kept whenever $W_i=1$
+(probability $q$), returned only when $W_i=0$ (probability $1-q$), and earns
+seller profit $qp+(1-q)(\tau-h)=m_S(P_S)$ regardless of $\tau$.
+
+For consumers with $v_1,v_2\ge r$, buying $\{1,2\}$ yields expected utility
+$q(v_1-P_S)+q(v_2-P_S)+q^2\gamma$. Comparing this against buying $\{1\}$,
+$\{2\}$, or $\emptyset$ reproduces the exact purchase regions of
+Lemma~\ref{lem:regions} with $(p,\gamma)$ replaced by $(P_S,q\gamma)$:
+standalone units $2D(P_S)$, asymmetric synergy units
+$2D(P_S)[F(P_S)-F((P_S-q\gamma)^+)]$, and bilateral synergy units
+$2B(P_S,q\gamma)$ (all of which lie strictly above $r$ because
+$P_S-q\gamma\ge r$). Expanding around $\gamma=0$ gives $B(P_S,q\gamma)=O(\gamma^2)$
+and total demand
 \[
   Q_\tau(P_S,\gamma)
-  = 2D(P_S) + 2D(P_S)\bigl[F(P_S)-F((P_S-q\gamma)^+)\bigr] + O(\gamma^2)
-  = 2D(P_S) + 2D(P_S)f(P_S)q\gamma + O(\gamma^2),
+  = 2D(P_S) + 2D(P_S)f(P_S)\,q\gamma + O(\gamma^2),
 \]
 so seller profit is
 \[
   \Pi_\tau(P_S,\gamma)
   = 2D(P_S)m_S(P_S) + \gamma\cdot 2D(P_S)f(P_S)\,q\,m_S(P_S) + O(\gamma^2).
 \]
-Consumer surplus is $\mathrm{CS}_\tau(P_S,\gamma)=\mathrm{CS}_0(P_S)
-+ q^2 D(P_S)^2\gamma + O(\gamma^2)$. Comparing with the proof of
-Proposition~\ref{prop:general}, both $\Pi_\tau(P_S,\gamma)$ and
-$\mathrm{CS}_\tau(P_S,\gamma)$ match the free-return expressions identically
-upon replacing $p$ with $P_S$ and setting $H=0$ (since $q\,m_S(P_S)$ replaces
-$m_C(p)=q\,m_S(p)-(1-q)h$). Evaluating \eqref{eq:dPi-dg}--\eqref{eq:dW-dg} at
-$H=0$ and subtracting the free-return values yields all three differences.
+Likewise, integrating consumer utility over the purchase regions yields
+\begin{align*}
+  \mathrm{CS}_\tau(P_S,\gamma)
+  &= \mathrm{CS}_0(P_S) + q^2\gamma D(P_S)^2
+     + 2q D(P_S)\!\int_{(P_S-q\gamma)^+}^{P_S}\!(v+q\gamma-P_S)\,dF(v)\\
+  &\quad + q\!\iint_{B(P_S,q\gamma)}\!(v_1+v_2+q\gamma-2P_S)\,dF(v_1)\,dF(v_2)
+   = \mathrm{CS}_0(P_S) + q^2 D(P_S)^2\gamma + O(\gamma^2).
+\end{align*}
+Comparing with the proof of Proposition~\ref{prop:general}, both
+$\Pi_\tau(P_S,\gamma)$ and $\mathrm{CS}_\tau(P_S,\gamma)$ match the free-return
+expressions identically upon replacing $p$ with $P_S$ and setting $H=0$ (since
+$q\,m_S(P_S)$ replaces $m_C(p)=q\,m_S(p)-(1-q)h$). Evaluating
+\eqref{eq:dPi-dg}--\eqref{eq:dW-dg} at $H=0$ and subtracting the free-return
+values yields all three differences.
 \end{proof}
 
-In the Exponential benchmark ($F(v)=1-e^{-v}$) with $\gamma\le h/q^2$, the
-global comparison is equally sharp: total demand under $\tau=h$ is
-$2e^{-P_S}+2q\gamma e^{q\gamma-2P_S}$, and the unique global maximizer
-satisfies
+Why does even a small restocking fee improve \emph{consumers'} welfare as well
+as the firm's? Under free returns, the seller's only defense against cascade
+orders is a blunt sticker-price hike that hits every buyer. A restocking fee
+replaces that blunt tax on all purchases with a targeted charge on returned
+items alone. Because the fee prevents marginal synergy buyers from returning
+working items, the seller no longer needs a defensive price hike and instead
+cuts the effective price $P_S^\ast$ (restoring Cournot complementarity pricing
+for $E>0$). Both the avoided reverse-logistics waste and the lower effective
+price flow back to consumers—turning a free-return lose--lose into a strict
+Pareto improvement.
+
+\subsection{Global Benchmark and Full Cost Recovery}
+
+In Proposition~\ref{prop:restocking}, \emph{any} modest fee
+$\tau\in(0,\min\{h,qp_0\})$ achieves the exact same local optimum whenever
+$\gamma\le\tau/q^2$. Globally, setting $\tau$ larger—up to the full cost-based
+(Pigouvian) level $\tau=h$ whenever $h<qp_0$ (equivalently, $h<1/\eta(p_0)$)—has
+two further advantages: it widens the cascade-free complementarity range
+$[0,\tau/q^2]$ as far as possible, and even for very strong complementarity
+($\gamma>h/q^2$) where some cascade returns persist, the seller's cascade margin
+$m_C(P_S,\tau)=q\,m_S(P_S)-(1-q)(h-\tau)$ remains completely free of the
+handling-cost penalty when $\tau=h$.
+
+In the Exponential benchmark ($F(v)=1-e^{-v}$) with $\gamma\le\tau/q^2$ and
+strictly interior equilibrium $P_S^\ast(\gamma)>\max\{q\gamma,\,\tau/q\}$
+(which holds whenever $q\gamma\le 1/2$ and $\tau<q(p_0-1/2)$), the exact global
+total demand is $Q_\tau(P_S,\gamma)=2e^{-P_S}+2q\gamma e^{q\gamma-2P_S}$,
+consumer surplus is
+$\mathrm{CS}_\tau(P_S,\gamma)=2qe^{-P_S}+q^2\gamma e^{q\gamma-2P_S}$, and the
+unique global maximizer satisfies
 \[
   P_S^\ast(\gamma) - p_0
   = -\frac{x_\tau(\gamma)}{1 + 2x_\tau(\gamma)} < 0,
   \qquad x_\tau(\gamma) \equiv q\gamma e^{q\gamma-P_S^\ast(\gamma)} > 0.
 \]
-Unlike free returns (where $H>1/2$ forces a price hike), a cost-based
-restocking fee restores the standard Cournot complementarity price cut
-globally. For instance, at $q=0.55$, $H=0.90$ ($h=0.605<1$), and $\gamma=0.4$,
-switching from free returns ($\tau=0$) to $\tau=h$ lowers the consumer's
-effective price from $1.544$ to $1.437$ (nominal price $p=0.942$, strictly
-positive refund $r=0.337$), raises profit from $0.2488$ to $0.2623$, raises
-consumer surplus from $0.2431$ to $0.2698$, and raises total welfare from
-$0.4919$ to $0.5321$ (turning a welfare loss relative to $W(0)=0.4933$ into a
-$7.9\%$ gain).
+Unlike free returns (where $H>1/2$ forces a price hike), a modest restocking
+fee restores the classic Cournot complementarity price cut globally. For
+instance, at $q=0.55$, $H=0.90$ ($h=0.605<1$), and $\gamma=0.4$ (which falls
+inside the fixed-quality conflict wedge), switching from free returns ($\tau=0$)
+to any cost-capped fee $\tau\in[q^2\gamma,h]=[0.121,0.605]$ eliminates cascade
+returns (cutting the aggregate return rate from $47.8\%$ back to $45.0\%$),
+lowers the consumer's effective purchase price from $1.544$ to $1.437$ (at
+$\tau=h$, nominal sticker price $p=0.942$ with strictly positive refund
+$r=0.337$), raises profit from $0.2488$ to $0.2623$, raises consumer surplus
+from $0.2431$ to $0.2698$, and raises total welfare from $0.4919$ to $0.5321$—turning
+a welfare loss relative to independence ($W(0)=0.4933$) into a $7.9\%$ gain.
 
 %=============================================================================
 \section{Discussion and Policy Implications}
