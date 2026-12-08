@@ -146,19 +146,25 @@ restocking fee $\tau\in[0,h]$.)
 There is a unit mass of consumers. Each consumer has pre-purchase valuations
 $(v_1,v_2)$ drawn independently and identically from a distribution $F$ on
 $[0,\bar{v})$ (with $\bar{v}\le\infty$) having a continuously differentiable,
-strictly positive density $f(v)>0$, survival function $S(v)=1-F(v)$, and hazard
-rate $\eta(v)=f(v)/S(v)$. Let
+strictly positive density $f(v)>0$. Let
 \[
-  E(p) \equiv -\frac{S(p)f'(p)}{f(p)^2} = 1 + \frac{d}{dp}\!\left(\frac{1}{\eta(p)}\right)
+  D(p) \equiv 1-F(p), \qquad D'(p) = -f(p), \qquad D''(p) = -f'(p)
 \]
-denote the standard curvature of demand, so that $\rho_c(p)\equiv
-1/(2-E(p))$ is the single-product monopoly cost pass-through rate. We maintain
-the standard regularity condition $E(p)<2$ everywhere (strict quasi-concavity
-of single-product profit), ensuring a unique interior monopoly price $p_0>0$
-under independence. Concave demand satisfies $E<0$ ($\rho_c<\frac{1}{2}$),
-linear (Uniform) demand satisfies $E=0$ ($\rho_c=\frac{1}{2}$), Exponential
-demand satisfies $E=1$ ($\rho_c=1$), and Pareto demand satisfies $E\in(1,2)$
-($\rho_c>1$).
+denote single-product demand, with hazard rate $\eta(p)=f(p)/D(p)$. The
+standard curvature of demand is
+\[
+  E(p) \equiv \frac{D(p)\,D''(p)}{D'(p)^2}
+  = -\frac{D(p)\,f'(p)}{f(p)^2}
+  = 1 + \frac{d}{dp}\!\left(\frac{1}{\eta(p)}\right),
+\]
+so that $\rho_c(p)\equiv 1/(2-E(p))$ is the single-product monopoly cost
+pass-through rate. We maintain the standard regularity condition $E(p)<2$
+everywhere (equivalently, downward-sloping marginal revenue and strict
+quasi-concavity of single-product profit), ensuring a unique interior monopoly
+price $p_0>0$ under independence. Concave demand satisfies $E<0$
+($\rho_c<\frac{1}{2}$), linear (Uniform) demand satisfies $E=0$
+($\rho_c=\frac{1}{2}$), Exponential demand satisfies $E=1$ ($\rho_c=1$), and
+Pareto demand satisfies $E\in(1,2)$ ($\rho_c>1$).
 
 After purchase, each purchased product $i\in B$ independently fits or works
 with probability $q\in(0,1]$, which measures product quality. Let
@@ -297,7 +303,7 @@ ordered in the market belongs to one of two categories.
 \item \emph{Standalone units}, ordered because $v_i\ge p$ (from $HH$, $S_i$,
   and the primary good in $A_i$), have total volume
   \[
-    Q_S(p) = 2S(p),
+    Q_S(p) = 2D(p),
   \]
   keep probability $q$, return probability $1-q$, and expected seller margin
   \[
@@ -308,7 +314,7 @@ ordered in the market belongs to one of two categories.
   volume
   \begin{equation}\label{eq:QC}
     Q_C(p,\gamma)
-    = 2S(p)\bigl[F(p)-F((p-\gamma)^+)\bigr] + 2B(p,\gamma),
+    = 2D(p)\bigl[F(p)-F((p-\gamma)^+)\bigr] + 2B(p,\gamma),
   \end{equation}
   where $B(p,\gamma)=\Pr(v_1<p,\,v_2<p,\,v_1+v_2\ge 2p-\gamma)$ is the mass of
   region $B$. Each cascade unit is kept only when \emph{both} items work
@@ -329,8 +335,8 @@ Seller profit, aggregate return rate, and consumer surplus are therefore
   \label{eq:r-gen}\\
   \mathrm{CS}(p,\gamma)
   &= \mathrm{CS}_0(p)
-     + q^2\gamma S(p)^2
-     + 2q^2 S(p)\!\int_{(p-\gamma)^+}^{p}\!(v+\gamma-p)\,dF(v) \nonumber\\
+     + q^2\gamma D(p)^2
+     + 2q^2 D(p)\!\int_{(p-\gamma)^+}^{p}\!(v+\gamma-p)\,dF(v) \nonumber\\
   &\quad + q^2\!\iint_{B(p,\gamma)}\!(v_1+v_2+\gamma-2p)\,dF(v_1)\,dF(v_2),
   \label{eq:CS-gen}
 \end{align}
@@ -356,7 +362,7 @@ strictly profitable ($m_S(p)>0$).
 \subsection{General Valuation Distribution}
 
 Under independence ($\gamma=0$), $Q_C(p,0)=0$ and the monopolist solves
-$\max_p 2S(p)[qp-(1-q)h]$. The unique interior optimal price $p_0>0$ satisfies
+$\max_p 2D(p)[qp-(1-q)h]$. The unique interior optimal price $p_0>0$ satisfies
 the Lerner condition
 \begin{equation}\label{eq:p0}
   m_S(p_0) = q p_0 - (1-q)h = \frac{q}{\eta(p_0)},
@@ -380,23 +386,23 @@ $H>1$, every cascade order at $p_0$ is unprofitable for the seller.
 Let $p^\ast(\gamma)$, $\Pi^\ast(\gamma)$, $\mathrm{CS}^\ast(\gamma)$, and
 $W^\ast(\gamma)=\Pi^\ast(\gamma)+\mathrm{CS}^\ast(\gamma)$ denote equilibrium
 price, profit, consumer surplus, and total social welfare. All evaluations
-below are at $p_0$ (writing $S=S(p_0)$, $\eta=\eta(p_0)$, and $E=E(p_0)$).
+below are at $p_0$ (writing $D=D(p_0)$, $\eta=\eta(p_0)$, and $E=E(p_0)$).
 
 \begin{proposition}[Local effects of complementarity]\label{prop:general}
 At $\gamma=0$, introducing complementarity shifts the equilibrium price,
 profit, consumer surplus, and total social welfare according to:
 \begin{align}
   \left.\frac{dp^\ast}{d\gamma}\right|_{\gamma=0}
-  &= S q\,\frac{(1+E)H - E}{2-E},
+  &= D q\,\frac{(1+E)H - E}{2-E},
   \label{eq:dp-dg}\\
   \left.\frac{d\Pi^\ast}{d\gamma}\right|_{\gamma=0}
-  &= 2S^2 q^2(1 - H),
+  &= 2D^2 q^2(1 - H),
   \label{eq:dPi-dg}\\
   \left.\frac{d\mathrm{CS}^\ast}{d\gamma}\right|_{\gamma=0}
-  &= S^2 q^2\,\frac{(2+E) - 2(1+E)H}{2-E},
+  &= D^2 q^2\,\frac{(2+E) - 2(1+E)H}{2-E},
   \label{eq:dCS-dg}\\
   \left.\frac{dW^\ast}{d\gamma}\right|_{\gamma=0}
-  &= S^2 q^2\,\frac{(6-E) - 6H}{2-E}.
+  &= D^2 q^2\,\frac{(6-E) - 6H}{2-E}.
   \label{eq:dW-dg}
 \end{align}
 \end{proposition}
@@ -405,37 +411,37 @@ profit, consumer surplus, and total social welfare according to:
 Expanding \eqref{eq:QC} and \eqref{eq:CS-gen} around $\gamma=0$ gives
 $B(p,\gamma)=O(\gamma^2)$, so
 \[
-  Q_C(p,\gamma) = 2S(p)f(p)\,\gamma + O(\gamma^2),
-  \qquad
-  \mathrm{CS}(p,\gamma) = \mathrm{CS}_0(p) + q^2 S(p)^2\gamma + O(\gamma^2).
+  Q_C(p,\gamma) = 2D(p)f(p)\,\gamma + O(\gamma^2),
+  \quad
+  \mathrm{CS}(p,\gamma) = \mathrm{CS}_0(p) + q^2 D(p)^2\gamma + O(\gamma^2).
 \]
-Hence $\Pi(p,\gamma)=\Pi_0(p)+\gamma\,\Pi_1(p)+O(\gamma^2)$, where
-$\Pi_0(p)=2S(p)m_S(p)$ and $\Pi_1(p)=2S(p)f(p)m_C(p)$. By the envelope theorem,
-$d\Pi^\ast/d\gamma|_{\gamma=0}=\Pi_1(p_0)=2Sf\cdot(q^2/\eta)(1-H)
-=2S^2q^2(1-H)$, proving \eqref{eq:dPi-dg}.
+Hence $\Pi(p,\gamma)=\Pi_0(p)+\gamma\,\Pi_1(p)+O(\gamma^2)$ with
+$\Pi_0(p)=2D(p)m_S(p)$ and $\Pi_1(p)=2D(p)f(p)m_C(p)$. By the envelope
+theorem, $d\Pi^\ast/d\gamma|_{\gamma=0}=\Pi_1(p_0)=2Df(q^2/\eta)(1-H)
+=2D^2q^2(1-H)$, proving~\eqref{eq:dPi-dg}.
 
-Differentiating $\Pi_1(p)$ and using $S'=-f$, $f'=-Ef^2/S$, $m_C'=q^2$, and
+Differentiating $\Pi_1(p)$ and using $D'=-f$, $f'=-Ef^2/D$, $m_C'=q^2$, and
 $m_C(p_0)=(q^2/\eta)(1-H)$ gives
 \begin{align*}
   \Pi_1'(p_0)
-  &= 2\bigl[(-f^2 + Sf')m_C(p_0) + Sfq^2\bigr]
-   = 2\bigl[-(1+E)f^2\cdot\tfrac{q^2 S}{f}(1-H) + Sfq^2\bigr]\\
-  &= 2Sfq^2\bigl[(1+E)H - E\bigr].
+  &= 2\bigl[(-f^2 + Df')m_C(p_0) + Dfq^2\bigr]
+   = 2\bigl[-(1+E)f^2\cdot\tfrac{q^2 D}{f}(1-H) + Dfq^2\bigr]\\
+  &= 2Dfq^2\bigl[(1+E)H - E\bigr].
 \end{align*}
 By the implicit function theorem,
 \[
   \left.\frac{dp^\ast}{d\gamma}\right|_{\gamma=0}
   = -\frac{\Pi_1'(p_0)}{\Pi_0''(p_0)}
-  = \frac{2Sfq^2[(1+E)H-E]}{2fq(2-E)}
-  = S q\,\frac{(1+E)H-E}{2-E},
+  = \frac{2Dfq^2[(1+E)H-E]}{2fq(2-E)}
+  = D q\,\frac{(1+E)H-E}{2-E},
 \]
 proving \eqref{eq:dp-dg}. Next, differentiating $\mathrm{CS}(p^\ast(\gamma),\gamma)$
-at $\gamma=0$ using $\mathrm{CS}_0'(p_0)=-2qS$ yields
+at $\gamma=0$ using $\mathrm{CS}_0'(p_0)=-2qD$ yields
 \[
   \left.\frac{d\mathrm{CS}^\ast}{d\gamma}\right|_{\gamma=0}
-  = q^2 S^2 - 2qS\left.\frac{dp^\ast}{d\gamma}\right|_{\gamma=0}
-  = S^2 q^2\left[1 - \frac{2[(1+E)H-E]}{2-E}\right]
-  = S^2 q^2\,\frac{(2+E)-2(1+E)H}{2-E},
+  = q^2 D^2 - 2qD\left.\frac{dp^\ast}{d\gamma}\right|_{\gamma=0}
+  = D^2 q^2\left[1 - \frac{2[(1+E)H-E]}{2-E}\right]
+  = D^2 q^2\,\frac{(2+E)-2(1+E)H}{2-E},
 \]
 giving \eqref{eq:dCS-dg}. Adding \eqref{eq:dPi-dg} and \eqref{eq:dCS-dg}
 yields \eqref{eq:dW-dg}.
@@ -443,7 +449,7 @@ yields \eqref{eq:dW-dg}.
 
 Proposition~\ref{prop:general} clarifies how returns overturn standard
 multiproduct pricing. Without returns ($H=0$), \eqref{eq:dp-dg} reduces to
-$dp^\ast/d\gamma = -Sq\frac{E}{2-E}$: complementarity lowers price under convex
+$dp^\ast/d\gamma = -Dq\frac{E}{2-E}$: complementarity lowers price under convex
 demand ($E>0$, the classic Cournot complements effect), raises price under
 concave demand ($E<0$), and leaves price unchanged under linear demand ($E=0$);
 moreover, profit, consumer surplus (for $E>-2$), and total welfare all strictly
@@ -690,7 +696,7 @@ Evaluate $(E,H)$ at the independent optimum $(p_0(q_0),q_0)$.
   and complementarity is
   \begin{equation}\label{eq:cross-q-g}
     \left.\frac{\partial^2\Pi^\ast}{\partial q\,\partial\gamma}\right|_{\gamma=0}
-    = 2S^2 q_0\left[
+    = 2D^2 q_0\left[
         2 + \frac{q_0}{(2-E)(1-q_0)}
         \Bigl((3-2E)H + (1+E)H(1-H)\Bigr)
       \right].
@@ -703,7 +709,7 @@ Evaluate $(E,H)$ at the independent optimum $(p_0(q_0),q_0)$.
   \begin{equation}\label{eq:dW-endog}
     \left.\frac{dW_{\mathrm{tot}}^\ast}{d\gamma}\right|_{\gamma=0}
     = \left.\frac{dW^\ast}{d\gamma}\right|_{q=q_0}
-      + \left(\frac{\mathrm{CS}_0^\ast(q_0)}{q_0} + \frac{2Sh}{(2-E)q_0}\right)
+      + \left(\frac{\mathrm{CS}_0^\ast(q_0)}{q_0} + \frac{2Dh}{(2-E)q_0}\right)
         \left.\frac{dq^\ast}{d\gamma}\right|_{\gamma=0},
   \end{equation}
   where the second term is strictly positive whenever
@@ -719,13 +725,13 @@ Evaluate $(E,H)$ at the independent optimum $(p_0(q_0),q_0)$.
 For (i), by symmetry of mixed partials and Proposition~\ref{prop:general},
 \[
   \left.\frac{\partial^2\Pi^\ast}{\partial q\,\partial\gamma}\right|_{\gamma=0}
-  = \frac{d}{dq}\Bigl[2S(p_0(q))f(p_0(q))m_C(p_0(q),q)\Bigr]_{q=q_0}.
+  = \frac{d}{dq}\Bigl[2D(p_0(q))f(p_0(q))m_C(p_0(q),q)\Bigr]_{q=q_0}.
 \]
-Differentiating the independent FOC $p_0-\frac{1-q}{q}h=S(p_0)/f(p_0)$ with
-respect to $q$ using $(S/f)'=E-1$ yields $dp_0/dq=-h/[q^2(2-E)]$. Using
-$(Sf)'=-(1+E)f^2$, we obtain
+Differentiating the independent FOC $p_0-\frac{1-q}{q}h=D(p_0)/f(p_0)$ with
+respect to $q$ using $(D/f)'=E-1$ yields $dp_0/dq=-h/[q^2(2-E)]$. Using
+$(Df)'=-(1+E)f^2$, we obtain
 \[
-  \frac{d(Sf)}{dq} = \frac{1+E}{2-E}\,\frac{f^2 h}{q^2}, \qquad
+  \frac{d(Df)}{dq} = \frac{1+E}{2-E}\,\frac{f^2 h}{q^2}, \qquad
   \frac{dm_C}{dq}
   = 2q(p_0+h) + q^2\frac{dp_0}{dq}
   = \frac{2q}{\eta} + \frac{3-2E}{2-E}\,h,
@@ -754,8 +760,8 @@ $dW_{\mathrm{tot}}^\ast/d\gamma = dW^\ast/d\gamma|_{q=q_0}
 $\mathrm{CS}_0^\ast(q)=2q\int_{p_0(q)}^{\bar{v}}(v-p_0(q))\,dF(v)$ gives
 \[
   \frac{d\mathrm{CS}_0^\ast}{dq}
-  = \frac{\mathrm{CS}_0^\ast(q)}{q} - 2qS\frac{dp_0}{dq}
-  = \frac{\mathrm{CS}_0^\ast(q)}{q} + \frac{2Sh}{(2-E)q} > 0,
+  = \frac{\mathrm{CS}_0^\ast(q)}{q} - 2qD\frac{dp_0}{dq}
+  = \frac{\mathrm{CS}_0^\ast(q)}{q} + \frac{2Dh}{(2-E)q} > 0,
 \]
 proving \eqref{eq:dW-endog}. Because $dq^\ast/d\gamma$ grows without bound as
 $\Phi''(q_0)-\Pi^\ast_{qq}(q_0,0)\to 0^+$, the positive quality-spillover term
@@ -840,13 +846,13 @@ equilibrium).
   \begin{align*}
     \left.\frac{d\Pi_\tau^\ast}{d\gamma}\right|_{\gamma=0}
     - \left.\frac{d\Pi^\ast}{d\gamma}\right|_{\gamma=0}
-    &= 2S^2 q^2 H > 0,\\
+    &= 2D^2 q^2 H > 0,\\
     \left.\frac{d\mathrm{CS}_\tau^\ast}{d\gamma}\right|_{\gamma=0}
     - \left.\frac{d\mathrm{CS}^\ast}{d\gamma}\right|_{\gamma=0}
-    &= \frac{2(1+E)}{2-E}\,S^2 q^2 H,\\
+    &= \frac{2(1+E)}{2-E}\,D^2 q^2 H,\\
     \left.\frac{dW_\tau^\ast}{d\gamma}\right|_{\gamma=0}
     - \left.\frac{dW^\ast}{d\gamma}\right|_{\gamma=0}
-    &= \frac{6}{2-E}\,S^2 q^2 H > 0.
+    &= \frac{6}{2-E}\,D^2 q^2 H > 0.
   \end{align*}
   In particular, for every $E\in(-1,2)$, a cost-based restocking fee strictly
   increases profit, consumer surplus, and total social welfare relative to free
@@ -860,7 +866,7 @@ equilibrium).
 For (i), at $\gamma=0$ under $\tau=h$, a consumer orders good $i$ iff
 $v_i\ge P_S$, keeps it with probability $q$, and yields seller profit
 $qp=qP_S-(1-q)h=m_S(P_S)$. Choosing $p$ is equivalent to choosing $P_S$, so the
-profit function $2S(P_S)m_S(P_S)$ and consumer surplus
+profit function $2D(P_S)m_S(P_S)$ and consumer surplus
 $2q\int_{P_S}^{\bar{v}}(v-P_S)\,dF(v)$ are identical to the free-return problem
 with $p$ replaced by $P_S$. Hence $P_S^\ast(0)=p_0$ (the seller simply lowers
 the sticker price to $p_0-\frac{1-q}{q}h=\frac{1}{\eta(p_0)}>h$), and all
@@ -872,16 +878,16 @@ from a cascade order because $r\le P_C$.) Every ordered unit is kept with
 probability $q$ and earns seller profit $m_S(P_S)$. Total demand is
 \[
   Q_\tau(P_S,\gamma)
-  = 2S(P_S) + 2S(P_S)\bigl[F(P_S)-F((P_S-q\gamma)^+)\bigr] + O(\gamma^2)
-  = 2S(P_S) + 2S(P_S)f(P_S)q\gamma + O(\gamma^2),
+  = 2D(P_S) + 2D(P_S)\bigl[F(P_S)-F((P_S-q\gamma)^+)\bigr] + O(\gamma^2)
+  = 2D(P_S) + 2D(P_S)f(P_S)q\gamma + O(\gamma^2),
 \]
 so seller profit is
 \[
   \Pi_\tau(P_S,\gamma)
-  = 2S(P_S)m_S(P_S) + \gamma\cdot 2S(P_S)f(P_S)\,q\,m_S(P_S) + O(\gamma^2).
+  = 2D(P_S)m_S(P_S) + \gamma\cdot 2D(P_S)f(P_S)\,q\,m_S(P_S) + O(\gamma^2).
 \]
 Consumer surplus is $\mathrm{CS}_\tau(P_S,\gamma)=\mathrm{CS}_0(P_S)
-+ q^2 S(P_S)^2\gamma + O(\gamma^2)$. Comparing with the proof of
++ q^2 D(P_S)^2\gamma + O(\gamma^2)$. Comparing with the proof of
 Proposition~\ref{prop:general}, both $\Pi_\tau(P_S,\gamma)$ and
 $\mathrm{CS}_\tau(P_S,\gamma)$ match the free-return expressions identically
 upon replacing $p$ with $P_S$ and setting $H=0$ (since $q\,m_S(P_S)$ replaces
