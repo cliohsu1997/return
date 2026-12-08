@@ -2,428 +2,836 @@
 
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,patterns,calc}
 \usepackage{hyperref}
 
+\newtheorem{lemma}{Lemma}
 \newtheorem{proposition}{Proposition}
 \newtheorem{corollary}{Corollary}
 
-\title{Complementarity, Product Returns, and Monopoly Welfare}
+\title{Complementarity, Partial Returns, and Monopoly Welfare}
 \author{Draft notes}
 \date{\today}
 
 \begin{document}
 \maketitle
 
+\begin{abstract}
+We study a multiproduct monopolist selling two complementary goods individually
+under free full-refund returns when partial returns are allowed. Even though a
+consumer may keep a working item and return only a defective one, consumption
+complementarity induces \emph{endogenous cascade returns}: marginal buyers
+purchase an item only for its synergy with the companion good and voluntarily
+return both items whenever either fails. For a general continuous valuation
+distribution, we decompose demand into standalone orders (return rate $1-q$)
+and cascade orders (return rate $1-q^2$) and characterize the pricing and
+welfare effects of complementarity solely through demand curvature $E$ and a
+dimensionless cascade-return burden $H$. Under free-return mandates, product
+returns can reverse standard Cournot-complements pricing, create a
+private--social conflict in which a monopolist profits from complementarity
+while destroying social surplus, or turn a genuine utility synergy into a
+universal Pareto deterioration. Endogenous quality investment is strictly
+stimulated by complementarity and can overturn fixed-quality welfare losses.
+Finally, while free returns and cost-based restocking fees are equivalent for
+independent goods, complementarity breaks this equivalence: a cost-based
+restocking fee eliminates cascade returns and strictly Pareto-dominates a
+free-return mandate.
+\end{abstract}
+
 %=============================================================================
 \section{Model}
 %=============================================================================
 
-A monopolist sells a bundle of two symmetric goods at price $p$ with free,
-full-refund returns. Marginal production cost is normalized to zero; handling
-a returned bundle costs the seller $h\ge 0$.
+A monopolist sells two symmetric products, $i\in\{1,2\}$, individually at a
+uniform per-unit price $p>0$. Marginal production cost is normalized to zero.
+In the baseline model, the seller offers free, full-refund \emph{partial
+returns}: a consumer may purchase any basket $B\subseteq\{1,2\}$ and, after
+inspecting the items, may keep any subset $K\subseteq B$ and return the
+remaining items $B\setminus K$ for a refund of $p$ per returned unit. Each
+returned unit imposes a reverse-logistics handling cost $h\ge 0$ on the seller.
+(Section~\ref{sec:restocking} relaxes free returns by introducing a per-unit
+restocking fee $\tau\in[0,h]$.)
 
-There is a unit mass of consumers. Each consumer has binary valuations
-$(v_1,v_2)\in\{0,1\}^2$ for the two goods, known before purchase, with
-marginal probability $\Pr(v_i=1)=\tfrac{1}{2}$ and correlation
-$\rho\in[-1,1]$. The joint distribution of types is
+There is a unit mass of consumers. Each consumer has pre-purchase valuations
+$(v_1,v_2)$ drawn independently and identically from a distribution $F$ on
+$[0,\bar{v})$ (with $\bar{v}\le\infty$) having a continuously differentiable,
+strictly positive density $f(v)>0$, survival function $S(v)=1-F(v)$, and hazard
+rate $\eta(v)=f(v)/S(v)$. Let
 \[
-  \Pr(HH)=\frac{1+\rho}{4}, \qquad
-  \Pr(HL)=\frac{1-\rho}{2}, \qquad
-  \Pr(LL)=\frac{1+\rho}{4},
+  E(p) \equiv -\frac{S(p)f'(p)}{f(p)^2} = 1 - \frac{d}{dp}\!\left(\frac{1}{\eta(p)}\right)
 \]
-where $HH$ denotes $(1,1)$, $HL$ denotes $(1,0)$ or $(0,1)$, and $LL$ denotes
-$(0,0)$. The parameter $\rho$ measures complementarity: when $\rho>0$ the two
-goods are complements (consumers who value one tend to value the other), when
-$\rho=0$ they are independent, and when $\rho<0$ they are substitutes. The
-total valuation $V=v_1+v_2$ has constant mean $\mathbb{E}[V]=1$ and variance
+denote the standard curvature of demand, so that $\rho_c(p)\equiv
+1/(2-E(p))$ is the single-product monopoly cost pass-through rate. We maintain
+the standard regularity condition $E(p)<2$ everywhere (strict quasi-concavity
+of single-product profit), ensuring a unique interior monopoly price $p_0>0$
+under independence. Concave demand satisfies $E<0$, linear (Uniform) demand
+satisfies $E=0$, Exponential demand satisfies $E=1$, and Pareto demand
+satisfies $E\in(1,2)$.
+
+After purchase, each purchased product $i\in B$ independently fits or works
+with probability $q\in(0,1]$, which measures product quality. Let
+$W_i\in\{0,1\}$ denote the realized fit indicator ($\Pr(W_i=1)=q$). A failed
+good ($W_i=0$) yields zero consumption utility and generates no synergy. If a
+consumer keeps subset $K\subseteq B$, her realized gross consumption utility is
 \[
-  \mathrm{Var}(V)=\frac{1+\rho}{2},
+  U(K) =
+  \begin{cases}
+    0 & \text{if } K=\emptyset,\\
+    W_i v_i & \text{if } K=\{i\},\\
+    W_1 v_1 + W_2 v_2 + \gamma W_1 W_2 & \text{if } K=\{1,2\},
+  \end{cases}
 \]
-so higher complementarity is a mean-preserving increase in valuation
-dispersion.
+where $\gamma\ge 0$ measures consumption complementarity (synergy) between the
+two products. Net ex-post payoff is $U(K) - p|K|$.
 
-After purchase, each good $i\in\{1,2\}$ works independently with probability
-$q\in(0,1]$, which measures product quality. Let $W_i\in\{0,1\}$ indicate
-whether good $i$ works, with $\Pr(W_i=1)=q$. If the consumer keeps the bundle,
-she receives realized utility $U=W_1 v_1+W_2 v_2$ and pays $p$. If she returns
-the bundle, she receives a full refund and payoff $0$. Thus she keeps the
-bundle if and only if $U\ge p$. Ex ante, a consumer buys if expected surplus
-is non-negative and keeping occurs with positive probability (so $LL$ types
-never buy).
-
-We first analyze monopoly pricing and welfare for fixed quality $q$, and then
-allow the monopolist to invest in quality $q$ at cost $\Phi(q)$.
+Timing is as follows: (1)~the monopolist sets per-unit price $p$ (and, in
+Section~\ref{sec:quality}, quality $q$ at cost $\Phi(q)$); (2)~each consumer
+observes $(v_1,v_2)$ and chooses a purchase basket $B\subseteq\{1,2\}$;
+(3)~fit indicators $(W_i)_{i\in B}$ are realized and the consumer chooses
+$K\subseteq B$ to maximize $U(K)-p|K|$. Under free returns, consumers do not
+order an item that yields zero expected incremental surplus (equivalently, the
+unique limit as an infinitesimal ordering or return hassle cost $k\to 0^+$).
 
 %=============================================================================
-\section{Monopoly Pricing and the Return-Together Effect}
+\section{Partial Returns and Endogenous Cascade Returns}
+\label{sec:behavior}
 %=============================================================================
 
-Because $U=W_1 v_1+W_2 v_2\in\{0,1,2\}$, demand and return probabilities are
-constant on $(0,1]$ and on $(1,2]$, and zero above $2$. Without loss of
-generality, the monopolist chooses between two prices, $p=1$ and $p=2$.
+Because partial returns are allowed, a consumer who buys both goods faces four
+post-purchase states of $(W_1,W_2)$. If both fail $(0,0)$, she returns both.
+If only good $i$ works, synergy is lost, so she keeps good $i$ (a \emph{partial
+return}) if and only if $v_i\ge p$; otherwise she returns \emph{both} goods (an
+\emph{endogenous cascade return}). If both work $(1,1)$, keeping both yields
+$v_1+v_2+\gamma-2p$, keeping only good $i$ yields $v_i-p$, and returning both
+yields $0$. She therefore keeps both when both work if and only if
+$v_1+v_2+\gamma\ge 2p$, $v_1+\gamma\ge p$, and $v_2+\gamma\ge p$.
 
-\paragraph{Low price ($p=1$).}
-Both $HH$ and $HL$ types buy, giving total demand $Q(1)=(3-\rho)/4$. An $HH$
-buyer keeps the bundle whenever at least one good works, returning only if
-both fail, with probability $(1-q)^2$; she earns expected surplus $q^2$ (the
-event both work, yielding $2-1=1$). An $HL$ buyer keeps whenever her desired
-good works, returning with probability $1-q$, and earns zero expected surplus.
-Seller profit and consumer surplus are
-\begin{align}
-  \Pi(1;q)
-  &= \frac{1+\rho}{4}\bigl[2q-q^2-(1-q)^2 h\bigr]
-     + \frac{1-\rho}{2}\bigl[q-(1-q)h\bigr],
-  \label{eq:Pi1}\\
-  \mathrm{CS}(1;q)
-  &= \frac{1+\rho}{4}\,q^2.
-  \label{eq:CS1}
-\end{align}
-
-\paragraph{High price ($p=2$).}
-Only $HH$ types buy, giving demand $Q(2)=(1+\rho)/4$. Because a single working
-good yields utility $1<2$, an $HH$ buyer now keeps the bundle only if
-\emph{both} goods work, returning the entire bundle together with probability
-$1-q^2$. Raising the price from $1$ to $2$ increases an $HH$ buyer's return
-probability by
-\[
-  (1-q^2)-(1-q)^2 = 2q(1-q),
-\]
-the \emph{return-together effect}: whenever one good works and the other
-fails, the high price induces the consumer to return both goods rather than
-keep the bundle. Profit and consumer surplus are
-\begin{equation}\label{eq:Pi2}
-  \Pi(2;q)=\frac{1+\rho}{4}\bigl[2q^2-(1-q^2)h\bigr],
-  \qquad \mathrm{CS}(2;q)=0.
-\end{equation}
-
-Assume $q>h/(1+h)$ so that serving $HL$ buyers at $p=1$ is profitable
-($q-(1-q)h>0$; note that $\Pi(2;q)>0$ implies $q>\sqrt{h/(2+h)}>h/(1+h)$
-automatically). Subtracting \eqref{eq:Pi1} from \eqref{eq:Pi2} gives
-\begin{equation}\label{eq:diff-Pi}
-  \Pi(2;q)-\Pi(1;q)
-  = \frac{1+\rho}{4}\,q\bigl[3q-2-2(1-q)h\bigr]
-    - \frac{1-\rho}{2}\bigl[q-(1-q)h\bigr].
-\end{equation}
-
-\begin{proposition}[Optimal monopoly price]\label{prop:price}
-Suppose $q>h/(1+h)$.
+\begin{lemma}[Optimal purchase and return regions]\label{lem:regions}
+For any $p>0$ and $\gamma\ge 0$, consumers partition into five behavioral
+regions (up to measure-zero boundaries):
 \begin{enumerate}
-\item[(i)] If $q\le \dfrac{2+2h}{3+2h}$, then $p^\ast=1$ for all
-  $\rho\in[-1,1]$.
-\item[(ii)] If $q>\dfrac{2+2h}{3+2h}$, there is a unique threshold
-  \begin{equation}\label{eq:rho-bar}
-    \bar{\rho}(q,h)
-    = \frac{4q-3q^2-2(1-q)^2 h}{3q^2-2(1-q^2)h}
-    \in \left(\frac{1}{3},\,1\right)
+\item[(i)] \emph{Standalone pair buyers ($HH$):} $v_1\ge p$ and $v_2\ge p$.
+  They buy $\{1,2\}$ and keep each good whenever it works (partial return if
+  one fails). Expected kept units are $2q$ and expected returns are $2(1-q)$.
+\item[(ii)] \emph{Single-good buyers ($S_1, S_2$):} $v_i\ge p$ and
+  $v_j<p-\gamma$. They buy only $\{i\}$ and keep it whenever it works. Expected
+  kept units are $q$ and expected returns are $1-q$.
+\item[(iii)] \emph{Asymmetric cascade buyers ($A_1, A_2$):} $v_i\ge p$ and
+  $p-\gamma\le v_j<p$. They buy $\{1,2\}$. If only good $i$ works, they execute
+  a partial return of good $j$; if only good $j$ works, they \emph{cascade-return}
+  both items. Good $i$ is kept with probability $q$, whereas good $j$ is kept
+  only when both work, with probability $q^2$.
+\item[(iv)] \emph{Bilateral cascade buyers ($B$):} $v_1<p$, $v_2<p$, and
+  $v_1+v_2+\gamma\ge 2p$. They buy $\{1,2\}$ solely for the synergy and keep
+  the pair only if both goods work, returning both whenever either fails.
+  Expected kept units are $2q^2$ and expected returns are $2(1-q^2)$.
+\item[(v)] \emph{Non-buyers:} All remaining consumers buy $\emptyset$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Consider any $(v_1,v_2)$. If $v_i\ge p$, ordering good $i$ yields strictly
+positive expected surplus $q(v_i-p)$ even alone, and good $i$ is always kept
+when $W_i=1$. Conditional on ordering good $i$, adding good $j$ yields positive
+expected surplus in state $(1,1)$ if and only if $v_j+\gamma\ge p$: if
+$v_j<p-\gamma$, good $j$ is never kept in any state, so the consumer buys only
+$\{i\}$ (region $S_i$); if $v_j\in[p-\gamma,p)$, good $j$ is kept only in
+state $(1,1)$ with incremental surplus $q^2(v_j+\gamma-p)>0$, while in state
+$W_i=0, W_j=1$ keeping good $j$ alone gives $v_j-p<0$, so both items are
+returned (region $A_i$); if $v_j\ge p$, both items are kept whenever they work
+(region $HH$). Finally, if $v_1<p$ and $v_2<p$, neither good is ever kept
+alone. Ordering $\{1,2\}$ yields positive surplus in state $(1,1)$ if and only
+if $v_1+v_2+\gamma\ge 2p$ (which together with $v_1,v_2<p$ automatically
+implies $v_1+\gamma>p$ and $v_2+\gamma>p$), giving region $B$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=1.18]
+  % Axes
+  \draw[-{Latex[length=2.5mm]},thick] (0,0) -- (5.4,0) node[right] {$v_1$};
+  \draw[-{Latex[length=2.5mm]},thick] (0,0) -- (0,5.4) node[above] {$v_2$};
+
+  % Coordinates: p = 3.2, p - gamma = 1.7
+  \def\pp{3.2}
+  \def\pg{1.7}
+  \def\vmax{4.9}
+
+  % Regions shading
+  \fill[blue!10] (\pp,\pp) rectangle (\vmax,\vmax);
+  \fill[gray!12] (\pp,0) rectangle (\vmax,\pg);
+  \fill[gray!12] (0,\pp) rectangle (\pg,\vmax);
+  \fill[orange!20] (\pp,\pg) rectangle (\vmax,\pp);
+  \fill[orange!20] (\pg,\pp) rectangle (\pp,\vmax);
+  \fill[red!22] (\pg,\pp) -- (\pp,\pg) -- (\pp,\pp) -- cycle;
+
+  % Boundary lines
+  \draw[thick] (\pp,0) -- (\pp,\vmax);
+  \draw[thick] (0,\pp) -- (\vmax,\pp);
+  \draw[thick,dashed] (\pg,\pp) -- (\pg,\vmax);
+  \draw[thick,dashed] (\pp,\pg) -- (\vmax,\pg);
+  \draw[thick] (\pg,\pp) -- (\pp,\pg);
+
+  % Ticks
+  \draw (\pp,0.08) -- (\pp,-0.08) node[below] {$p$};
+  \draw (\pg,0.08) -- (\pg,-0.08) node[below] {$p-\gamma$};
+  \draw (0.08,\pp) -- (-0.08,\pp) node[left] {$p$};
+  \draw (0.08,\pg) -- (-0.08,\pg) node[left] {$p-\gamma$};
+
+  % Labels
+  \node[align=center,font=\small] at (4.05,4.05) {$HH$\\[-2pt]{\scriptsize buys $\{1,2\}$}\\[-2pt]{\scriptsize partial return}};
+  \node[align=center,font=\small] at (4.05,0.85) {$S_1$\\[-2pt]{\scriptsize buys $\{1\}$}};
+  \node[align=center,font=\small] at (0.85,4.05) {$S_2$\\[-2pt]{\scriptsize buys $\{2\}$}};
+  \node[align=center,font=\small] at (4.05,2.45) {$A_1$\\[-2pt]{\scriptsize asym.\ cascade}};
+  \node[align=center,font=\small] at (2.45,4.05) {$A_2$\\[-2pt]{\scriptsize asym.}\\[-2pt]{\scriptsize cascade}};
+  \node[align=center,font=\small] at (2.75,2.78) {$B$};
+  \node[align=center,font=\small,text=black!65] at (1.35,0.75) {Non-buyers\\[-2pt]{\scriptsize buys $\emptyset$}};
+
+  % Pointer for B (kept cleanly inside the quadrant)
+  \draw[-{Latex[length=2mm]},thin] (1.68,2.10) -- (2.52,2.58);
+  \node[align=center,font=\scriptsize] at (0.98,2.08) {bilateral cascade\\[-2pt]($v_1{+}v_2{+}\gamma\ge 2p$)};
+\end{tikzpicture}
+\caption{Consumer purchase and return regions in $(v_1,v_2)$-space under
+per-unit pricing $p$ with partial returns allowed. Shaded regions $A_1, A_2, B$
+generate endogenous cascade returns with per-unit return probability
+$1-q^2>1-q$.}
+\label{fig:regions}
+\end{figure}
+
+Figure~\ref{fig:regions} illustrates the partition. A key structural property
+follows immediately from Lemma~\ref{lem:regions}: every unit ordered in the
+market belongs to one of two exact categories.
+\begin{enumerate}
+\item \emph{Standalone units}, ordered because $v_i\ge p$ (from $HH$, $S_i$,
+  and the primary good in $A_i$), have total volume
+  \[
+    Q_S(p) = 2S(p),
+  \]
+  keep probability $q$, return probability $1-q$, and expected seller margin
+  \[
+    m_S(p) = q p - (1-q)h.
+  \]
+\item \emph{Cascade units}, ordered purely because of complementarity despite
+  $v_i<p$ (the secondary good in $A_1,A_2$ and both goods in $B$), have total
+  volume
+  \begin{equation}\label{eq:QC}
+    Q_C(p,\gamma)
+    = 2S(p)\bigl[F(p)-F((p-\gamma)^+)\bigr] + 2B(p,\gamma),
   \end{equation}
-  such that $p^\ast=1$ for $\rho\le\bar{\rho}(q,h)$ and $p^\ast=2$ for
-  $\rho>\bar{\rho}(q,h)$.
-\item[(iii)] In the no-return benchmark ($q=1$), $\bar{\rho}(1,h)=1/3$. With
-  returns ($q<1$), the threshold satisfies $\bar{\rho}(q,h)>1/3$,
-  $\partial\bar{\rho}/\partial q<0$, and $\partial\bar{\rho}/\partial h>0$.
+  where $B(p,\gamma)=\Pr(v_1<p,\,v_2<p,\,v_1+v_2\ge 2p-\gamma)$ is the mass of
+  region $B$. Each cascade unit is kept only when \emph{both} items work
+  (probability $q^2$), returned with probability $1-q^2=(1-q)+q(1-q)$, and
+  earns expected seller margin
+  \begin{equation}\label{eq:mC}
+    m_C(p) = q^2 p - (1-q^2)h = q\,m_S(p) - (1-q)h.
+  \end{equation}
 \end{enumerate}
-\end{proposition}
 
-\begin{proof}
-When $q\le(2+2h)/(3+2h)$, we have $3q-2-2(1-q)h\le 0$ while $q-(1-q)h>0$, so
-\eqref{eq:diff-Pi} is strictly negative for all $\rho<1$ and non-positive at
-$\rho=1$, giving (i). When $q>(2+2h)/(3+2h)$, both brackets in
-\eqref{eq:diff-Pi} are positive, so $\Pi(2;q)-\Pi(1;q)$ is strictly increasing
-in $\rho$, negative at $\rho=-1$, and positive at $\rho=1$. Setting
-\eqref{eq:diff-Pi} to zero yields \eqref{eq:rho-bar}, with denominator
-$3q^2-2(1-q^2)h>0$ and
-\[
-  1-\bar{\rho}(q,h)
-  = \frac{2q\bigl[3q-2-2(1-q)h\bigr]}{3q^2-2(1-q^2)h}>0,
-  \qquad
-  \bar{\rho}(q,h)-\frac{1}{3}
-  = \frac{4(1-q)\bigl[3q+(2q-1)h\bigr]}{3\bigl[3q^2-2(1-q^2)h\bigr]}>0
-\]
-since $q>2/3>1/2$. Setting $q=1$ gives $\bar{\rho}(1,h)=1/3$. Differentiating
-\eqref{eq:rho-bar} yields
-\[
-  \frac{\partial\bar{\rho}}{\partial q}
-  = -\frac{4\bigl[2h^2(1-q)^2+h(5q^2-6q+2)+3q^2\bigr]}
-          {\bigl[3q^2-2(1-q^2)h\bigr]^2}<0,
-  \qquad
-  \frac{\partial\bar{\rho}}{\partial h}
-  = \frac{4q(1-q)(2-q)}{\bigl[3q^2-2(1-q^2)h\bigr]^2}>0,
-\]
-since $5q^2-6q+2$ has discriminant $-4<0$ and is strictly positive everywhere.
-\end{proof}
-
-Proposition~\ref{prop:price} captures the two opposing forces on pricing.
-Without returns ($q=1$), higher complementarity disperses valuations, shifting
-mass from the middle ($HL$) to the top ($HH$). High-end demand becomes less
-elastic, so once $\rho>1/3$ the monopolist raises the price from $1$ to $2$.
-With returns ($q<1$), raising the price to $2$ triggers cascade returns on
-$HH$ buyers whenever one good fails. Returns therefore pull the price down:
-they strictly raise the complementarity threshold $\bar{\rho}(q,h)$ needed
-for a price hike, and when quality is low enough ($q\le(2+2h)/(3+2h)$) they
-keep the monopolist permanently at $p^\ast=1$ to avoid joint returns.
-
-%=============================================================================
-\section{Welfare Effects of Complementarity under Fixed Quality}
-%=============================================================================
-
-Total social welfare $W(p;q)=\Pi(p;q)+\mathrm{CS}(p;q)$ in the two pricing
-regimes is
+Seller profit, aggregate return rate, and consumer surplus are therefore
 \begin{align}
-  W(1;q)
-  &= q - \frac{(1-q)\bigl[3-q-\rho(1+q)\bigr]}{4}\,h,
-  \label{eq:W1}\\
-  W(2;q)
-  &= \frac{1+\rho}{4}\bigl[2q^2-(1-q^2)h\bigr].
-  \label{eq:W2}
+  \Pi(p,\gamma)
+  &= Q_S(p)\,m_S(p) + Q_C(p,\gamma)\,m_C(p),
+  \label{eq:Pi-gen}\\
+  r(p,\gamma)
+  &= (1-q) + q(1-q)\,\frac{Q_C(p,\gamma)}{Q_S(p)+Q_C(p,\gamma)},
+  \label{eq:r-gen}\\
+  \mathrm{CS}(p,\gamma)
+  &= \mathrm{CS}_0(p)
+     + q^2\gamma S(p)^2
+     + 2q^2 S(p)\!\int_{(p-\gamma)^+}^{p}\!(v+\gamma-p)\,dF(v) \nonumber\\
+  &\quad + q^2\!\iint_{B(p,\gamma)}\!(v_1+v_2+\gamma-2p)\,dF(v_1)\,dF(v_2),
+  \label{eq:CS-gen}
 \end{align}
-At $p=1$, gross expected consumption value is constant at $q$ across all
-$\rho$, while return handling costs fall with $\rho$ because $HH$ buyers
-return only when both goods fail ($(1-q)^2<1-q$). Switching from $p=1$ to
-$p=2$ causes a double welfare loss:
-\begin{equation}\label{eq:W-drop}
-  W(1;q)-W(2;q)
-  = \underbrace{\frac{1-\rho}{2}\bigl[q-(1-q)h\bigr]}_{\text{exclusion of }HL\text{ buyers}}
-    + \underbrace{\frac{1+\rho}{4}\cdot 2q(1-q)(1+h)}_{\text{return-together waste on }HH\text{ buyers}}
-  > 0.
+where $\mathrm{CS}_0(p)=2q\int_p^{\bar{v}}(v-p)\,dF(v)$ is consumer surplus
+under independence. Differentiating \eqref{eq:CS-gen} confirms Roy's identity
+with returns:
+\[
+  -\frac{\partial\mathrm{CS}(p,\gamma)}{\partial p}
+  = q\,Q_S(p) + q^2\,Q_C(p,\gamma),
+\]
+equal to total expected units kept. Notice from \eqref{eq:mC} and
+\eqref{eq:r-gen} the central distortion created by complementarity under free
+returns: cascade units carry a strictly higher return probability ($1-q^2$
+versus $1-q$) and earn a strictly lower margin ($m_C(p)<q\,m_S(p)$ whenever
+$h>0$). In fact, cascade units can lose money ($m_C(p)<0$) even when standalone
+units are strictly profitable ($m_S(p)>0$).
+
+%=============================================================================
+\section{Monopoly Pricing and Welfare under Fixed Quality}
+\label{sec:fixed-q}
+%=============================================================================
+
+\subsection{General Valuation Distribution}
+
+Under independence ($\gamma=0$), $Q_C(p,0)=0$ and the monopolist solves
+$\max_p 2S(p)[qp-(1-q)h]$. The unique interior optimal price $p_0>0$ satisfies
+the Lerner condition
+\begin{equation}\label{eq:p0}
+  m_S(p_0) = q p_0 - (1-q)h = \frac{q}{\eta(p_0)},
 \end{equation}
-Not only are all $HL$ buyers excluded, but $HH$ buyers now return the bundle
-whenever one good works and the other fails, destroying $1$ unit of
-consumption value and incurring $h$ in handling costs.
+with second-order derivative $\Pi_{pp}(p_0,0)=-2f(p_0)q(2-E(p_0))<0$. Define
+the dimensionless \emph{cascade-return burden} at the independent benchmark:
+\begin{equation}\label{eq:H-def}
+  H \equiv \frac{(1-q)h}{q\,m_S(p_0)} = \frac{(1-q)h}{q^2/\eta(p_0)} \ge 0.
+\end{equation}
+From \eqref{eq:mC} and \eqref{eq:p0}, the cascade margin at $p_0$ is simply
+\[
+  m_C(p_0) = \frac{q^2}{\eta(p_0)}\,(1-H),
+\]
+so $H$ measures the extra cascade-return handling cost $(1-q)h$ as a fraction
+of the gross cascade margin $q\,m_S(p_0)$. When $q=1$ or $h=0$, we have $H=0$;
+when $H>1$, every cascade unit ordered at $p_0$ loses money for the seller.
 
-To evaluate whether allowing complementarity improves welfare, we compare any
-$\rho>0$ against the independent benchmark $\rho=0$ (where $p^\ast=1$ since
-$\bar{\rho}(q,h)>1/3>0$).
+Let $p^\ast(\gamma)$, $\Pi^\ast(\gamma)$, $\mathrm{CS}^\ast(\gamma)$, and
+$W^\ast(\gamma)=\Pi^\ast(\gamma)+\mathrm{CS}^\ast(\gamma)$ denote the
+equilibrium price, profit, consumer surplus, and total social welfare. All
+evaluations below are at $p_0$ (writing $S=S(p_0)$, $\eta=\eta(p_0)$, and
+$E=E(p_0)$).
 
-\begin{proposition}[Welfare under fixed quality]\label{prop:welfare-fixed}
-Suppose $q>h/(1+h)$ and compare complementarity ($\rho>0$) to independence
-($\rho=0$).
-\begin{enumerate}
-\item[(i)] \emph{Price restraint.} If $\rho\le\bar{\rho}(q,h)$ (in
-  particular, for all $\rho\in(0,1]$ when $q\le(2+2h)/(3+2h)$), the price
-  remains $p^\ast=1$ and complementarity improves welfare:
-  \[
-    \frac{\partial W(1;q)}{\partial\rho}=\frac{(1-q^2)h}{4}\ge 0,
-  \]
-  strictly so whenever $h>0$ and $q<1$.
-\item[(ii)] \emph{Price jump.} If $\rho>\bar{\rho}(q,h)$, the price jumps to
-  $p^\ast=2$, consumer surplus drops to zero, and total welfare is strictly
-  lower than under independence whenever $q<1$ (or $q=1$ and $\rho<1$):
-  \[
-    W(2;q) < W(1;q)\Big|_{\rho=0}.
-  \]
-\item[(iii)] \emph{Private--social conflict.} If
-  $q>\dfrac{2+2h+\sqrt{h^2+3h+4}}{5+3h}$, there is a threshold
-  \[
-    \rho_\pi(q,h)
-    = \frac{4q-3q^2-2(1-q)^2 h}{2q^2-(1-q^2)h}
-    \in \bigl(\bar{\rho}(q,h),\,1\bigr)
-  \]
-  (with $\rho_\pi(1,h)=1/2$) such that for all $\rho\in(\rho_\pi(q,h),1]$ the
-  monopolist strictly profits from complementarity,
-  $\Pi(2;q)>\Pi(1;q)|_{\rho=0}$, while social welfare strictly falls.
-\end{enumerate}
+\begin{proposition}[Local effects of complementarity]\label{prop:general}
+At $\gamma=0$, introducing complementarity shifts the equilibrium price,
+profit, consumer surplus, and total social welfare according to:
+\begin{align}
+  \left.\frac{dp^\ast}{d\gamma}\right|_{\gamma=0}
+  &= \frac{q}{\eta}\,\frac{(1+E)H - E}{2-E},
+  \label{eq:dp-dg}\\
+  \left.\frac{d\Pi^\ast}{d\gamma}\right|_{\gamma=0}
+  &= 2S^2 q^2(1 - H),
+  \label{eq:dPi-dg}\\
+  \left.\frac{d\mathrm{CS}^\ast}{d\gamma}\right|_{\gamma=0}
+  &= S^2 q^2\,\frac{(2+E) - 2(1+E)H}{2-E},
+  \label{eq:dCS-dg}\\
+  \left.\frac{dW^\ast}{d\gamma}\right|_{\gamma=0}
+  &= S^2 q^2\,\frac{(6-E) - 6H}{2-E}.
+  \label{eq:dW-dg}
+\end{align}
 \end{proposition}
 
 \begin{proof}
-Part~(i) follows directly from differentiating \eqref{eq:W1}. For part~(ii),
-$\rho>\bar{\rho}(q,h)$ requires $q>(2+2h)/(3+2h)>2/3$ and $\Pi(2;q)>0$, so
-$W(2;q)$ is strictly increasing in $\rho$. Evaluating at $\rho=1$ gives
+Expanding \eqref{eq:QC} and \eqref{eq:CS-gen} around $\gamma=0$ gives
+$B(p,\gamma)=O(\gamma^2)$, so
 \[
-  W(2;q)\Big|_{\rho=1}-W(1;q)\Big|_{\rho=0}
-  = -(1-q)\left(q+\frac{3q-1}{4}\,h\right) \le 0,
-\]
-which is strictly negative for all $q\in(2/3,1)$ (and $W(2;q)<W(2;q)|_{\rho=1}
-=W(1;q)|_{\rho=0}$ for all $\rho<1$ when $q=1$). For part~(iii), setting
-$\Pi(2;q)>\Pi(1;q)|_{\rho=0}$ yields $\rho>\rho_\pi(q,h)$, since
-$2q^2-(1-q^2)h>0$. Moreover, $q>(2+2h)/(3+2h)$ implies $h<q^2/(1-q^2)$, so
-$q^2-(1-q^2)h>0$ and hence $\partial\Pi(1;q)/\partial\rho<0$; thus
-$\rho_\pi(q,h)>\bar{\rho}(q,h)$. Finally, $\rho_\pi(q,h)<1$ reduces to
-$(5+3h)q^2-4(1+h)q+h>0$, which holds for $q>(2+2h+\sqrt{h^2+3h+4})/(5+3h)$.
-\end{proof}
-
-Under fixed quality, the policy conclusion is sharp. When returns are severe
-enough to keep the price at $p^\ast=1$, complementarity is benign or strictly
-beneficial because it lowers return rates. When quality is high enough that
-complementarity triggers a jump to $p^\ast=2$, it strictly harms welfare—and
-for $\rho>\rho_\pi(q,h)$ the monopolist has a private incentive to adopt
-complementarity despite destroying social surplus.
-
-%=============================================================================
-\section{Endogenous Quality Investment}
-%=============================================================================
-
-Now suppose the monopolist chooses both price $p\in\{1,2\}$ and quality
-$q\in[0,1]$ simultaneously, incurring a strictly increasing, differentiable
-investment cost $\Phi(q)$ with $\Phi(0)=0$. Let
-\[
-  q_p^\ast(\rho) \in \arg\max_{q\in[0,1]}\bigl[\Pi(p;q)-\Phi(q)\bigr],
-  \qquad p\in\{1,2\}.
-\]
-The marginal profit from raising quality differs sharply across the two
-pricing regimes:
-\begin{equation}\label{eq:dPi-dq}
-  \frac{\partial\Pi(1;q)}{\partial q}
-  = (1+h)\left(1-\frac{1+\rho}{2}\,q\right),
+  Q_C(p,\gamma) = 2S(p)f(p)\,\gamma + O(\gamma^2),
   \qquad
-  \frac{\partial\Pi(2;q)}{\partial q}
-  = \frac{1+\rho}{2}\,q\,(2+h).
-\end{equation}
-Under $p=1$, an $HH$ buyer forgives a single defect, so the marginal value of
-quality diminishes in $q$ (and in $\rho$). Under $p=2$, both goods must work
-to prevent a full-bundle return, so the marginal value of quality is
-proportional to $q$ and strictly increasing in $\rho$.
-
-\begin{proposition}[Complementarity induces quality investment]\label{prop:quality}
-When the monopolist chooses $(p,q)$ jointly:
-\begin{enumerate}
-\item[(i)] Whenever the monopolist earns positive profit and optimally chooses
-  $p^\ast=2$, equilibrium quality is higher than under $p=1$:
-  $q_2^\ast(\rho)\ge q_1^\ast(\rho)$, with strict inequality whenever
-  $q_1^\ast(\rho)<1$.
-\item[(ii)] Within the high-price regime ($p=2$), optimal quality
-  $q_2^\ast(\rho)$ is weakly increasing in $\rho$ (strictly so at any interior
-  optimum).
-\end{enumerate}
-\end{proposition}
-
-\begin{proof}
-For (i), optimality of $(p=2,q_2^\ast)$ with positive profit implies
-$\Pi(2;q_2^\ast)>0$ and $\Pi(2;q_2^\ast)\ge\Pi(1;q_2^\ast)$. By
-Proposition~\ref{prop:price}, this requires $q_2^\ast\ge(2+2h)/(3+2h)$ and
-$\rho\ge\bar{\rho}(q_2^\ast,h)>1/3$ (with equality only at $\rho=1$). From
-\eqref{eq:dPi-dq},
-\[
-  \frac{\partial}{\partial q}\bigl[\Pi(2;q)-\Pi(1;q)\bigr]
-  = \frac{(1+\rho)(3+2h)}{2}\,q - (1+h),
+  \mathrm{CS}(p,\gamma) = \mathrm{CS}_0(p) + q^2 S(p)^2\gamma + O(\gamma^2).
 \]
-which is strictly positive at $q=q_2^\ast$ because
-$(1+\rho)q_2^\ast \ge \tfrac{4}{3}\cdot\frac{2+2h}{3+2h}
-> \frac{2(1+h)}{3+2h}$, and therefore strictly positive for all
-$q\ge q_2^\ast$. If $q_2^\ast<q_1^\ast$, then
-$\Pi(2;q_1^\ast)-\Pi(1;q_1^\ast)>\Pi(2;q_2^\ast)-\Pi(1;q_2^\ast)$, which
-rearranges to
+Hence $\Pi(p,\gamma)=\Pi_0(p)+\gamma\,\Pi_1(p)+O(\gamma^2)$, where
+$\Pi_0(p)=2S(p)m_S(p)$ and $\Pi_1(p)=2S(p)f(p)m_C(p)$. By the envelope theorem,
+$d\Pi^\ast/d\gamma|_{\gamma=0}=\Pi_1(p_0)=2Sf\cdot(q^2/\eta)(1-H)
+=2S^2q^2(1-H)$, proving \eqref{eq:dPi-dg}.
+
+Differentiating $\Pi_1(p)$ and using $S'=-f$, $f'=-Ef^2/S$, $m_C'=q^2$, and
+$m_C(p_0)=(q^2/\eta)(1-H)$ gives
+\begin{align*}
+  \Pi_1'(p_0)
+  &= 2\bigl[(-f^2 + Sf')m_C(p_0) + Sfq^2\bigr]
+   = 2\bigl[-(1+E)f^2\cdot\tfrac{q^2 S}{f}(1-H) + Sfq^2\bigr]\\
+  &= 2Sfq^2\bigl[(1+E)H - E\bigr].
+\end{align*}
+By the implicit function theorem,
 \[
-  \bigl[\Pi(2;q_1^\ast)-\Phi(q_1^\ast)\bigr]
-  - \bigl[\Pi(2;q_2^\ast)-\Phi(q_2^\ast)\bigr]
-  > \bigl[\Pi(1;q_1^\ast)-\Phi(q_1^\ast)\bigr]
-  - \bigl[\Pi(1;q_2^\ast)-\Phi(q_2^\ast)\bigr]
-  \ge 0,
+  \left.\frac{dp^\ast}{d\gamma}\right|_{\gamma=0}
+  = -\frac{\Pi_1'(p_0)}{\Pi_0''(p_0)}
+  = \frac{2Sfq^2[(1+E)H-E]}{2fq(2-E)}
+  = \frac{q}{\eta}\,\frac{(1+E)H-E}{2-E},
 \]
-contradicting optimality of $q_2^\ast$. If $q_2^\ast=q_1^\ast\in(0,1)$, the
-first-order conditions require
-$\Phi'(q_2^\ast)=\partial\Pi(2;q_2^\ast)/\partial q
-=\partial\Pi(1;q_2^\ast)/\partial q$, impossible since the former strictly
-exceeds the latter. Thus $q_2^\ast>q_1^\ast$ whenever $q_1^\ast<1$. Part~(ii)
-follows from $\partial^2\Pi(2;q)/\partial q\partial\rho = q(2+h)/2>0$.
+proving \eqref{eq:dp-dg}. Next, differentiating $\mathrm{CS}(p^\ast(\gamma),\gamma)$
+at $\gamma=0$ using $\mathrm{CS}_0'(p_0)=-2qS$ yields
+\[
+  \left.\frac{d\mathrm{CS}^\ast}{d\gamma}\right|_{\gamma=0}
+  = q^2 S^2 - 2qS\left.\frac{dp^\ast}{d\gamma}\right|_{\gamma=0}
+  = S^2 q^2\left[1 - \frac{2[(1+E)H-E]}{2-E}\right]
+  = S^2 q^2\,\frac{(2+E)-2(1+E)H}{2-E},
+\]
+giving \eqref{eq:dCS-dg}. Adding \eqref{eq:dPi-dg} and \eqref{eq:dCS-dg}
+yields \eqref{eq:dW-dg}.
 \end{proof}
 
-Because the monopolist invests more in quality to prevent return-together
-losses at $p=2$, endogenous quality can reverse the negative welfare verdict
-of Proposition~\ref{prop:welfare-fixed}(ii). To see the exact regimes in
-closed form, specialize to quadratic investment cost
-$\Phi(q)=\tfrac{\kappa}{2}q^2$ with $\kappa>0$.
+Proposition~\ref{prop:general} reveals how returns fundamentally alter the
+pricing and welfare economics of complementarity. Without returns ($H=0$),
+\eqref{eq:dp-dg} reduces to $dp^\ast/d\gamma = -(q/\eta)\frac{E}{2-E}$:
+complementarity lowers price under convex demand ($E>0$, the classic Cournot
+complements effect), raises price under concave demand ($E<0$), and leaves
+price unchanged under linear demand ($E=0$); moreover, profit, consumer
+surplus (for $E>-2$), and total welfare all strictly increase.
 
-Under $p=1$, net profit $\Pi(1;q)-\tfrac{\kappa}{2}q^2$ is strictly concave in
-$q$, yielding
-\[
-  q_1^\ast(\rho)=\min\!\left(1,\;
-  \frac{1+h}{\kappa+\frac{1+\rho}{2}(1+h)}\right).
-\]
-Under $p=2$, net profit is
-\[
-  \Pi(2;q)-\frac{\kappa}{2}q^2
-  = \left[\frac{1+\rho}{4}(2+h)-\frac{\kappa}{2}\right]q^2
-    - \frac{1+\rho}{4}h.
-\]
-Hence, whenever the monopolist chooses $p^\ast=2$ (which requires
-$\kappa<\tfrac{1+\rho}{2}(2+h)$), it invests all the way to perfect quality
-$q_2^\ast=1$, eliminating returns completely and earning
-$\Pi_2^\ast=W_2^\ast=\tfrac{1+\rho}{2}-\tfrac{\kappa}{2}$.
+With free returns ($H>0$), cascade returns introduce a \emph{screening force}
+proportional to $(1+E)H$: for every distribution with $E>-1$, higher return
+burden pushes the equilibrium price \emph{upward} to screen out costly
+asymmetric cascade buyers ($A_1, A_2$). The interaction between curvature $E$
+and return burden $H$ generates sharp policy regimes.
 
-\begin{corollary}[Welfare regimes under quadratic quality cost]
-\label{cor:quad}
-Let $\Phi(q)=\tfrac{\kappa}{2}q^2$ and set $h=0$ for transparency. Comparing
-complementarity ($\rho>0$) against independence ($\rho=0$), where $p^\ast=1$,
-$q_1^\ast(0)=\min(1,\tfrac{1}{\kappa+1/2})$, and
-$W(0)=\tfrac{\kappa+1}{2(\kappa+1/2)^2}$ for $\kappa>1/2$:
+\begin{corollary}[Policy regimes under fixed quality]\label{cor:regimes}
+Assume $E\in(-1,2)$ and define the four thresholds
+\[
+  H_p = \frac{E}{1+E}, \qquad
+  H_{\mathrm{CS}} = \frac{2+E}{2(1+E)}, \qquad
+  H_W = 1 - \frac{E}{6}, \qquad
+  H_\Pi = 1.
+\]
 \begin{enumerate}
-\item[(i)] \emph{High quality cost ($\kappa>(1+\sqrt{5})/2\approx 1.618$).}
-  Return-together risk deters the price hike for all $\rho\in[0,1]$: the
-  monopolist stays at $p^\ast=1$ (and with $h>0$, complementarity raises
-  welfare through lower return rates).
-\item[(ii)] \emph{Moderate quality cost
-  ($\kappa\in\bigl(\tfrac{1}{2},\,\tfrac{1+\sqrt{17}}{4}\bigr)
-  \approx(0.5,\,1.281)$).}
-  For intermediate $\rho$ just above the switch to $p^\ast=2$, excluding $HL$
-  buyers outweighs the quality jump and total welfare falls below $W(0)$
-  (while profit rises above $\Pi(0)$ for sufficiently large $\rho$). For strong
-  complementarity near $\rho=1$, the jump from $q_1^\ast(0)<1$ to $q_2^\ast=1$
-  eliminates return losses while excluding few $HL$ buyers, so total welfare
-  strictly exceeds $W(0)$.
-\item[(iii)] \emph{Intermediate-high quality cost
-  ($\kappa\in\bigl(\tfrac{1+\sqrt{17}}{4},\,\tfrac{1+\sqrt{5}}{2}\bigr)
-  \approx(1.281,\,1.618)$).}
-  At $\rho=1$ the monopolist still switches to $(p^\ast=2,q_2^\ast=1)$
-  (raising profit above $\Pi(0)$ for $\kappa<3/2$), yet the investment cost
-  $\kappa/2$ is too large and total welfare strictly falls below $W(0)$ for
-  all $\rho>0$.
+\item[(i)] \emph{Convex demand ($E\in(0,2)$).} The thresholds satisfy
+  $0<H_p<H_{\mathrm{CS}}<H_W<H_\Pi=1$:
+  \begin{itemize}
+  \item For $H\in(H_p, H_{\mathrm{CS}})$, returns reverse Cournot pricing
+    ($dp^\ast/d\gamma>0$), yet profit, consumer surplus, and welfare all rise.
+  \item For $H\in(H_{\mathrm{CS}}, H_W)$, consumers lose
+    ($d\mathrm{CS}^\ast/d\gamma<0$) while profit and total welfare rise.
+  \item \emph{Private--social conflict (over-provision):} for
+    $H\in(H_W, 1)$, the monopolist strictly profits from complementarity
+    ($d\Pi^\ast/d\gamma>0$) while both consumer surplus and total social
+    welfare strictly fall ($d\mathrm{CS}^\ast/d\gamma<0$,
+    $dW^\ast/d\gamma<0$).
+  \item \emph{Curse of complementarity (Pareto deterioration):} for $H>1$,
+    introducing a genuine utility synergy strictly reduces profit, consumer
+    surplus, and total welfare simultaneously.
+  \end{itemize}
+\item[(ii)] \emph{Linear demand ($E=0$, Uniform).} All three welfare thresholds
+  coincide: $H_p=0<H_{\mathrm{CS}}=H_W=H_\Pi=1$. Complementarity is a win--win
+  for $H<1$ and a universal Pareto deterioration for $H>1$.
+\item[(iii)] \emph{Concave demand ($E\in(-1,0)$).} The ordering reverses to
+  $H_p<0<H_\Pi=1<H_W<H_{\mathrm{CS}}$: for $H\in(1, H_W)$, the market
+  \emph{under-provides} complementarity ($d\Pi^\ast/d\gamma<0$ while
+  $d\mathrm{CS}^\ast/d\gamma>0$ and $dW^\ast/d\gamma>0$).
 \end{enumerate}
 \end{corollary}
 
 \begin{proof}
-At $h=0$ and $\kappa>1/2$, maximizing $\Pi(1;q)-\frac{\kappa}{2}q^2
-=q-\frac{2\kappa+1+\rho}{4}q^2$ gives $q_1^\ast(\rho)=\frac{2}{2\kappa+1+\rho}$
-and $\Pi_1^\ast(\rho)=\frac{1}{2\kappa+1+\rho}$, which both decrease in $\rho$;
-since $q-\frac{\kappa}{2}q^2$ increases on $(0,1/\kappa)$, $W_1^\ast(\rho)$
-also decreases in $\rho$. At $\rho=1$,
-$\Pi_2^\ast(1)-\Pi_1^\ast(1)=(1-\frac{\kappa}{2})-\frac{1}{2(\kappa+1)}
-=\frac{1+\kappa-\kappa^2}{2(\kappa+1)}>0$ if and only if
-$\kappa<(1+\sqrt{5})/2$, giving (i). At any switching threshold
-$\rho_{\mathrm{sw}}>0$ where $\Pi_2^\ast(\rho_{\mathrm{sw}})
-=\Pi_1^\ast(\rho_{\mathrm{sw}})$, we have
-$W_2^\ast(\rho_{\mathrm{sw}})=\Pi_2^\ast(\rho_{\mathrm{sw}})
-=\Pi_1^\ast(\rho_{\mathrm{sw}})<\Pi_1^\ast(0)<W(0)$. Since
-$W_2^\ast(\rho)=\frac{1+\rho}{2}-\frac{\kappa}{2}$ increases in $\rho$, at
-$\rho=1$ we have
-\[
-  W_2^\ast(1)-W(0)
-  = \left(1-\frac{\kappa}{2}\right)-\frac{\kappa+1}{2(\kappa+1/2)^2}
-  = -\frac{(2\kappa-1)(2\kappa^2-\kappa-2)}{2(2\kappa+1)^2},
-\]
-which is strictly positive if and only if
-$\kappa\in(\tfrac{1}{2},\,\tfrac{1+\sqrt{17}}{4})$. Thus $W_2^\ast(1)>W(0)$ in
-regime~(ii), whereas both $W_1^\ast(\rho)$ and $W_2^\ast(\rho)$ lie strictly
-below $W(0)$ for all $\rho>0$ in regime~(iii). Finally,
-$\Pi_2^\ast(1)-\Pi_1^\ast(0)=(1-\frac{\kappa}{2})-\frac{1}{2\kappa+1}
-=\frac{\kappa(3-2\kappa)}{2(2\kappa+1)}>0$ for all $\kappa<3/2$.
+Direct algebra gives $H_{\mathrm{CS}}-H_p=(2-E)/(2(1+E))>0$,
+$H_W-H_{\mathrm{CS}}=E(2-E)/(6(1+E))$, and $H_\Pi-H_W=E/6$. The sign of
+$H_W-H_{\mathrm{CS}}$ and $H_\Pi-H_W$ equals the sign of $E$ on $(-1,2)$,
+yielding all three orderings from Proposition~\ref{prop:general}.
 \end{proof}
 
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[xscale=2.7,yscale=3.4]
+  % Coordinate mapping: E in [-0.75, 1.80], H in [0, 1.45]
+  % Axes
+  \draw[-{Latex[length=2.5mm]},thick] (-0.82,0) -- (1.98,0) node[right] {$E$};
+  \draw[-{Latex[length=2.5mm]},thick] (0,0) -- (0,1.52) node[above] {$H$};
+
+  % Shade Conflict (Over-provision): E in [0, 1.8], H between 1 - E/6 and 1
+  \fill[red!18] (0,1) -- (1.8,1) -- (1.8,0.7) -- cycle;
+
+  % Shade Under-provision: E in [-0.75, 0], H between 1 and 1 - E/6
+  \fill[blue!14] (-0.75,1) -- (0,1) -- (-0.75,1.125) -- cycle;
+
+  % Shade Pareto deterioration (H > max(1, H_CS))
+  \fill[gray!16] (0,1) -- (1.8,1) -- (1.8,1.45) -- (0,1.45) -- cycle;
+  \fill[gray!16] (-0.75,1.45) -- (0,1.45) -- (0,1) --
+    plot[domain=0:-0.45,samples=30] (\x, {(2+\x)/(2*(1+\x))}) -- (-0.45,1.45) -- cycle;
+
+  % Vertical reference line at E = 1 (Exponential)
+  \draw[thin,black!35] (1,0) -- (1,1.45);
+
+  % Curves
+  % H_Pi = 1
+  \draw[thick,black] (-0.75,1) -- (1.8,1) node[right,font=\footnotesize] {$H_\Pi=1$};
+  % H_W = 1 - E/6
+  \draw[thick,red!70!black] (-0.75,1.125) -- (1.8,0.7)
+    node[right,yshift=4pt,font=\footnotesize] {$H_W=1-\tfrac{E}{6}$};
+  % H_CS = (2+E)/(2(1+E))
+  \draw[thick,blue!70!black,dashed] plot[domain=-0.42:1.8,samples=60] (\x, {(2+\x)/(2*(1+\x))});
+  \node[blue!70!black,font=\footnotesize,anchor=north] at (0.55,0.80) {$H_{\mathrm{CS}}$};
+  % H_p = E/(1+E) for E >= 0
+  \draw[thick,teal!80!black,dotted] plot[domain=0:1.8,samples=50] (\x, {\x/(1+\x)})
+    node[right,yshift=-3pt,font=\footnotesize] {$H_p=\tfrac{E}{1+E}$};
+
+  % Axis ticks and labels
+  \node[below,font=\footnotesize] at (1,0) {$1$};
+  \node[below,font=\footnotesize] at (0,0) {$0$};
+  \node[left,font=\footnotesize,yshift=-5pt] at (0,1) {$1$};
+  \node[below,font=\scriptsize,text=black!65] at (1,-0.11) {(Exponential)};
+  \node[below,font=\scriptsize,text=black!65] at (0,-0.11) {(Uniform)};
+
+  % Region labels
+  \node[font=\footnotesize,align=center] at (0.95,1.25) {\textbf{Curse of Complementarity}\\{\scriptsize($\Pi\downarrow,\ \mathrm{CS}\downarrow,\ W\downarrow$)}};
+  \node[font=\scriptsize,align=center,text=red!75!black] at (1.38,0.89) {\textbf{Conflict}\\{\scriptsize($\Pi\uparrow,\,W\downarrow$)}};
+  \node[font=\scriptsize,align=center,text=blue!70!black] at (-0.44,0.52) {\textbf{Win--Win}\\{\scriptsize($p\uparrow,\ \Pi\uparrow,\ W\uparrow$)}};
+  \node[font=\scriptsize,align=center,text=teal!75!black] at (1.15,0.22) {\textbf{Win--Win}\\{\scriptsize($p\downarrow,\ \Pi\uparrow,\ W\uparrow$)}};
+  \draw[-{Latex[length=1.8mm]},thin,blue!70!black] (-0.58,1.28) -- (-0.48,1.04);
+  \node[left,font=\scriptsize,align=right,text=blue!70!black] at (-0.56,1.31) {Under-provision\\{\scriptsize($\Pi\downarrow,\ W\uparrow$)}};
+\end{tikzpicture}
+\caption{Policy regimes in the $(E,H)$-plane under fixed quality and free
+partial returns. For convex demand ($E>0$), the shaded red wedge
+$H\in(1-E/6,1)$ exhibits private--social conflict: the monopolist profits from
+complementarity while total welfare falls.}
+\label{fig:regimes}
+\end{figure}
+
+Figure~\ref{fig:regimes} maps the full $(E,H)$-plane. Two economic insights
+stand out. First, under free returns, a \emph{costless utility improvement}
+($\gamma>0$) can make every market participant strictly worse off ($H>1$).
+Because marginal cascade buyers ignore the seller's handling cost $h$,
+complementarity induces socially wasteful cascade orders; to screen them out,
+the monopolist raises price so sharply that consumer surplus falls alongside
+profit and total welfare. Second, whenever demand is convex ($E>0$), there is
+a non-empty conflict wedge $H\in(1-E/6,1)$ in which the monopolist still
+strictly profits from complementarity even though the induced price hike and
+cascade-return waste reduce total welfare.
+
+\subsection{Global Closed-Form Benchmark: Exponential Valuations}
+\label{sec:exp}
+
+To confirm that these mechanisms hold globally for finite complementarity
+$\gamma>0$ (not merely locally around $\gamma=0$), specialize to the
+Exponential distribution $F(v)=1-e^{-v}$ on $[0,\infty)$, for which
+$\eta(p)=1$, $E(p)=1$, $p_0=1+\frac{1-q}{q}h$, and $H=(1-q)h/q^2$. For any
+$p\ge\gamma\ge 0$, direct integration in \eqref{eq:QC} and \eqref{eq:CS-gen}
+gives exact closed forms:
+\begin{align}
+  Q_S(p) &= 2e^{-p}, &
+  Q_C(p,\gamma) &= 2\gamma e^{\gamma-2p}, \label{eq:exp-Q}\\
+  \mathrm{CS}(p,\gamma) &= 2q e^{-p} + q^2\gamma e^{\gamma-2p}, &
+  \Pi(p,\gamma) &= 2q e^{-p}(p-c_S) + 2q^2\gamma e^{\gamma-2p}(p-c_C), \label{eq:exp-Pi}
+\end{align}
+where $c_S=\frac{1-q}{q}h$ and $c_C=\frac{1-q^2}{q^2}h=c_S+H$ are the effective
+handling costs per kept standalone and cascade unit.
+
+\begin{proposition}[Global pricing reversal under Exponential demand]
+\label{prop:exp-global}
+Let $F(v)=1-e^{-v}$ and suppose $\gamma\le 1/2$ if $H<1/2$, or $\gamma\le p_0$
+if $H\ge 1/2$. Then $\Pi(p,\gamma)$ has a unique global maximizer
+$p^\ast(\gamma)\in(\gamma,\infty)$, characterized by
+\begin{equation}\label{eq:exp-foc}
+  p^\ast(\gamma) - p_0
+  = \frac{x(\gamma)}{1 + 2x(\gamma)}\,(2H - 1),
+  \qquad\text{where } x(\gamma) \equiv q\gamma e^{\gamma - p^\ast(\gamma)} > 0.
+\end{equation}
+Consequently, for \emph{every} such $\gamma>0$:
+\[
+  p^\ast(\gamma) \gtreqless p_0
+  \quad\Longleftrightarrow\quad
+  H \gtreqless \frac{1}{2}.
+\]
+\end{proposition}
+
+\begin{proof}
+Differentiating \eqref{eq:exp-Pi} with $c_S=p_0-1$ and $c_C=p_0-1+H$ gives
+\[
+  \frac{\partial\Pi}{\partial p}
+  = -2q e^{-p}\,G(p), \qquad
+  G(p) \equiv (p - p_0) + q\gamma e^{\gamma-p}\bigl[2(p - p_0) + 1 - 2H\bigr].
+\]
+Setting $G(p^\ast)=0$ rearranges directly to \eqref{eq:exp-foc}. At any root
+$p^\ast$ of $G$, substituting $q\gamma e^{\gamma-p^\ast}[2(p^\ast-p_0)+1-2H]
+=-(p^\ast-p_0)$ into $G'(p)$ yields
+\[
+  G'(p^\ast)
+  = 1 + 2x + (p^\ast - p_0)
+  = 1 + 2x + \frac{x(2H-1)}{1+2x}
+  = \frac{1 + (3+2H)x + 4x^2}{1 + 2x} > 0,
+\]
+where $x=q\gamma e^{\gamma-p^\ast}>0$. Because $G$ is continuous, strictly
+increasing at every zero, and satisfies $\lim_{p\to\infty}G(p)=+\infty$, it has
+at most one root on $[\gamma,\infty)$, which is the unique global maximizer.
+When $H\ge 1/2$, $G(p_0)=q\gamma e^{\gamma-p_0}(1-2H)\le 0$, so the unique root
+satisfies $p^\ast\ge p_0\ge\gamma$. When $H<1/2$, we have
+$G(p_0)=q\gamma e^{\gamma-p_0}(1-2H)>0$, while at $p=\frac{1}{2}$ both
+$\frac{1}{2}-p_0=-\frac{1}{2}-c_S<0$ and
+$2(\frac{1}{2}-p_0)+1-2H=-2c_S-2H\le 0$, so $G(\frac{1}{2})<0$. By the
+intermediate value theorem, $G$ has a root $p^\ast\in(\frac{1}{2},p_0)$, which
+satisfies $p^\ast>\frac{1}{2}\ge\gamma$ and is unique on $[\gamma,\infty)$
+because $G'>0$ at every zero. The global sign of $p^\ast(\gamma)-p_0$ follows
+immediately from \eqref{eq:exp-foc} because $x(\gamma)/(1+2x(\gamma))>0$.
+\end{proof}
+
+Table~\ref{tab:exp} confirms the global welfare regimes at $q=0.55$ across
+finite $\gamma$. For $H=0.90\in(5/6,1)$, moderate complementarity
+($\gamma=0.3$) raises both price and profit while reducing consumer surplus
+and total welfare; for $H=1.10>1$, complementarity reduces profit, consumer
+surplus, and welfare at $\gamma=0.3$, and still destroys substantial total
+welfare at $\gamma=1.0$ even after profit turns slightly positive.
+
+\begin{table}[t]
+\centering
+\caption{Global equilibrium changes relative to independence ($\gamma=0$) under
+Exponential valuations ($q=0.55$, $r_0=0.450$).}
+\label{tab:exp}
+\begin{tabular}{ccrrrrr}
+\toprule
+Burden $H$ & $\gamma$ & $p^\ast - p_0$ & $\Delta\Pi^\ast$ & $\Delta\mathrm{CS}^\ast$ & $\Delta W^\ast$ & Return rate $r^\ast$ \\
+\midrule
+$0.30$ & $0.3$ & $-0.0249$ & $+0.0168$ & $+0.0212$ & $+0.0380$ & $0.478$ \\
+$0.60$ & $0.3$ & $+0.0104$ & $+0.0069$ & $+0.0054$ & $+0.0122$ & $0.474$ \\
+$0.80$ & $0.3$ & $+0.0279$ & $+0.0029$ & $-0.0007$ & $+0.0022$ & $0.471$ \\
+$0.90$ & $0.3$ & $+0.0352$ & $+0.0014$ & $-0.0028$ & $-0.0014$ & $0.470$ \\
+$1.10$ & $0.3$ & $+0.0472$ & $-0.0007$ & $-0.0057$ & $-0.0064$ & $0.468$ \\
+$1.10$ & $1.0$ & $+0.1981$ & $+0.0006$ & $-0.0174$ & $-0.0168$ & $0.527$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 %=============================================================================
-\section{Discussion: Should We Allow Complementarity?}
+\section{Endogenous Quality Investment}
+\label{sec:quality}
 %=============================================================================
 
-The model clarifies when a regulator should allow or restrict complementarity
-in a monopoly market with product returns:
+We now allow the monopolist to choose product quality $q\in(0,1]$ and price $p$
+jointly, incurring a strictly increasing, twice-differentiable, strictly convex
+investment cost $\Phi(q)$. Let $\Pi^\ast(q,\gamma)=\max_p\Pi(p,q,\gamma)$ and
+suppose that at $\gamma=0$, the firm's net profit $\Pi^\ast(q,0)-\Phi(q)$ has
+an interior maximizer $q_0\in(0,1)$ satisfying the strict second-order
+condition $\Phi''(q_0) > \Pi^\ast_{qq}(q_0,0)$. Denote the jointly optimal
+quality by $q^\ast(\gamma)$ and net total welfare by
+$W_{\mathrm{tot}}^\ast(\gamma)=\Pi^\ast(q^\ast(\gamma),\gamma)
+-\Phi(q^\ast(\gamma))+\mathrm{CS}^\ast(q^\ast(\gamma),\gamma)$.
+
+\begin{proposition}[Complementarity induces quality investment and can reverse
+welfare losses]\label{prop:quality}
+Evaluate $(E,H)$ at the independent optimum $(p_0(q_0),q_0)$.
+\begin{enumerate}
+\item[(i)] The cross-partial of optimized gross profit with respect to quality
+  and complementarity is
+  \begin{equation}\label{eq:cross-q-g}
+    \left.\frac{\partial^2\Pi^\ast}{\partial q\,\partial\gamma}\right|_{\gamma=0}
+    = 2S^2 q_0\left[
+        2 + \frac{q_0}{(2-E)(1-q_0)}
+        \Bigl((3-2E)H + (1+E)H(1-H)\Bigr)
+      \right].
+  \end{equation}
+  Whenever $E\le 3/2$ and $H\in[0,1]$ (the entire region where complementarity
+  is privately profitable), $\partial^2\Pi^\ast/\partial q\partial\gamma|_{\gamma=0}>0$,
+  so complementarity strictly increases equilibrium quality:
+  $dq^\ast/d\gamma|_{\gamma=0}>0$.
+\item[(ii)] Net total welfare responds according to
+  \begin{equation}\label{eq:dW-endog}
+    \left.\frac{dW_{\mathrm{tot}}^\ast}{d\gamma}\right|_{\gamma=0}
+    = \left.\frac{dW^\ast}{d\gamma}\right|_{q=q_0}
+      + \left(\frac{\mathrm{CS}_0^\ast(q_0)}{q_0} + \frac{2Sh}{(2-E)q_0}\right)
+        \left.\frac{dq^\ast}{d\gamma}\right|_{\gamma=0},
+  \end{equation}
+  where the second term is strictly positive whenever
+  $dq^\ast/d\gamma|_{\gamma=0}>0$. In particular, for any $(E,H)$ in the
+  fixed-quality conflict wedge ($E\in(0,3/2]$, $H\in(1-E/6,1)$), if quality
+  investment is sufficiently responsive ($\Phi''(q_0)-\Pi^\ast_{qq}(q_0,0)$
+  sufficiently small), endogenous quality investment reverses the welfare loss
+  so that $dW_{\mathrm{tot}}^\ast/d\gamma|_{\gamma=0}>0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For (i), by symmetry of mixed partials and Proposition~\ref{prop:general},
+\[
+  \left.\frac{\partial^2\Pi^\ast}{\partial q\,\partial\gamma}\right|_{\gamma=0}
+  = \frac{d}{dq}\Bigl[2S(p_0(q))f(p_0(q))m_C(p_0(q),q)\Bigr]_{q=q_0}.
+\]
+Differentiating the independent FOC $p_0-\frac{1-q}{q}h=S(p_0)/f(p_0)$ with
+respect to $q$ using $(S/f)'=E-1$ yields $dp_0/dq=-h/[q^2(2-E)]$. Using
+$(Sf)'=-(1+E)f^2$, we obtain
+\[
+  \frac{d(Sf)}{dq} = \frac{1+E}{2-E}\,\frac{f^2 h}{q^2}, \qquad
+  \frac{dm_C}{dq}
+  = 2q(p_0+h) + q^2\frac{dp_0}{dq}
+  = \frac{2q}{\eta} + \frac{3-2E}{2-E}\,h,
+\]
+where the last step substitutes $p_0+h=\frac{1}{\eta}+\frac{h}{q}$ from
+\eqref{eq:p0}. Combining these with $m_C=(q^2/\eta)(1-H)$ and
+$h=Hq^2/[\eta(1-q)]$ yields \eqref{eq:cross-q-g}.
+
+To establish the sign, write the numerator of the bracket in
+\eqref{eq:cross-q-g} (after multiplying by $(2-E)(1-q_0)>0$) as
+$N(H)=2(2-E)(1-q_0)+q_0[(3-2E)H+(1+E)H(1-H)]$. If $E\le -1$, then
+$N'(H)=q_0[4-E-2(1+E)H]>0$ for all $H\ge 0$, so $N(H)\ge N(0)=2(2-E)(1-q_0)>0$.
+If $E\in(-1,3/2]$, then $N''(H)=-2q_0(1+E)<0$, so $N$ is concave on $[0,1]$ and
+attains its minimum at an endpoint: $N(0)=2(2-E)(1-q_0)>0$ and
+$N(1)=4-2E-q_0\ge 1-q_0>0$. Thus $\partial^2\Pi^\ast/\partial q\partial\gamma>0$,
+and the implicit function theorem gives
+\[
+  \left.\frac{dq^\ast}{d\gamma}\right|_{\gamma=0}
+  = \frac{\partial^2\Pi^\ast/\partial q\partial\gamma}{\Phi''(q_0)-\Pi^\ast_{qq}(q_0,0)} > 0.
+\]
+
+For (ii), differentiating $W_{\mathrm{tot}}^\ast(\gamma)$ at $\gamma=0$ and
+applying the envelope condition $\Pi^\ast_q(q_0,0)=\Phi'(q_0)$ yields
+$dW_{\mathrm{tot}}^\ast/d\gamma = dW^\ast/d\gamma|_{q=q_0}
++ (d\mathrm{CS}_0^\ast/dq)\cdot(dq^\ast/d\gamma)$. Differentiating
+$\mathrm{CS}_0^\ast(q)=2q\int_{p_0(q)}^{\bar{v}}(v-p_0(q))\,dF(v)$ gives
+\[
+  \frac{d\mathrm{CS}_0^\ast}{dq}
+  = \frac{\mathrm{CS}_0^\ast(q)}{q} - 2qS\frac{dp_0}{dq}
+  = \frac{\mathrm{CS}_0^\ast(q)}{q} + \frac{2Sh}{(2-E)q} > 0,
+\]
+proving \eqref{eq:dW-endog}. Because $dq^\ast/d\gamma$ grows without bound as
+$\Phi''(q_0)-\Pi^\ast_{qq}(q_0,0)\to 0^+$, the positive quality-spillover term
+dominates any negative fixed-quality term when quality is sufficiently
+responsive.
+\end{proof}
+
+The economics behind Proposition~\ref{prop:quality} is transparent. Because
+cascade orders are kept only when \emph{both} goods work ($q^2$), marginal
+quality improvements prevent cascade returns twice as effectively on the
+synergy margin ($2q$ versus $1$) while also lowering the independent price
+$p_0(q)$ and expanding profitable cascade volume. Higher quality creates a
+first-order positive externality on inframarginal consumers—both directly via
+fewer defective units and indirectly via lower prices—which can fully overturn
+the fixed-quality welfare loss in the conflict wedge.
+
+%=============================================================================
+\section{Return-Policy Design: Breakdown of Restocking-Fee Equivalence}
+\label{sec:restocking}
+%=============================================================================
+
+A natural policy question is whether the distortions in
+Section~\ref{sec:fixed-q} arise from complementarity itself or from the
+free-return constraint ($\tau=0$). Suppose the seller (or regulator) instead
+permits a per-unit \emph{restocking fee} $\tau\in[0,h]$: a consumer pays $p$
+upon purchase and receives a partial refund $p-\tau$ upon returning an item.
+The seller's net return loss per returned unit falls to $h-\tau$.
+
+Let $r\equiv p-\tau>0$ be the ex-post keep-alone threshold. Ex ante, ordering a
+single good $i$ yields expected utility $q(v_i-p)-(1-q)\tau=q(v_i-P_S)$, where
+\[
+  P_S \equiv p + \frac{1-q}{q}\,\tau
+\]
+is the consumer's effective standalone purchase threshold. Conditional on
+ordering good $1$ ($v_1\ge P_S$), adding good $2$ yields two cases:
 \begin{itemize}
-\item \emph{Returns discipline monopoly pricing.} Without returns,
-  complementarity disperses valuations and lets the monopolist raise price
-  above $\rho=1/3$, lowering total welfare and eliminating consumer surplus.
-  With returns, raising price triggers joint returns whenever one good fails,
-  which either holds the price down at $p^\ast=1$ (where complementarity
-  reduces returns and raises welfare) or forces the monopolist to invest in
-  higher quality.
-\item \emph{Welfare reversal via quality.} Under fixed quality, any
-  complementarity strong enough to induce a price hike strictly reduces total
-  welfare. Once quality is endogenous, strong complementarity ($\rho$ near
-  $1$) combined with moderate investment costs can strictly \emph{increase}
-  total welfare relative to independence, because preventing return-together
-  losses motivates a large upward jump in quality.
-\item \emph{Distributional caveat.} Even when total welfare rises in the
-  high-price, high-quality regime, the entire gain accrues to the monopolist
-  while consumer surplus falls to zero. A consumer-surplus standard therefore
-  still favors restricting complementarity whenever it induces a price hike,
-  whereas a total-welfare standard permits strong complementarity when quality
-  is responsive and investment costs are moderate.
+\item If $v_2\ge r$, the consumer keeps good $2$ even when good $1$ fails
+  (\emph{no cascade return}), earning incremental expected surplus
+  $q(v_2-P_S)+q^2\gamma\ge 0 \iff v_2\ge P_S - q\gamma$.
+\item If $v_2<r$, good $2$ is cascade-returned whenever good $1$ fails, earning
+  incremental expected surplus $q^2(v_2+\gamma-p)-(1-q^2)\tau\ge 0
+  \iff v_2\ge P_C \equiv p-\gamma+\frac{1-q^2}{q^2}\tau$.
 \end{itemize}
+Comparing $P_S-q\gamma$ and $P_C$ against $r=p-\tau$ yields the exact boundary
+\[
+  (P_S - q\gamma) - r = q\left(\frac{\tau}{q^2}-\gamma\right),
+  \qquad
+  r - P_C = \gamma - \frac{\tau}{q^2}.
+\]
+Thus, whenever $\gamma\le\tau/q^2$, \emph{every} buyer of good $2$ has
+$v_2\ge r$: the restocking fee completely eliminates cascade returns in
+equilibrium!
+
+Now consider the \emph{cost-based (Pigouvian) restocking fee} $\tau=h$, under
+which the seller incurs zero net loss on returns ($\tau-h=0$) and earns
+$qp=qP_S-(1-q)h=m_S(P_S)$ per ordered unit. Let $\Pi_\tau^\ast(\gamma)$,
+$\mathrm{CS}_\tau^\ast(\gamma)$, and $W_\tau^\ast(\gamma)$ denote the
+resulting equilibrium outcomes under $\tau=h$ (with fixed quality $q$ and
+$h>0$).
+
+\begin{proposition}[Breakdown of return-policy equivalence under complementarity]
+\label{prop:restocking}
+Compare a cost-based restocking fee ($\tau=h$) against a free-return mandate
+($\tau=0$) with fixed quality $q\in(0,1)$ and handling cost
+$0<h<1/\eta(p_0)$ (so that the partial refund $r=p-h$ is strictly positive at
+equilibrium).
+\begin{enumerate}
+\item[(i)] \emph{Equivalence under independence ($\gamma=0$).} Both policies
+  yield identical effective standalone thresholds ($P_S^\ast(0)=p_0$), profit,
+  consumer surplus, and total welfare:
+  \[
+    \Pi_\tau^\ast(0)=\Pi^\ast(0), \qquad
+    \mathrm{CS}_\tau^\ast(0)=\mathrm{CS}^\ast(0), \qquad
+    W_\tau^\ast(0)=W^\ast(0).
+  \]
+\item[(ii)] \emph{Strict Pareto dominance under complementarity ($\gamma>0$).}
+  At $\gamma=0$, the cost-based restocking fee removes the cascade-return
+  burden ($H_{\mathrm{eff}}=0$), yielding
+  \begin{align*}
+    \left.\frac{d\Pi_\tau^\ast}{d\gamma}\right|_{\gamma=0}
+    - \left.\frac{d\Pi^\ast}{d\gamma}\right|_{\gamma=0}
+    &= 2S^2 q^2 H > 0,\\
+    \left.\frac{d\mathrm{CS}_\tau^\ast}{d\gamma}\right|_{\gamma=0}
+    - \left.\frac{d\mathrm{CS}^\ast}{d\gamma}\right|_{\gamma=0}
+    &= \frac{2(1+E)}{2-E}\,S^2 q^2 H,\\
+    \left.\frac{dW_\tau^\ast}{d\gamma}\right|_{\gamma=0}
+    - \left.\frac{dW^\ast}{d\gamma}\right|_{\gamma=0}
+    &= \frac{6}{2-E}\,S^2 q^2 H > 0.
+  \end{align*}
+  In particular, for every $E\in(-1,2)$, a cost-based restocking fee strictly
+  increases profit, consumer surplus, and total social welfare relative to free
+  returns for small complementarity $\gamma>0$, and restores strictly positive
+  welfare gains from complementarity ($d\Pi_\tau^\ast/d\gamma>0$,
+  $d\mathrm{CS}_\tau^\ast/d\gamma>0$, $dW_\tau^\ast/d\gamma>0$).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For (i), at $\gamma=0$ under $\tau=h$, a consumer orders good $i$ iff
+$v_i\ge P_S$, keeps it with probability $q$, and yields seller profit
+$qp=qP_S-(1-q)h=m_S(P_S)$. Choosing $p$ is equivalent to choosing $P_S$, so the
+profit function $2S(P_S)m_S(P_S)$ and consumer surplus
+$2q\int_{P_S}^{\bar{v}}(v-P_S)\,dF(v)$ are identical to the free-return problem
+with $p$ replaced by $P_S$. Hence $P_S^\ast(0)=p_0$ (the seller simply lowers
+the sticker price to $p_0-\frac{1-q}{q}h$), and all payoffs coincide.
+
+For (ii), for any $\gamma\in(0,h/q^2]$, we have $P_S-q\gamma\ge r$, so no
+cascade returns occur. Every ordered unit is kept with probability $q$ and
+earns seller profit $m_S(P_S)$. Total demand is
+\[
+  Q_\tau(P_S,\gamma)
+  = 2S(P_S) + 2S(P_S)\bigl[F(P_S)-F((P_S-q\gamma)^+)\bigr] + O(\gamma^2)
+  = 2S(P_S) + 2S(P_S)f(P_S)q\gamma + O(\gamma^2),
+\]
+so seller profit is
+\[
+  \Pi_\tau(P_S,\gamma)
+  = 2S(P_S)m_S(P_S) + \gamma\cdot 2S(P_S)f(P_S)\,q\,m_S(P_S) + O(\gamma^2).
+\]
+Consumer surplus is $\mathrm{CS}_\tau(P_S,\gamma)=\mathrm{CS}_0(P_S)
++ q^2 S(P_S)^2\gamma + O(\gamma^2)$. Comparing with the proof of
+Proposition~\ref{prop:general}, both $\Pi_\tau(P_S,\gamma)$ and
+$\mathrm{CS}_\tau(P_S,\gamma)$ match the free-return expressions identically
+upon replacing $p$ with $P_S$ and setting $H=0$ (since $q\,m_S(P_S)$ replaces
+$m_C(p)=q\,m_S(p)-(1-q)h$). Evaluating \eqref{eq:dPi-dg}--\eqref{eq:dW-dg} at
+$H=0$ and subtracting the free-return values yields all three differences.
+\end{proof}
+
+In the Exponential benchmark ($F(v)=1-e^{-v}$) with $\gamma\le h/q^2$, the
+global comparison is equally sharp: total demand under $\tau=h$ is
+$2e^{-P_S}+2q\gamma e^{q\gamma-2P_S}$, and the unique global maximizer
+satisfies
+\[
+  P_S^\ast(\gamma) - p_0
+  = -\frac{x_\tau(\gamma)}{1 + 2x_\tau(\gamma)} < 0,
+  \qquad x_\tau(\gamma) \equiv q\gamma e^{q\gamma-P_S^\ast(\gamma)} > 0.
+\]
+Unlike free returns (where $H>1/2$ forces a price hike), a cost-based
+restocking fee restores the standard Cournot complementarity price cut
+globally. For instance, at $q=0.55$, $H=0.90$ ($h=0.605<1$), and $\gamma=0.4$,
+switching from free returns ($\tau=0$) to $\tau=h$ lowers the consumer's
+effective price from $1.544$ to $1.437$ (nominal price $p=0.942$, strictly
+positive refund $r=0.337$), raises profit from $0.2488$ to $0.2623$, raises
+consumer surplus from $0.2431$ to $0.2698$, and raises total welfare from
+$0.4919$ to $0.5321$ (turning a welfare loss relative to $W(0)=0.4933$ into a
+$7.9\%$ gain).
+
+%=============================================================================
+\section{Discussion and Policy Implications}
+\label{sec:discussion}
+%=============================================================================
+
+Our model highlights three concrete lessons for competition policy,
+consumer-protection regulation, and platform design:
+\begin{enumerate}
+\item \emph{Partial returns do not prevent cascade returns.} Allowing consumers
+  to return single items protects high-valuation buyers ($HH$) against single
+  defects, yet complementarity still induces marginal buyers ($A_1,A_2,B$) to
+  return working items whenever a companion product fails. Empirical return
+  rates therefore rise with cross-product complementarity even under permissive
+  partial-return policies.
+\item \emph{When should a regulator allow complementarity?} Under free-return
+  mandates and fixed quality, allowing complementarity is socially harmful
+  whenever the cascade-return burden $H=(1-q)h/(q^2/\eta)$ exceeds $1-E/6$.
+  With convex demand ($E>0$), the conflict wedge $H\in(1-E/6,1)$ requires
+  active oversight because the monopolist profits from complementarity despite
+  destroying total surplus. However, when product quality is endogenous and
+  responsive, complementarity induces higher quality investment that can
+  reverse this loss and tilt total welfare back into positive territory.
+\item \emph{Free-return mandates backfire on complementary goods.} Consumer
+  protection statutes (such as statutory no-reason full-refund rules) appear
+  neutral for independent products ($\gamma=0$), where restocking fees are
+  offset one-for-one by lower sticker prices. Once products are complements
+  ($\gamma>0$), banning restocking fees creates a cascade-return externality
+  that induces defensive price hikes and strictly lowers profit, consumer
+  surplus, and total welfare. Allowing modest, cost-based restocking fees on
+  complementary orders—rather than restricting complementarity itself—directly
+  cures the distortion.
+\end{enumerate}
 
 \end{document}
