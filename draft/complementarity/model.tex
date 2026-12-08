@@ -1,96 +1,429 @@
 \documentclass[11pt]{article}
 
-\usepackage{amsmath,amssymb}
+\usepackage{amsmath,amssymb,amsthm}
 \usepackage[margin=1in]{geometry}
 \usepackage{hyperref}
 
-\title{Substitutes and Complements under Product Returns}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+
+\title{Complementarity, Product Returns, and Monopoly Welfare}
 \author{Draft notes}
 \date{\today}
 
 \begin{document}
 \maketitle
 
+%=============================================================================
 \section{Model}
+%=============================================================================
 
-A seller offers two goods separately and as a bundle. The price of good
-$i\in\{1,2\}$ is $p_i$. The bundle price is $p_B$, with
-$\max(p_1,p_2)\le p_B\le p_1+p_2$. Selling each good alone and selling the
-two together is mixed bundling. Producing good $i$ costs $c_i$. Handling a
-return of good $i$ costs the seller $h_i$.
+A monopolist sells a bundle of two symmetric goods at price $p$ with free,
+full-refund returns. Marginal production cost is normalized to zero; handling
+a returned bundle costs the seller $h\ge 0$.
 
-There is a unit mass of consumers. Each consumer values good $i$ at $v_i$.
-The values are drawn independently from the uniform distribution on $[0,1]$
-and are known before buying. Let $W_i$ be the indicator that equals $1$ when
-good $i$ works and equals $0$ otherwise. Good $i$ works with probability
-$\alpha_i=\mathbb{E}[W_i]$. If good $i$ works, the consumer receives $v_i$.
-If it does not work, the consumer receives zero. The values are independent
-of $(W_1,W_2)$.
-
-Let $\sigma_i=\sqrt{\alpha_i(1-\alpha_i)}$ be the standard deviation of
-$W_i$, and let $\rho$ be the correlation of $W_1$ and $W_2$. The probability
-that both goods work is $\alpha_1\alpha_2+\rho\sigma_1\sigma_2$. The
-probability that only good $1$ works is
-$\alpha_1(1-\alpha_2)-\rho\sigma_1\sigma_2$. The probability that only good
-$2$ works is $\alpha_2(1-\alpha_1)-\rho\sigma_1\sigma_2$. The probability
-that neither works is $(1-\alpha_1)(1-\alpha_2)+\rho\sigma_1\sigma_2$. These
-four probabilities are positive. When $\rho=0$ the goods work independently.
-A positive $\rho$ means the goods are complements. They tend to work
-together. A negative $\rho$ means the goods are substitutes. One good tends
-to work when the other does not.
-
-The consumer buys good $1$, good $2$, the bundle, or nothing, before learning
-$(W_1,W_2)$. Returning a good costs the consumer nothing. A consumer who keeps
-only good $i$ pays $p_i$. A consumer who keeps both pays $p_B$. A consumer
-who keeps nothing pays nothing. The payoff from buying good $i$ alone is
-$\max(W_i v_i-p_i,\,0)$. The payoff from buying the bundle is
+There is a unit mass of consumers. Each consumer has binary valuations
+$(v_1,v_2)\in\{0,1\}^2$ for the two goods, known before purchase, with
+marginal probability $\Pr(v_i=1)=\tfrac{1}{2}$ and correlation
+$\rho\in[-1,1]$. The joint distribution of types is
 \[
-  \max\bigl(W_1 v_1+W_2 v_2-p_B,\;
-  W_1 v_1-p_1,\;
-  W_2 v_2-p_2,\;
-  0\bigr).
+  \Pr(HH)=\frac{1+\rho}{4}, \qquad
+  \Pr(HL)=\frac{1-\rho}{2}, \qquad
+  \Pr(LL)=\frac{1+\rho}{4},
 \]
-The consumer chooses the option with the highest expected payoff. The
-consumer buys nothing when that payoff is negative.
-
-The seller collects the price the consumer pays. The seller pays $c_i$ for
-each good $i$ the consumer buys and $h_i$ for each good $i$ the consumer
-returns. Profit is expected revenue minus these costs.
-
-\section{Consumer's decision}
-
-The expected payoff from buying nothing is zero. The expected payoff from
-buying good $1$ is
+where $HH$ denotes $(1,1)$, $HL$ denotes $(1,0)$ or $(0,1)$, and $LL$ denotes
+$(0,0)$. The parameter $\rho$ measures complementarity: when $\rho>0$ the two
+goods are complements (consumers who value one tend to value the other), when
+$\rho=0$ they are independent, and when $\rho<0$ they are substitutes. The
+total valuation $V=v_1+v_2$ has constant mean $\mathbb{E}[V]=1$ and variance
 \[
-  \mathrm{EV}^{1}(v_1,v_2,p_1,p_2)=\alpha_1\max(v_1-p_1,\,0).
+  \mathrm{Var}(V)=\frac{1+\rho}{2},
 \]
-The expected payoff from buying good $2$ is
+so higher complementarity is a mean-preserving increase in valuation
+dispersion.
+
+After purchase, each good $i\in\{1,2\}$ works independently with probability
+$q\in(0,1]$, which measures product quality. Let $W_i\in\{0,1\}$ indicate
+whether good $i$ works, with $\Pr(W_i=1)=q$. If the consumer keeps the bundle,
+she receives realized utility $U=W_1 v_1+W_2 v_2$ and pays $p$. If she returns
+the bundle, she receives a full refund and payoff $0$. Thus she keeps the
+bundle if and only if $U\ge p$. Ex ante, a consumer buys if expected surplus
+is non-negative and keeping occurs with positive probability (so $LL$ types
+never buy).
+
+We first analyze monopoly pricing and welfare for fixed quality $q$, and then
+allow the monopolist to invest in quality $q$ at cost $\Phi(q)$.
+
+%=============================================================================
+\section{Monopoly Pricing and the Return-Together Effect}
+%=============================================================================
+
+Because $U=W_1 v_1+W_2 v_2\in\{0,1,2\}$, demand and return probabilities are
+constant on $(0,1]$ and on $(1,2]$, and zero above $2$. Without loss of
+generality, the monopolist chooses between two prices, $p=1$ and $p=2$.
+
+\paragraph{Low price ($p=1$).}
+Both $HH$ and $HL$ types buy, giving total demand $Q(1)=(3-\rho)/4$. An $HH$
+buyer keeps the bundle whenever at least one good works, returning only if
+both fail, with probability $(1-q)^2$; she earns expected surplus $q^2$ (the
+event both work, yielding $2-1=1$). An $HL$ buyer keeps whenever her desired
+good works, returning with probability $1-q$, and earns zero expected surplus.
+Seller profit and consumer surplus are
+\begin{align}
+  \Pi(1;q)
+  &= \frac{1+\rho}{4}\bigl[2q-q^2-(1-q)^2 h\bigr]
+     + \frac{1-\rho}{2}\bigl[q-(1-q)h\bigr],
+  \label{eq:Pi1}\\
+  \mathrm{CS}(1;q)
+  &= \frac{1+\rho}{4}\,q^2.
+  \label{eq:CS1}
+\end{align}
+
+\paragraph{High price ($p=2$).}
+Only $HH$ types buy, giving demand $Q(2)=(1+\rho)/4$. Because a single working
+good yields utility $1<2$, an $HH$ buyer now keeps the bundle only if
+\emph{both} goods work, returning the entire bundle together with probability
+$1-q^2$. Raising the price from $1$ to $2$ increases an $HH$ buyer's return
+probability by
 \[
-  \mathrm{EV}^{2}(v_1,v_2,p_1,p_2)=\alpha_2\max(v_2-p_2,\,0).
+  (1-q^2)-(1-q)^2 = 2q(1-q),
 \]
+the \emph{return-together effect}: whenever one good works and the other
+fails, the high price induces the consumer to return both goods rather than
+keep the bundle. Profit and consumer surplus are
+\begin{equation}\label{eq:Pi2}
+  \Pi(2;q)=\frac{1+\rho}{4}\bigl[2q^2-(1-q^2)h\bigr],
+  \qquad \mathrm{CS}(2;q)=0.
+\end{equation}
 
-Suppose the consumer buys the bundle and only good $i$ works. Keeping both
-pays $v_i-p_B$. This is no larger than $v_i-p_i$, because $p_B\ge p_i$.
-The good that does not work has value zero, and returning it pays nothing.
-Returning both goods pays zero. The payoff in this state is therefore $\max(v_i-p_i,\,0)$. If
-neither good works, the payoff is zero. The expected payoff from the bundle
-is
-\begin{align*}
-  \mathrm{EV}^{b}(v_1,v_2,p_1,p_2)
-  ={}&(\alpha_1\alpha_2+\rho\sigma_1\sigma_2)
-  \max(v_1+v_2-p_B,\,v_1-p_1,\,v_2-p_2,\,0)\\
-  &+(\alpha_1(1-\alpha_2)-\rho\sigma_1\sigma_2)\max(v_1-p_1,\,0)\\
-  &+(\alpha_2(1-\alpha_1)-\rho\sigma_1\sigma_2)\max(v_2-p_2,\,0).
-\end{align*}
+Assume $q>h/(1+h)$ so that serving $HL$ buyers at $p=1$ is profitable
+($q-(1-q)h>0$; note that $\Pi(2;q)>0$ implies $q>\sqrt{h/(2+h)}>h/(1+h)$
+automatically). Subtracting \eqref{eq:Pi1} from \eqref{eq:Pi2} gives
+\begin{equation}\label{eq:diff-Pi}
+  \Pi(2;q)-\Pi(1;q)
+  = \frac{1+\rho}{4}\,q\bigl[3q-2-2(1-q)h\bigr]
+    - \frac{1-\rho}{2}\bigl[q-(1-q)h\bigr].
+\end{equation}
 
-In every state, the bundle payoff is at least the payoff from having bought
-only one good. The consumer can keep that good and return the other when it
-works and is worth the price, and can return every good otherwise. When both
-goods work, keeping both can pay more. Thus
-$\mathrm{EV}^{b}(v_1,v_2,p_1,p_2)$ is at least as large as
-$\mathrm{EV}^{1}(v_1,v_2,p_1,p_2)$ and at least as large as
-$\mathrm{EV}^{2}(v_1,v_2,p_1,p_2)$. The consumer buys the bundle when
-$\mathrm{EV}^{b}(v_1,v_2,p_1,p_2)$ is positive. The consumer buys nothing
-when that value is zero.
+\begin{proposition}[Optimal monopoly price]\label{prop:price}
+Suppose $q>h/(1+h)$.
+\begin{enumerate}
+\item[(i)] If $q\le \dfrac{2+2h}{3+2h}$, then $p^\ast=1$ for all
+  $\rho\in[-1,1]$.
+\item[(ii)] If $q>\dfrac{2+2h}{3+2h}$, there is a unique threshold
+  \begin{equation}\label{eq:rho-bar}
+    \bar{\rho}(q,h)
+    = \frac{4q-3q^2-2(1-q)^2 h}{3q^2-2(1-q^2)h}
+    \in \left(\frac{1}{3},\,1\right)
+  \end{equation}
+  such that $p^\ast=1$ for $\rho\le\bar{\rho}(q,h)$ and $p^\ast=2$ for
+  $\rho>\bar{\rho}(q,h)$.
+\item[(iii)] In the no-return benchmark ($q=1$), $\bar{\rho}(1,h)=1/3$. With
+  returns ($q<1$), the threshold satisfies $\bar{\rho}(q,h)>1/3$,
+  $\partial\bar{\rho}/\partial q<0$, and $\partial\bar{\rho}/\partial h>0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+When $q\le(2+2h)/(3+2h)$, we have $3q-2-2(1-q)h\le 0$ while $q-(1-q)h>0$, so
+\eqref{eq:diff-Pi} is strictly negative for all $\rho<1$ and non-positive at
+$\rho=1$, giving (i). When $q>(2+2h)/(3+2h)$, both brackets in
+\eqref{eq:diff-Pi} are positive, so $\Pi(2;q)-\Pi(1;q)$ is strictly increasing
+in $\rho$, negative at $\rho=-1$, and positive at $\rho=1$. Setting
+\eqref{eq:diff-Pi} to zero yields \eqref{eq:rho-bar}, with denominator
+$3q^2-2(1-q^2)h>0$ and
+\[
+  1-\bar{\rho}(q,h)
+  = \frac{2q\bigl[3q-2-2(1-q)h\bigr]}{3q^2-2(1-q^2)h}>0,
+  \qquad
+  \bar{\rho}(q,h)-\frac{1}{3}
+  = \frac{4(1-q)\bigl[3q+(2q-1)h\bigr]}{3\bigl[3q^2-2(1-q^2)h\bigr]}>0
+\]
+since $q>2/3>1/2$. Setting $q=1$ gives $\bar{\rho}(1,h)=1/3$. Differentiating
+\eqref{eq:rho-bar} yields
+\[
+  \frac{\partial\bar{\rho}}{\partial q}
+  = -\frac{4\bigl[2h^2(1-q)^2+h(5q^2-6q+2)+3q^2\bigr]}
+          {\bigl[3q^2-2(1-q^2)h\bigr]^2}<0,
+  \qquad
+  \frac{\partial\bar{\rho}}{\partial h}
+  = \frac{4q(1-q)(2-q)}{\bigl[3q^2-2(1-q^2)h\bigr]^2}>0,
+\]
+since $5q^2-6q+2$ has discriminant $-4<0$ and is strictly positive everywhere.
+\end{proof}
+
+Proposition~\ref{prop:price} captures the two opposing forces on pricing.
+Without returns ($q=1$), higher complementarity disperses valuations, shifting
+mass from the middle ($HL$) to the top ($HH$). High-end demand becomes less
+elastic, so once $\rho>1/3$ the monopolist raises the price from $1$ to $2$.
+With returns ($q<1$), raising the price to $2$ triggers cascade returns on
+$HH$ buyers whenever one good fails. Returns therefore pull the price down:
+they strictly raise the complementarity threshold $\bar{\rho}(q,h)$ needed
+for a price hike, and when quality is low enough ($q\le(2+2h)/(3+2h)$) they
+keep the monopolist permanently at $p^\ast=1$ to avoid joint returns.
+
+%=============================================================================
+\section{Welfare Effects of Complementarity under Fixed Quality}
+%=============================================================================
+
+Total social welfare $W(p;q)=\Pi(p;q)+\mathrm{CS}(p;q)$ in the two pricing
+regimes is
+\begin{align}
+  W(1;q)
+  &= q - \frac{(1-q)\bigl[3-q-\rho(1+q)\bigr]}{4}\,h,
+  \label{eq:W1}\\
+  W(2;q)
+  &= \frac{1+\rho}{4}\bigl[2q^2-(1-q^2)h\bigr].
+  \label{eq:W2}
+\end{align}
+At $p=1$, gross expected consumption value is constant at $q$ across all
+$\rho$, while return handling costs fall with $\rho$ because $HH$ buyers
+return only when both goods fail ($(1-q)^2<1-q$). Switching from $p=1$ to
+$p=2$ causes a double welfare loss:
+\begin{equation}\label{eq:W-drop}
+  W(1;q)-W(2;q)
+  = \underbrace{\frac{1-\rho}{2}\bigl[q-(1-q)h\bigr]}_{\text{exclusion of }HL\text{ buyers}}
+    + \underbrace{\frac{1+\rho}{4}\cdot 2q(1-q)(1+h)}_{\text{return-together waste on }HH\text{ buyers}}
+  > 0.
+\end{equation}
+Not only are all $HL$ buyers excluded, but $HH$ buyers now return the bundle
+whenever one good works and the other fails, destroying $1$ unit of
+consumption value and incurring $h$ in handling costs.
+
+To evaluate whether allowing complementarity improves welfare, we compare any
+$\rho>0$ against the independent benchmark $\rho=0$ (where $p^\ast=1$ since
+$\bar{\rho}(q,h)>1/3>0$).
+
+\begin{proposition}[Welfare under fixed quality]\label{prop:welfare-fixed}
+Suppose $q>h/(1+h)$ and compare complementarity ($\rho>0$) to independence
+($\rho=0$).
+\begin{enumerate}
+\item[(i)] \emph{Price restraint.} If $\rho\le\bar{\rho}(q,h)$ (in
+  particular, for all $\rho\in(0,1]$ when $q\le(2+2h)/(3+2h)$), the price
+  remains $p^\ast=1$ and complementarity improves welfare:
+  \[
+    \frac{\partial W(1;q)}{\partial\rho}=\frac{(1-q^2)h}{4}\ge 0,
+  \]
+  strictly so whenever $h>0$ and $q<1$.
+\item[(ii)] \emph{Price jump.} If $\rho>\bar{\rho}(q,h)$, the price jumps to
+  $p^\ast=2$, consumer surplus drops to zero, and total welfare is strictly
+  lower than under independence whenever $q<1$ (or $q=1$ and $\rho<1$):
+  \[
+    W(2;q) < W(1;q)\Big|_{\rho=0}.
+  \]
+\item[(iii)] \emph{Private--social conflict.} If
+  $q>\dfrac{2+2h+\sqrt{h^2+3h+4}}{5+3h}$, there is a threshold
+  \[
+    \rho_\pi(q,h)
+    = \frac{4q-3q^2-2(1-q)^2 h}{2q^2-(1-q^2)h}
+    \in \bigl(\bar{\rho}(q,h),\,1\bigr)
+  \]
+  (with $\rho_\pi(1,h)=1/2$) such that for all $\rho\in(\rho_\pi(q,h),1]$ the
+  monopolist strictly profits from complementarity,
+  $\Pi(2;q)>\Pi(1;q)|_{\rho=0}$, while social welfare strictly falls.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part~(i) follows directly from differentiating \eqref{eq:W1}. For part~(ii),
+$\rho>\bar{\rho}(q,h)$ requires $q>(2+2h)/(3+2h)>2/3$ and $\Pi(2;q)>0$, so
+$W(2;q)$ is strictly increasing in $\rho$. Evaluating at $\rho=1$ gives
+\[
+  W(2;q)\Big|_{\rho=1}-W(1;q)\Big|_{\rho=0}
+  = -(1-q)\left(q+\frac{3q-1}{4}\,h\right) \le 0,
+\]
+which is strictly negative for all $q\in(2/3,1)$ (and $W(2;q)<W(2;q)|_{\rho=1}
+=W(1;q)|_{\rho=0}$ for all $\rho<1$ when $q=1$). For part~(iii), setting
+$\Pi(2;q)>\Pi(1;q)|_{\rho=0}$ yields $\rho>\rho_\pi(q,h)$, since
+$2q^2-(1-q^2)h>0$. Moreover, $q>(2+2h)/(3+2h)$ implies $h<q^2/(1-q^2)$, so
+$q^2-(1-q^2)h>0$ and hence $\partial\Pi(1;q)/\partial\rho<0$; thus
+$\rho_\pi(q,h)>\bar{\rho}(q,h)$. Finally, $\rho_\pi(q,h)<1$ reduces to
+$(5+3h)q^2-4(1+h)q+h>0$, which holds for $q>(2+2h+\sqrt{h^2+3h+4})/(5+3h)$.
+\end{proof}
+
+Under fixed quality, the policy conclusion is sharp. When returns are severe
+enough to keep the price at $p^\ast=1$, complementarity is benign or strictly
+beneficial because it lowers return rates. When quality is high enough that
+complementarity triggers a jump to $p^\ast=2$, it strictly harms welfare—and
+for $\rho>\rho_\pi(q,h)$ the monopolist has a private incentive to adopt
+complementarity despite destroying social surplus.
+
+%=============================================================================
+\section{Endogenous Quality Investment}
+%=============================================================================
+
+Now suppose the monopolist chooses both price $p\in\{1,2\}$ and quality
+$q\in[0,1]$ simultaneously, incurring a strictly increasing, differentiable
+investment cost $\Phi(q)$ with $\Phi(0)=0$. Let
+\[
+  q_p^\ast(\rho) \in \arg\max_{q\in[0,1]}\bigl[\Pi(p;q)-\Phi(q)\bigr],
+  \qquad p\in\{1,2\}.
+\]
+The marginal profit from raising quality differs sharply across the two
+pricing regimes:
+\begin{equation}\label{eq:dPi-dq}
+  \frac{\partial\Pi(1;q)}{\partial q}
+  = (1+h)\left(1-\frac{1+\rho}{2}\,q\right),
+  \qquad
+  \frac{\partial\Pi(2;q)}{\partial q}
+  = \frac{1+\rho}{2}\,q\,(2+h).
+\end{equation}
+Under $p=1$, an $HH$ buyer forgives a single defect, so the marginal value of
+quality diminishes in $q$ (and in $\rho$). Under $p=2$, both goods must work
+to prevent a full-bundle return, so the marginal value of quality is
+proportional to $q$ and strictly increasing in $\rho$.
+
+\begin{proposition}[Complementarity induces quality investment]\label{prop:quality}
+When the monopolist chooses $(p,q)$ jointly:
+\begin{enumerate}
+\item[(i)] Whenever the monopolist earns positive profit and optimally chooses
+  $p^\ast=2$, equilibrium quality is higher than under $p=1$:
+  $q_2^\ast(\rho)\ge q_1^\ast(\rho)$, with strict inequality whenever
+  $q_1^\ast(\rho)<1$.
+\item[(ii)] Within the high-price regime ($p=2$), optimal quality
+  $q_2^\ast(\rho)$ is weakly increasing in $\rho$ (strictly so at any interior
+  optimum).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For (i), optimality of $(p=2,q_2^\ast)$ with positive profit implies
+$\Pi(2;q_2^\ast)>0$ and $\Pi(2;q_2^\ast)\ge\Pi(1;q_2^\ast)$. By
+Proposition~\ref{prop:price}, this requires $q_2^\ast\ge(2+2h)/(3+2h)$ and
+$\rho\ge\bar{\rho}(q_2^\ast,h)>1/3$ (with equality only at $\rho=1$). From
+\eqref{eq:dPi-dq},
+\[
+  \frac{\partial}{\partial q}\bigl[\Pi(2;q)-\Pi(1;q)\bigr]
+  = \frac{(1+\rho)(3+2h)}{2}\,q - (1+h),
+\]
+which is strictly positive at $q=q_2^\ast$ because
+$(1+\rho)q_2^\ast \ge \tfrac{4}{3}\cdot\frac{2+2h}{3+2h}
+> \frac{2(1+h)}{3+2h}$, and therefore strictly positive for all
+$q\ge q_2^\ast$. If $q_2^\ast<q_1^\ast$, then
+$\Pi(2;q_1^\ast)-\Pi(1;q_1^\ast)>\Pi(2;q_2^\ast)-\Pi(1;q_2^\ast)$, which
+rearranges to
+\[
+  \bigl[\Pi(2;q_1^\ast)-\Phi(q_1^\ast)\bigr]
+  - \bigl[\Pi(2;q_2^\ast)-\Phi(q_2^\ast)\bigr]
+  > \bigl[\Pi(1;q_1^\ast)-\Phi(q_1^\ast)\bigr]
+  - \bigl[\Pi(1;q_2^\ast)-\Phi(q_2^\ast)\bigr]
+  \ge 0,
+\]
+contradicting optimality of $q_2^\ast$. If $q_2^\ast=q_1^\ast\in(0,1)$, the
+first-order conditions require
+$\Phi'(q_2^\ast)=\partial\Pi(2;q_2^\ast)/\partial q
+=\partial\Pi(1;q_2^\ast)/\partial q$, impossible since the former strictly
+exceeds the latter. Thus $q_2^\ast>q_1^\ast$ whenever $q_1^\ast<1$. Part~(ii)
+follows from $\partial^2\Pi(2;q)/\partial q\partial\rho = q(2+h)/2>0$.
+\end{proof}
+
+Because the monopolist invests more in quality to prevent return-together
+losses at $p=2$, endogenous quality can reverse the negative welfare verdict
+of Proposition~\ref{prop:welfare-fixed}(ii). To see the exact regimes in
+closed form, specialize to quadratic investment cost
+$\Phi(q)=\tfrac{\kappa}{2}q^2$ with $\kappa>0$.
+
+Under $p=1$, net profit $\Pi(1;q)-\tfrac{\kappa}{2}q^2$ is strictly concave in
+$q$, yielding
+\[
+  q_1^\ast(\rho)=\min\!\left(1,\;
+  \frac{1+h}{\kappa+\frac{1+\rho}{2}(1+h)}\right).
+\]
+Under $p=2$, net profit is
+\[
+  \Pi(2;q)-\frac{\kappa}{2}q^2
+  = \left[\frac{1+\rho}{4}(2+h)-\frac{\kappa}{2}\right]q^2
+    - \frac{1+\rho}{4}h.
+\]
+Hence, whenever the monopolist chooses $p^\ast=2$ (which requires
+$\kappa<\tfrac{1+\rho}{2}(2+h)$), it invests all the way to perfect quality
+$q_2^\ast=1$, eliminating returns completely and earning
+$\Pi_2^\ast=W_2^\ast=\tfrac{1+\rho}{2}-\tfrac{\kappa}{2}$.
+
+\begin{corollary}[Welfare regimes under quadratic quality cost]
+\label{cor:quad}
+Let $\Phi(q)=\tfrac{\kappa}{2}q^2$ and set $h=0$ for transparency. Comparing
+complementarity ($\rho>0$) against independence ($\rho=0$), where $p^\ast=1$,
+$q_1^\ast(0)=\min(1,\tfrac{1}{\kappa+1/2})$, and
+$W(0)=\tfrac{\kappa+1}{2(\kappa+1/2)^2}$ for $\kappa>1/2$:
+\begin{enumerate}
+\item[(i)] \emph{High quality cost ($\kappa>(1+\sqrt{5})/2\approx 1.618$).}
+  Return-together risk deters the price hike for all $\rho\in[0,1]$: the
+  monopolist stays at $p^\ast=1$ (and with $h>0$, complementarity raises
+  welfare through lower return rates).
+\item[(ii)] \emph{Moderate quality cost
+  ($\kappa\in\bigl(\tfrac{1}{2},\,\tfrac{1+\sqrt{17}}{4}\bigr)
+  \approx(0.5,\,1.281)$).}
+  For intermediate $\rho$ just above the switch to $p^\ast=2$, excluding $HL$
+  buyers outweighs the quality jump and total welfare falls below $W(0)$
+  (while profit rises above $\Pi(0)$ for sufficiently large $\rho$). For strong
+  complementarity near $\rho=1$, the jump from $q_1^\ast(0)<1$ to $q_2^\ast=1$
+  eliminates return losses while excluding few $HL$ buyers, so total welfare
+  strictly exceeds $W(0)$.
+\item[(iii)] \emph{Intermediate-high quality cost
+  ($\kappa\in\bigl(\tfrac{1+\sqrt{17}}{4},\,\tfrac{1+\sqrt{5}}{2}\bigr)
+  \approx(1.281,\,1.618)$).}
+  At $\rho=1$ the monopolist still switches to $(p^\ast=2,q_2^\ast=1)$
+  (raising profit above $\Pi(0)$ for $\kappa<3/2$), yet the investment cost
+  $\kappa/2$ is too large and total welfare strictly falls below $W(0)$ for
+  all $\rho>0$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+At $h=0$ and $\kappa>1/2$, maximizing $\Pi(1;q)-\frac{\kappa}{2}q^2
+=q-\frac{2\kappa+1+\rho}{4}q^2$ gives $q_1^\ast(\rho)=\frac{2}{2\kappa+1+\rho}$
+and $\Pi_1^\ast(\rho)=\frac{1}{2\kappa+1+\rho}$, which both decrease in $\rho$;
+since $q-\frac{\kappa}{2}q^2$ increases on $(0,1/\kappa)$, $W_1^\ast(\rho)$
+also decreases in $\rho$. At $\rho=1$,
+$\Pi_2^\ast(1)-\Pi_1^\ast(1)=(1-\frac{\kappa}{2})-\frac{1}{2(\kappa+1)}
+=\frac{1+\kappa-\kappa^2}{2(\kappa+1)}>0$ if and only if
+$\kappa<(1+\sqrt{5})/2$, giving (i). At any switching threshold
+$\rho_{\mathrm{sw}}>0$ where $\Pi_2^\ast(\rho_{\mathrm{sw}})
+=\Pi_1^\ast(\rho_{\mathrm{sw}})$, we have
+$W_2^\ast(\rho_{\mathrm{sw}})=\Pi_2^\ast(\rho_{\mathrm{sw}})
+=\Pi_1^\ast(\rho_{\mathrm{sw}})<\Pi_1^\ast(0)<W(0)$. Since
+$W_2^\ast(\rho)=\frac{1+\rho}{2}-\frac{\kappa}{2}$ increases in $\rho$, at
+$\rho=1$ we have
+\[
+  W_2^\ast(1)-W(0)
+  = \left(1-\frac{\kappa}{2}\right)-\frac{\kappa+1}{2(\kappa+1/2)^2}
+  = -\frac{(2\kappa-1)(2\kappa^2-\kappa-2)}{2(2\kappa+1)^2},
+\]
+which is strictly positive if and only if
+$\kappa\in(\tfrac{1}{2},\,\tfrac{1+\sqrt{17}}{4})$. Thus $W_2^\ast(1)>W(0)$ in
+regime~(ii), whereas both $W_1^\ast(\rho)$ and $W_2^\ast(\rho)$ lie strictly
+below $W(0)$ for all $\rho>0$ in regime~(iii). Finally,
+$\Pi_2^\ast(1)-\Pi_1^\ast(0)=(1-\frac{\kappa}{2})-\frac{1}{2\kappa+1}
+=\frac{\kappa(3-2\kappa)}{2(2\kappa+1)}>0$ for all $\kappa<3/2$.
+\end{proof}
+
+%=============================================================================
+\section{Discussion: Should We Allow Complementarity?}
+%=============================================================================
+
+The model clarifies when a regulator should allow or restrict complementarity
+in a monopoly market with product returns:
+\begin{itemize}
+\item \emph{Returns discipline monopoly pricing.} Without returns,
+  complementarity disperses valuations and lets the monopolist raise price
+  above $\rho=1/3$, lowering total welfare and eliminating consumer surplus.
+  With returns, raising price triggers joint returns whenever one good fails,
+  which either holds the price down at $p^\ast=1$ (where complementarity
+  reduces returns and raises welfare) or forces the monopolist to invest in
+  higher quality.
+\item \emph{Welfare reversal via quality.} Under fixed quality, any
+  complementarity strong enough to induce a price hike strictly reduces total
+  welfare. Once quality is endogenous, strong complementarity ($\rho$ near
+  $1$) combined with moderate investment costs can strictly \emph{increase}
+  total welfare relative to independence, because preventing return-together
+  losses motivates a large upward jump in quality.
+\item \emph{Distributional caveat.} Even when total welfare rises in the
+  high-price, high-quality regime, the entire gain accrues to the monopolist
+  while consumer surplus falls to zero. A consumer-surplus standard therefore
+  still favors restricting complementarity whenever it induces a price hike,
+  whereas a total-welfare standard permits strong complementarity when quality
+  is responsive and investment costs are moderate.
+\end{itemize}
 
 \end{document}
