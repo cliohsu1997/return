@@ -119,24 +119,21 @@ sufficiently responsive.
 
 Fourth, our model uncovers a sharp policy implication for return regulation
 rooted in a simple ``two margins, one instrument'' logic. For independent
-products, consumers face only one active decision—whether to buy—because a
-working item is always kept. A restocking fee is therefore completely neutral:
-the seller simply cuts the sticker price to offset the expected fee
-one-for-one, leaving the effective purchase threshold, profit, consumer
-surplus, and total welfare unchanged. Once products are complements, however, a
-second margin opens up: whether to keep a working item or return it anyway when
-its companion fails. Under a free-return mandate, the seller has only one
-instrument (the sticker price) to manage both margins; discouraging costly
-cascade orders forces a blunt price hike that penalizes all buyers, including
-those who never return an item. Permitting a modest, cost-capped restocking fee
-restores a targeted second instrument that charges only returned items. It
-closes the keep-or-return gap that drives cascade returns, removes the need for
-defensive price hikes, and allows the seller to lower the effective price—strictly
-improving profit, consumer surplus, and total welfare relative to a free-return
-mandate. Extending the model to consumer return hassle costs further shows why
-cascade returns are most acute in modern frictionless e-commerce and why
-pecuniary restocking fees strictly Pareto-dominate deterring returns through
-administrative hassle (``sludge'').
+products, consumers face only one active decision—whether to buy—so a
+restocking fee is completely neutral: the seller cuts the sticker price to
+offset the expected fee one-for-one, leaving the effective purchase threshold,
+profit, consumer surplus, and total welfare unchanged. Once products are
+complements, a second margin opens up: whether to keep a working item or return
+it anyway when its companion fails. Under a free-return mandate, the seller has
+only one instrument (the sticker price) for both margins, so screening out
+costly cascade orders forces a blunt price hike that penalizes all buyers.
+Permitting a modest, cost-capped restocking fee restores a targeted second
+instrument that charges only returned items, eliminates cascade returns, and
+allows the seller to lower the effective price—strictly improving profit,
+consumer surplus, and total welfare. An extension to consumer return hassle
+costs further explains why cascade returns have surged under frictionless
+e-commerce and proves that pecuniary restocking fees strictly Pareto-dominate
+deterring returns through administrative hassle (``sludge'').
 
 \subsection{Related Literature}
 
@@ -420,7 +417,9 @@ capture the core distortion created by complementarity under free returns:
 cascade units carry a strictly higher return probability ($1-q^2$ versus $1-q$)
 and earn a strictly lower margin ($m_C(p)<q\,m_S(p)$ whenever $h>0$). In fact,
 cascade units can lose money ($m_C(p)<0$) even when standalone units are
-strictly profitable ($m_S(p)>0$).
+strictly profitable ($m_S(p)>0$). We now analyze how the monopolist adjusts
+price in response to this cascade-return distortion and when complementarity
+raises or lowers social welfare.
 
 %=============================================================================
 \section{Monopoly Pricing and Welfare under Fixed Quality}
@@ -648,7 +647,10 @@ $H_p=\frac{1}{2}$ (from Corollary~\ref{cor:regimes} at $E=1$) is globally
 exact: the sign of $p^\ast(\gamma)-p_0$ depends solely on whether $H$ exceeds
 $1/2$, for every finite complementarity level $\gamma$. Table~\ref{tab:exp}
 confirms every global welfare regime at $q=0.55$ (where the standalone defect
-rate is $R_0=0.450$). As $H$ increases across rows at $\gamma=0.3$, the
+rate is $R_0=0.450$).\footnote{All numerical tables, worked examples, and
+general-demand verification checks in this paper are deterministically
+reproduced by the accompanying replication script
+\texttt{simulation/replicate\_paper.py}.} As $H$ increases across rows at $\gamma=0.3$, the
 equilibrium traverses each region of Figure~\ref{fig:regimes} in exact order:
 classic win--win price cut ($H=0.30$), pricing reversal with win--win welfare
 ($H=0.60$), consumer surplus loss ($H=0.80$), private--social conflict
@@ -755,8 +757,8 @@ cubic investment cost $\Phi(q)=1.038\,q^3$, which is calibrated so that
 $q^\ast(0)=0.550$ is the unique global optimum under independence. Introducing
 $\gamma=0.3$ induces the firm to raise quality from $0.550$ to $0.587$, which
 in turn \emph{lowers} equilibrium price from $1.495$ to $1.448$, flips consumer
-surplus from $-0.0028$ to $+0.0369$, and turns the net welfare loss of
-$-0.0014$ into a net welfare gain of $+0.0397$.
+surplus from $-0.0028$ to $+0.0368$, and turns the net welfare loss of
+$-0.0014$ into a net welfare gain of $+0.0396$.
 
 %=============================================================================
 \section{Return-Policy Design and Extensions}
@@ -1312,5 +1314,41 @@ identity, $\partial\mathrm{CS}_\tau/\partial P_S=-q\,Q_\tau(P_S,\gamma)<0$, so
 $\mathrm{CS}_\tau^\ast>\mathrm{CS}_\kappa^\ast$. Adding profit and consumer
 surplus gives $W_\tau^\ast>W_\kappa^\ast$.
 \end{proof}
+
+%=============================================================================
+\section*{References}
+%=============================================================================
+
+\begin{list}{}{%
+  \setlength{\leftmargin}{1.8em}%
+  \setlength{\itemindent}{-1.8em}%
+  \setlength{\itemsep}{4pt}%
+  \setlength{\parsep}{0pt}%
+}
+\item Bulow, Jeremy I., and Paul Pfleiderer (1983). ``A Note on the Effect of
+  Cost Changes on Prices.'' \emph{Journal of Political Economy}, 91(1),
+  182--185.
+\item Che, Yeon-Koo (1996). ``Customer Return Policies for Experience Goods.''
+  \emph{Journal of Industrial Economics}, 44(1), 17--24.
+\item Davis, Scott, Eitan Gerstner, and Michael Hagerty (1995). ``Money Back
+  Guarantees in Retailing: Matching Products to Consumer Tastes.''
+  \emph{Journal of Retailing}, 71(1), 7--22.
+\item Matthews, Steven A., and Nicola Persico (2007). ``Information Acquisition
+  and Refunds for Returns.'' Carlo Alberto Notebooks No.~54, Collegio Carlo
+  Alberto.
+\item Mr\'azov\'a, Monika, and J.~Peter Neary (2017). ``Not So Demanding:
+  Demand Structure and Firm Behavior.'' \emph{American Economic Review},
+  107(12), 3835--3874.
+\item Shulman, Jeffrey D., Anne T. Coughlan, and R.~Canan Savaskan (2009).
+  ``Optimal Restocking Fees and Information Provision in an Integrated
+  Demand-Supply Model of Product Returns.'' \emph{Manufacturing \& Service
+  Operations Management}, 11(4), 577--594.
+\item Shulman, Jeffrey D., Anne T. Coughlan, and R.~Canan Savaskan (2011).
+  ``Managing Consumer Returns in a Competitive Environment.'' \emph{Management
+  Science}, 57(2), 347--362.
+\item Weyl, E.~Glen, and Michal Fabinger (2013). ``Pass-Through as an Economic
+  Tool: Principles of Incidence under Imperfect Competition.'' \emph{Journal of
+  Political Economy}, 121(3), 528--583.
+\end{list}
 
 \end{document}
