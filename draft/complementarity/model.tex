@@ -512,59 +512,74 @@ order in which they build the results.
   $m_C(p_0)>0 \iff H<1$—\emph{irrespective of demand curvature $E$}. This is
   why the profit threshold is always $H_\Pi=1$.
 \item \emph{Price trades Cournot internalization against defensive
-  screening.} Complementarity adds profit
-  $\Gamma(p)=2D(p)f(p)\gamma\,m_C(p)$, i.e.\ (band size) $\times$ (cascade
-  margin). Since the equilibrium price solves $\Pi_p(p^\ast,\gamma)=0$ and
-  $\Pi_{pp}(p_0,0)=-2fq(2-E)<0$, the implicit function theorem gives
-  $\frac{dp^\ast}{d\gamma}|_0=-\Pi_{p\gamma}(p_0,0)/\Pi_{pp}(p_0,0)$: price
-  moves in the same direction as $\Pi_{p\gamma}(p_0,0)=\partial_p\Gamma_0(p_0)$,
-  the extra marginal profit that complementarity creates per unit of price
-  (with $\Gamma_0(p)=\Gamma(p)/\gamma$), scaled by the pass-through factor
-  $1/(2-E)$. That marginal profit has two terms,
+  screening.} The optimal price solves $\Pi_p(p^\ast,\gamma)=0$ with
+  $\Pi_{pp}(p_0,0)=-2fq(2-E)<0$, so the implicit function theorem gives
+  $\frac{dp^\ast}{d\gamma}\big|_{\gamma=0}=-\Pi_{p\gamma}(p_0,0)/\Pi_{pp}(p_0,0)$.
+  Price therefore moves in the same direction as $\Pi_{p\gamma}(p_0,0)$, the
+  extra marginal profit from complementarity, scaled by the pass-through factor
+  $1/(2-E)$. At $\gamma=0$, complementarity adds incremental profit
+  $\Pi_\gamma(p,0)=2D(p)f(p)\,m_C(p)$ per unit of $\gamma$, equal to cascade
+  band size times cascade margin. Differentiating with respect to $p$ at $p_0$
+  splits $\Pi_{p\gamma}(p_0,0)$ into two forces,
   \[
-    \Pi_{p\gamma}(p_0,0)=
-    \underbrace{2Dfq^2}_{\text{margin }\uparrow}
-    \;-\;\underbrace{2(1+E)f^2m_C(p_0)}_{\text{band: shrinks if }E>-1},
+    \Pi_{p\gamma}(p_0,0)
+    = \underbrace{2Dfq^2}_{\text{margin channel}}
+    \;-\;\underbrace{2(1+E)f^2 m_C(p_0)}_{\text{band channel}}.
   \]
-  which dividing by $2fq(2-E)$ turns into two price responses. The \emph{margin
-  channel} contributes $+\frac{Dq}{2-E}$: a higher price earns $q^2$ more on
-  each of the $2Df\gamma$ cascade units. The \emph{band channel} contributes
-  $-\frac{(1+E)Dq}{2-E}(1-H)$: a higher price shrinks the band by
-  $2(1+E)f^2\gamma$ units, each worth its margin $m_C(p_0)$.
-
-  The net effect hinges on their relative size, which reads off directly at
-  $H=0$: there the band magnitude $2(1+E)f^2m_C(p_0)$ equals $(1+E)$ times the
-  margin magnitude $2Dfq^2$ (using $m_C(p_0)=q^2/\eta$ and $D=f/\eta$). The band channel
-  therefore dominates exactly when $E>0$, and the seller cuts price—the classic
-  Cournot complementarity price cut; at $E=0$ the two cancel and price is
-  unchanged, while at $E<0$ margin extraction dominates and the seller raises
-  price. In closed form,
+  A higher price earns $q^2$ more on each cascade unit, pushing price up through
+  the \emph{margin channel}. Whenever $E>-1$, it also shrinks the cascade band
+  by $2(1+E)f^2$ units per unit of $\gamma$, each worth its margin $m_C(p_0)$,
+  creating the \emph{band channel}. Dividing by $-\Pi_{pp}(p_0,0)=2fq(2-E)$ and
+  substituting $m_C(p_0)=q^2(1-H)/\eta$ with $\eta=f/D$ turns these two channels
+  into the price response,
   \[
     \left.\frac{dp^\ast}{d\gamma}\right|_{\gamma=0}
-    =\frac{Dq}{2-E}\bigl[(1+E)H-E\bigr]
-    =\underbrace{-\,\frac{DqE}{2-E}}_{\text{Cournot}}
-    +\underbrace{\frac{Dq(1+E)H}{2-E}}_{\text{screening}}.
+    = \underbrace{\frac{Dq}{2-E}}_{\text{margin}}
+    \;-\;\underbrace{\frac{(1+E)Dq}{2-E}(1-H)}_{\text{band}}
+    \;=\;\underbrace{-\,\frac{DqE}{2-E}}_{\text{Cournot}}
+    \;+\;\underbrace{\frac{Dq(1+E)H}{2-E}}_{\text{screening}}.
   \]
-  The two labels merely regroup these channels: the \emph{Cournot} term collects
-  their $H$-independent parts, $\frac{Dq}{2-E}[1-(1+E)]$ (the whole $H=0$
-  effect), while the \emph{screening} term is the $H$-dependent part of the band
-  channel, $+\frac{(1+E)Dq}{2-E}H$. Costlier returns depress the cascade margin
-  $m_C(p_0)$, so the band stops being worth protecting with a low price; the
-  seller instead raises price to shrink it, overturning the Cournot price cut
-  once $H>E/(1+E)$.
+
+  Without return costs ($H=0$), only the Cournot term remains, and its sign
+  depends solely on demand curvature $E$. In the middle expression, the band
+  channel carries weight $-(1+E)$ relative to the margin channel. Under convex
+  demand ($E>0$), the band channel dominates and the seller cuts price to
+  enlarge the cascade band, yielding the classic Cournot price cut. At $E=0$ the
+  two forces cancel and price does not move, while under concave demand ($E<0$)
+  the band channel is too weak to offset margin extraction and price rises.
+  Costlier returns ($H>0$) leave the margin channel untouched but erode the
+  cascade margin $m_C(p_0)$, weakening the motive to keep price low to protect
+  the band. That erosion generates the screening term $+\frac{Dq(1+E)H}{2-E}$,
+  which pushes price up whenever $E>-1$ and overturns the Cournot price cut once
+  $H>E/(1+E)$. Beyond $H=1$, cascade orders lose money, so the band channel
+  itself flips sign and reinforces the price hike.
 \item \emph{A defensive price hike is pure social deadweight loss}, not a
-  transfer from buyers to the firm. Begin with the case (the relevant one when
-  $H$ is large) in which complementarity raises the price. Consumers then pay
-  more on every kept unit—two goods, each kept with probability $q$—a loss of
-  $2qD\,dp^\ast/d\gamma$. It is tempting to treat this as welfare-neutral,
-  since it appears to move money from consumers to the firm. But the firm was
-  already pricing optimally: its first-order condition $\Pi_0'(p_0)=0$ says the
-  extra margin it collects from buyers who stay is \emph{exactly} cancelled by
-  the margin lost on the marginal buyers who drop out
-  ($+2qD\,dp=-2fm_S(p_0)\,dp$). The firm therefore gains nothing to first
-  order, while consumers unambiguously lose, so the price response enters total
-  welfare one-for-one as deadweight loss. Adding the direct cascade profit and
-  the direct synergy consumers enjoy on kept $HH$ pairs ($q^2D^2$) gives
+  transfer from buyers to the firm. Take the regime in which complementarity
+  raises the equilibrium price ($dp^\ast/d\gamma>0$), the relevant one when $H$
+  is large. Every unit the consumers keep now costs more. Each of the two goods
+  is kept with probability $q$, so across the $D$ buyers the price hike extracts
+  an extra $2qD\,dp^\ast/d\gamma$ from consumers on units they were already
+  buying, a loss that grows one-for-one with the price response.
+
+  It is tempting to dismiss this as welfare-neutral, on the reasoning that what
+  consumers lose the seller gains. The reasoning fails because the seller was
+  \emph{already} pricing optimally at $p_0$. Its first-order condition
+  $\Pi_0'(p_0)=0$ is a balance sheet for a small price increase: the extra margin
+  collected on the buyers who stay,
+  $\frac{d}{dp}\bigl[2D(p)\cdot q p\bigr]\,dp=+2qD\,dp$, is exactly offset by the
+  margin forgone on the marginal buyers who drop out,
+  $-2f(p_0)m_S(p_0)\,dp$, so that
+  \[
+    2qD = 2f m_S(p_0).
+  \]
+  A price the seller was not obliged to move, but chose to move in response to
+  complementarity, therefore generates \emph{zero} first-order profit gain while
+  inflicting a strict loss on every consumer who stays. The whole price response
+  passes into total welfare one-for-one as deadweight loss, with no offsetting
+  monopoly transfer to cancel it.
+
+  Adding the direct cascade profit and the direct synergy consumers enjoy on
+  kept $HH$ pairs ($q^2D^2$) to this pure DWL term gives
   \begin{equation}\label{eq:dW-decomp}
     \left.\frac{dW^\ast}{d\gamma}\right|_{\gamma=0}
     = \underbrace{2D^2 q^2(1-H)}_{\text{direct cascade profit}}
