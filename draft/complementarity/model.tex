@@ -513,35 +513,45 @@ order in which they build the results.
   why the profit threshold is always $H_\Pi=1$.
 \item \emph{Price trades Cournot internalization against defensive
   screening.} Complementarity adds profit
-  $\Gamma(p)=2D(p)f(p)\gamma\,m_C(p)$, that is, (band size) $\times$ (cascade
-  margin), and the seller adjusts price to account for it. Differentiating at
-  $p_0$ reveals two channels:
+  $\Gamma(p)=2D(p)f(p)\gamma\,m_C(p)$, i.e.\ (band size) $\times$ (cascade
+  margin). Since the equilibrium price solves $\Pi_p(p^\ast,\gamma)=0$, the
+  implicit function theorem gives
   \[
-    \Gamma'(p_0)=\gamma\Big[\underbrace{2Dfq^2}_{\text{margin }\uparrow}
-    -\underbrace{2(1+E)f^2m_C(p_0)}_{\text{band: shrinks if }E>-1}\Big].
+    \left.\frac{dp^\ast}{d\gamma}\right|_{\gamma=0}
+    =-\frac{\Pi_{p\gamma}(p_0,0)}{\Pi_{pp}(p_0,0)},
+    \qquad \Pi_{pp}(p_0,0)=-2fq(2-E)<0,
   \]
-  \emph{The margin channel} ($+2Dfq^2$): there are $2Df\gamma$ cascade units,
-  and a higher price raises the margin on each by $q^2$; this force always
-  favors a higher price. \emph{The band channel}: a higher price shrinks the
-  band by $2(1+E)f^2\gamma$ units (whenever $E>-1$), and each unit lost was
-  worth its margin $m_C(p_0)$—so this force favors a \emph{lower} price while
-  cascade units are profitable ($m_C(p_0)>0$, i.e.\ $H<1$) and a \emph{higher}
-  price once they lose money ($H>1$). Substituting
-  $m_C(p_0)=\frac{q^2D}{f}(1-H)$ gives the net response
+  where $\Pi_{p\gamma}(p_0,0)\equiv\partial_p\Gamma_0(p_0)$ is the extra
+  marginal profit that complementarity creates per unit of price. Writing
+  $\Gamma_0(p)\equiv\Gamma(p)/\gamma=2D(p)f(p)m_C(p)$ for profit per unit of
+  complementarity, differentiating gives two channels:
+  \[
+    \Pi_{p\gamma}(p_0,0)=
+    \underbrace{2Dfq^2}_{\text{margin }\uparrow}
+    \;-\;\underbrace{2(1+E)f^2m_C(p_0)}_{\text{band: shrinks if }E>-1}.
+  \]
+  Dividing by $-\Pi_{pp}=2fq(2-E)$ (the pass-through scaling) converts each
+  channel into a price response. The \emph{margin channel} contributes
+  $+\frac{Dq}{2-E}$: a higher price raises by $q^2$ the margin on each of the
+  $2Df\gamma$ cascade units. The \emph{band channel} contributes
+  $-\frac{(1+E)Dq}{2-E}(1-H)$: a higher price shrinks the band by
+  $2(1+E)f^2\gamma$ units, each worth its margin $m_C(p_0)$. Using
+  $1-(1+E)(1-H)=-E+(1+E)H$, the two channels sum to
   \[
     \left.\frac{dp^\ast}{d\gamma}\right|_{\gamma=0}
     =\frac{Dq}{2-E}\bigl[(1+E)H-E\bigr]
     =\underbrace{-\,\frac{DqE}{2-E}}_{\text{Cournot}}
     +\underbrace{\frac{Dq(1+E)H}{2-E}}_{\text{screening}}.
   \]
-  The first term is the whole effect with free returns ($H=0$): the seller cuts
-  price under convex demand ($E>0$), leaves it at $p_0$ under linear demand
-  ($E=0$), and raises it under concave demand ($E<0$). The second term is
-  everything proportional to the return burden $H$, the \emph{screening} force:
-  costlier returns depress the cascade margin $m_C(p_0)$, weakening (and, for
-  $H$ past $E/(1+E)$, reversing) the seller's incentive to protect the band
-  with a low price. Since price is the seller's only lever on band size, costly
-  returns push it up and can overturn the Cournot price cut.
+  The two groupings answer different questions. The \emph{Cournot} term is the
+  two channels' $H$-independent parts, $\frac{Dq}{2-E}[1-(1+E)]$, and is the
+  entire effect under free returns ($H=0$): the seller cuts price for convex
+  demand ($E>0$), leaves it at $p_0$ for linear demand ($E=0$), and raises it
+  for concave demand ($E<0$). The \emph{screening} term is exactly the
+  $H$-dependent part of the band channel, $+\frac{(1+E)Dq}{2-E}H$: costlier
+  returns depress the cascade margin, so the seller stops protecting the band
+  with a low price and instead raises price to shrink it. This force overturns
+  the Cournot price cut once $H>E/(1+E)$.
 \item \emph{A defensive price hike is pure social deadweight loss}, not a
   transfer from buyers to the firm. Begin with the case (the relevant one when
   $H$ is large) in which complementarity raises the price. Consumers then pay
