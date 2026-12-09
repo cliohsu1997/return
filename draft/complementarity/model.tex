@@ -534,7 +534,7 @@ order in which they build the results.
 
   The net effect hinges on their relative size, which reads off directly at
   $H=0$: there the band magnitude $2(1+E)f^2m_C(p_0)$ equals $(1+E)$ times the
-  margin magnitude $2Dfq^2$ (using $m_C(p_0)=q^2D/f$). The band channel
+  margin magnitude $2Dfq^2$ (using $m_C(p_0)=q^2/\eta$ and $D=f/\eta$). The band channel
   therefore dominates exactly when $E>0$, and the seller cuts price—the classic
   Cournot complementarity price cut; at $E=0$ the two cancel and price is
   unchanged, while at $E<0$ margin extraction dominates and the seller raises
@@ -1225,7 +1225,7 @@ and $m_C(p_0)=(q^2/\eta)(1-H)$ gives
 \begin{align*}
   \Pi_1'(p_0)
   &= 2\bigl[(-f^2 + Df')m_C(p_0) + Dfq^2\bigr]
-   = 2\left[-(1+E)f^2\cdot\frac{q^2 D}{f}(1-H) + Dfq^2\right]\\
+   = 2\left[-(1+E)f^2\cdot\frac{q^2}{\eta}(1-H) + Dfq^2\right]\\
   &= 2Dfq^2\bigl[(1+E)H - E\bigr].
 \end{align*}
 By the implicit function theorem and $\Pi_0''(p_0)=-2fq(2-E)<0$,
@@ -1313,8 +1313,8 @@ For (i), by symmetry of mixed partials and Proposition~\ref{prop:general},
   \left.\frac{\partial^2\Pi^\ast}{\partial q\,\partial\gamma}\right|_{\gamma=0}
   = \frac{d}{dq}\Bigl[2D(p_0(q))f(p_0(q))m_C(p_0(q),q)\Bigr]_{q=q_0}.
 \]
-Differentiating the independent FOC $p_0-\frac{1-q}{q}h=D(p_0)/f(p_0)$ with
-respect to $q$ using $(D/f)'=E-1$ yields $dp_0/dq=-h/[q^2(2-E)]$. Using
+Differentiating the independent FOC $p_0-\frac{1-q}{q}h=1/\eta(p_0)$ with
+respect to $q$ using $(1/\eta)'=E-1$ yields $dp_0/dq=-h/[q^2(2-E)]$. Using
 $(Df)'=-(1+E)f^2$, we obtain
 \[
   \frac{d(Df)}{dq} = \frac{1+E}{2-E}\,\frac{f^2 h}{q^2}, \qquad
