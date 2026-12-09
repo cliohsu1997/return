@@ -506,20 +506,25 @@ Three transparent economic channels drive Proposition~\ref{prop:general}:
   on profit at $p_0$. Profit therefore rises if and only if the newly converted
   cascade units in $A_1$ and $A_2$ earn positive margin ($m_C(p_0)>0 \iff H<1$),
   completely independent of demand curvature $E$.
-\item \emph{Price balances Cournot internalization against defensive
-  screening.} Extra profit from complementarity is
-  $\gamma\cdot 2D(p)f(p)\,m_C(p)$. Raising price extracts more margin on each
-  cascade unit ($+q^2$) while shifting the size of the cascade band
-  $2D(p)f(p)$ by $-2(1+E)f^2$. Without returns ($H=0$), \eqref{eq:dp-dg}
-  reduces to $dp^\ast/d\gamma = -Dq\frac{E}{2-E}$: under convex demand
-  ($E>0$), cutting price expands both $D(p)$ and density $f(p)$ so strongly
-  that the classic Cournot price cut dominates; under linear demand ($E=0$),
-  margin extraction and volume loss cancel exactly ($dp^\ast/d\gamma=0$); and
-  under concave demand ($E<0$), density $f(p)$ rises with price so margin
-  extraction dominates ($dp^\ast/d\gamma>0$). Once returns are costly ($H>0$),
-  shrinking the cascade band saves reverse-logistics costs whenever $E>-1$,
-  adding an upward \emph{defensive screening force} proportional to $(1+E)H$
-  that can overturn the Cournot price cut.
+\item \emph{Price trades Cournot internalization against defensive
+  screening.} Complementarity earns extra profit
+  $\Gamma(p)=\gamma\cdot 2D(p)f(p)\,m_C(p)$ from the cascade band, and the
+  seller moves its price by trading off two opposing forces, which
+  \eqref{eq:dp-dg} separates cleanly:
+  \[
+    \left.\frac{dp^\ast}{d\gamma}\right|_{\gamma=0}
+    = \underbrace{-\,Dq\,\frac{E}{2-E}}_{\text{Cournot internalization}}
+    + \underbrace{Dq\,\frac{(1+E)H}{2-E}}_{\text{defensive screening}}.
+  \]
+  \emph{Cournot internalization} is the entire effect when returns are free
+  ($H=0$): a price cut widens the cascade band, whose size moves with price at
+  rate $(Df)'=-(1+E)f^2$, so the seller cuts price under convex demand
+  ($E>0$), leaves it unchanged under linear demand ($E=0$), and raises it under
+  concave demand ($E<0$). \emph{Defensive screening} switches on only when
+  returns are costly ($H>0$) and is positive whenever $E>-1$: because a higher
+  price narrows the band, the seller gains a separate motive to raise price and
+  economize on reverse-logistics costs. This force grows with the burden $H$
+  and can overturn the Cournot price cut.
 \item \emph{Every dollar of defensive price hike is a pure social deadweight
   loss.} Consumers receive a direct synergy bonus $+q^2 D^2$ on $HH$ pairs
   (marginal buyers in $A_1,A_2$ are locally indifferent) but lose
