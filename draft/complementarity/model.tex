@@ -499,13 +499,17 @@ profit, consumer surplus, and total social welfare according to:
 \end{align}
 \end{proposition}
 
-Three transparent economic channels drive Proposition~\ref{prop:general}:
+Proposition~\ref{prop:general} is best read as three economic channels, in the
+order in which they build the results.
 \begin{enumerate}
-\item \emph{Profit depends solely on cascade profitability ($H_\Pi=1$).} By the
-  envelope theorem, the seller's price adjustment has zero first-order impact
-  on profit at $p_0$. Profit therefore rises if and only if the newly converted
-  cascade units in $A_1$ and $A_2$ earn positive margin ($m_C(p_0)>0 \iff H<1$),
-  completely independent of demand curvature $E$.
+\item \emph{Profit depends only on whether the induced orders are profitable.}
+  Complementarity adds orders on the cascade band, and by the envelope theorem
+  the seller's re-optimized price contributes nothing to profit to first order
+  (the price was already chosen optimally at $p_0$). The profit effect is thus
+  simply (new orders) $\times$ (their margin): profit rises if and only if the
+  newly induced cascade units in $A_1,A_2$ earn positive margin,
+  $m_C(p_0)>0 \iff H<1$—\emph{irrespective of demand curvature $E$}. This is
+  why the profit threshold is always $H_\Pi=1$.
 \item \emph{Price trades Cournot internalization against defensive
   screening.} Complementarity earns extra profit
   $\Gamma(p)=\gamma\cdot 2D(p)f(p)\,m_C(p)$ from the cascade band, and the
@@ -525,27 +529,30 @@ Three transparent economic channels drive Proposition~\ref{prop:general}:
   price narrows the band, the seller gains a separate motive to raise price and
   economize on reverse-logistics costs. This force grows with the burden $H$
   and can overturn the Cournot price cut.
-\item \emph{Every dollar of defensive price hike is a pure social deadweight
-  loss.} Consumers receive a direct synergy bonus $+q^2 D^2$ on $HH$ pairs
-  (marginal buyers in $A_1,A_2$ are locally indifferent) but lose
-  $2qD\,dp^\ast/d\gamma$ across all kept units. Crucially, because the
-  monopolist is at its independent optimum ($\Pi_0'(p_0)=0$), the extra
-  revenue it collects from raising price on inframarginal buyers ($+2qD\,dp$)
-  is \emph{exactly offset} by the monopoly markup lost on marginal buyers
-  priced out of the market ($-2fm_S(p_0)\,dp=-2qD\,dp$). Consequently, a
-  defensive price hike is not a benign transfer from buyers to the firm; it
-  enters total welfare one-for-one as deadweight loss:
+\item \emph{A defensive price hike is pure social deadweight loss}, not a
+  transfer from buyers to the firm. Begin with the case (the relevant one when
+  $H$ is large) in which complementarity raises the price. Consumers then pay
+  more on every kept unit—two goods, each kept with probability $q$—a loss of
+  $2qD\,dp^\ast/d\gamma$. It is tempting to treat this as welfare-neutral,
+  since it appears to move money from consumers to the firm. But the firm was
+  already pricing optimally: its first-order condition $\Pi_0'(p_0)=0$ says the
+  extra margin it collects from buyers who stay is \emph{exactly} cancelled by
+  the margin lost on the marginal buyers who drop out
+  ($+2qD\,dp=-2fm_S(p_0)\,dp$). The firm therefore gains nothing to first
+  order, while consumers unambiguously lose, so the price response enters total
+  welfare one-for-one as deadweight loss. Adding the direct cascade profit and
+  the direct synergy consumers enjoy on kept $HH$ pairs ($q^2D^2$) gives
   \begin{equation}\label{eq:dW-decomp}
     \left.\frac{dW^\ast}{d\gamma}\right|_{\gamma=0}
     = \underbrace{2D^2 q^2(1-H)}_{\text{direct cascade profit}}
     + \underbrace{D^2 q^2}_{\text{direct synergy on }HH}
-    - \underbrace{2qD\left.\frac{dp^\ast}{d\gamma}\right|_{\gamma=0}}_{\text{monopoly DWL from }dp^\ast}.
+    - \underbrace{2qD\left.\frac{dp^\ast}{d\gamma}\right|_{\gamma=0}}_{\text{pure monopoly DWL}}.
   \end{equation}
 \end{enumerate}
 Because demand curvature $E$ pins down monopoly pass-through
-$\rho_c=1/(2-E)$—controlling how aggressively the firm converts return
-screening into higher prices—the interaction between $E$ and $H$ partitions
-the parameter space into sharp policy regimes.
+$\rho_c=1/(2-E)$—controlling how strongly the firm converts return screening
+into higher prices—the interaction between $E$ and $H$ partitions the
+parameter space into the sharp policy regimes below.
 
 \begin{corollary}[Policy regimes under fixed quality]\label{cor:regimes}
 Assume $E\in(-1,2)$ and define the four thresholds
