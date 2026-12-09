@@ -553,39 +553,55 @@ order in which they build the results.
   which pushes price up whenever $E>-1$ and overturns the Cournot price cut once
   $H>E/(1+E)$. Beyond $H=1$, cascade orders lose money, so the band channel
   itself flips sign and reinforces the price hike.
-\item \emph{A defensive price hike is pure social deadweight loss}, not a
-  transfer from buyers to the firm. Take the regime in which complementarity
-  raises the equilibrium price ($dp^\ast/d\gamma>0$), the relevant one when $H$
-  is large. Every unit the consumers keep now costs more. Each of the two goods
-  is kept with probability $q$, so across the $D$ buyers the price hike extracts
-  an extra $2qD\,dp^\ast/d\gamma$ from consumers on units they were already
-  buying, a loss that grows one-for-one with the price response.
-
-  It is tempting to dismiss this as welfare-neutral, on the reasoning that what
-  consumers lose the seller gains. The reasoning fails because the seller was
-  \emph{already} pricing optimally at $p_0$. Its first-order condition
-  $\Pi_0'(p_0)=0$ is a balance sheet for a small price increase: the extra margin
-  collected on the buyers who stay,
-  $\frac{d}{dp}\bigl[2D(p)\cdot q p\bigr]\,dp=+2qD\,dp$, is exactly offset by the
-  margin forgone on the marginal buyers who drop out,
-  $-2f(p_0)m_S(p_0)\,dp$, so that
+\item \emph{A defensive price hike is pure social deadweight loss.} Differentiating
+  total welfare $W^\ast(\gamma)=\Pi^\ast(\gamma)+\mathrm{CS}^\ast(\gamma)$ at
+  $\gamma=0$ separates direct effects at the fixed price $p_0$ from the induced
+  price move $dp^\ast/d\gamma$,
   \[
-    2qD = 2f m_S(p_0).
+    \left.\frac{dW^\ast}{d\gamma}\right|_{\gamma=0}
+    = \Pi_\gamma(p_0,0) + \mathrm{CS}_\gamma(p_0,0)
+    + \bigl[\Pi_p(p_0,0) + \mathrm{CS}_p(p_0,0)\bigr]
+      \left.\frac{dp^\ast}{d\gamma}\right|_{\gamma=0}.
   \]
-  A price the seller was not obliged to move, but chose to move in response to
-  complementarity, therefore generates \emph{zero} first-order profit gain while
-  inflicting a strict loss on every consumer who stays. The whole price response
-  passes into total welfare one-for-one as deadweight loss, with no offsetting
-  monopoly transfer to cancel it.
-
-  Adding the direct cascade profit and the direct synergy consumers enjoy on
-  kept $HH$ pairs ($q^2D^2$) to this pure DWL term gives
+  Holding price fixed at $p_0$, complementarity creates two direct gains. The
+  firm earns cascade profit $\Pi_\gamma(p_0,0)=2D^2q^2(1-H)$ on the new orders
+  in $A_1$ and $A_2$. Consumers gain direct synergy
+  $\mathrm{CS}_\gamma(p_0,0)=D^2q^2$ on the $D^2$ inframarginal $HH$ pairs that
+  keep both goods, while the marginal buyers pulled into $A_1$ and $A_2$ were
+  indifferent at $p_0$ and earn no first-order surplus. Turning to the price
+  term, Roy's identity gives $\mathrm{CS}_p(p_0,0)=-2qD$, since each of the two
+  goods has $D$ buyers who keep it with probability $q$. Meanwhile, optimal
+  pricing at $p_0$ implies $\Pi_p(p_0,0)=0$, so the price move leaves firm
+  profit unchanged to first order. Substituting these terms gives
   \begin{equation}\label{eq:dW-decomp}
     \left.\frac{dW^\ast}{d\gamma}\right|_{\gamma=0}
     = \underbrace{2D^2 q^2(1-H)}_{\text{direct cascade profit}}
     + \underbrace{D^2 q^2}_{\text{direct synergy on }HH}
     - \underbrace{2qD\left.\frac{dp^\ast}{d\gamma}\right|_{\gamma=0}}_{\text{pure monopoly DWL}}.
   \end{equation}
+
+  At first glance, the last term looks like a welfare-neutral transfer from
+  buyers to the firm. Splitting a small price hike $dp>0$ across staying and
+  exiting buyers shows why it is pure deadweight loss instead. Buyers who stay
+  pay $2qD\,dp$ more on their kept units, and the seller collects that same
+  $2qD\,dp$, so the payment among stayers is indeed a pure transfer that nets
+  to zero. Yet the higher price also drives $2f\,dp$ marginal buyers out of the
+  market. Those exiting buyers were indifferent at $p_0$ and lose no consumer
+  surplus, but the seller forfeits its positive markup $m_S(p_0)$ on every
+  dropped unit, destroying $2f\,m_S(p_0)\,dp$ of social surplus. Because the
+  monopolist was already pricing optimally at $p_0$, its first-order condition
+  equates the transfer gained from stayers to the markup lost on dropouts,
+  \[
+    \Pi_p(p_0,0) = 2qD - 2f\,m_S(p_0) = 0
+    \quad\Longleftrightarrow\quad
+    2f\,m_S(p_0) = 2qD.
+  \]
+  The destroyed trade on marginal buyers therefore matches the transfer from
+  inframarginal buyers dollar for dollar. When return costs trigger a defensive
+  price hike ($dp^\ast/d\gamma>0$), every dollar consumers lose to the higher
+  price translates one-for-one into social deadweight loss. Conversely, a
+  Cournot price cut ($dp^\ast/d\gamma<0$) expands output and recovers monopoly
+  deadweight loss by the same amount.
 \end{enumerate}
 Because demand curvature $E$ pins down monopoly pass-through
 $\rho_c=1/(2-E)$—controlling how strongly the firm converts return screening
