@@ -216,9 +216,10 @@ demand drops faster and faster as price increases, so the monopolist absorbs
 most of a cost shock rather than passing it into price. Under \emph{linear}
 (Uniform) demand ($E=0$, $\rho_c=\frac{1}{2}$), half of any cost change is
 passed through. Under \emph{convex} demand ($E>0$, $\rho_c>\frac{1}{2}$),
-demand flattens at higher prices, so the firm's markup is resilient to price
-hikes and pass-through is high—including Exponential demand ($E=1$, $\rho_c=1$)
-and Pareto demand ($E\in(1,2)$, $\rho_c>1$). We maintain the standard
+demand flattens at higher prices—leaving remaining buyers in a thinner, less
+price-sensitive upper tail—so raising price sacrifices relatively few extra
+sales and pass-through is high, reaching $\rho_c=1$ under Exponential demand
+($E=1$) and exceeding $100\%$ ($\rho_c>1$) under Pareto demand ($E\in(1,2)$). We maintain the standard
 regularity condition $E(p)<2$ everywhere, which is equivalent to
 downward-sloping marginal revenue, positive pass-through ($\rho_c>0$), and
 strict quasi-concavity of single-product profit—ensuring a unique interior
@@ -387,6 +388,11 @@ unit in the market belongs to one of two categories.
   \begin{equation}\label{eq:mC}
     m_C(p) = q^2 p - (1-q^2)h = q\,m_S(p) - (1-q)h.
   \end{equation}
+  The second equality has a direct economic interpretation: a cascade unit
+  behaves like an ordinary standalone unit only when its companion works
+  (probability $q$, earning $q\,m_S(p)$); whenever the companion fails
+  (probability $1-q$), the item is sent back regardless of whether it fits,
+  creating a pure deadweight handling loss of $-(1-q)h$.
 \end{enumerate}
 
 Seller profit, the aggregate return rate $R(p,\gamma)$, and consumer surplus
@@ -488,17 +494,48 @@ profit, consumer surplus, and total social welfare according to:
 \end{align}
 \end{proposition}
 
-Proposition~\ref{prop:general} makes the conflict between Cournot
-internalization and defensive screening completely transparent. Without returns
-($H=0$), \eqref{eq:dp-dg} reduces to $dp^\ast/d\gamma = -Dq\frac{E}{2-E}$:
-complementarity lowers price under convex demand ($E>0$, the classic Cournot
-complements effect), leaves price unchanged under linear demand ($E=0$), and
-raises price under concave demand ($E<0$); in all cases, profit, consumer
-surplus (for $E>-2$), and total welfare strictly rise. With free returns
-($H>0$), the screening term $(1+E)H$ pushes price upward whenever $E>-1$ and
-can overturn the Cournot price cut. Because $E$ governs pass-through
-$\rho_c=1/(2-E)$, the interaction between $E$ and $H$ partitions the parameter
-space into sharp policy regimes.
+Three transparent economic channels drive Proposition~\ref{prop:general}:
+\begin{enumerate}
+\item \emph{Profit depends solely on cascade profitability ($H_\Pi=1$).} By the
+  envelope theorem, the seller's price adjustment has zero first-order impact
+  on profit at $p_0$. Profit therefore rises if and only if the newly converted
+  cascade units in $A_1$ and $A_2$ earn positive margin ($m_C(p_0)>0 \iff H<1$),
+  completely independent of demand curvature $E$.
+\item \emph{Price balances Cournot internalization against defensive
+  screening.} Extra profit from complementarity is
+  $\gamma\cdot 2D(p)f(p)\,m_C(p)$. Raising price extracts more margin on each
+  cascade unit ($+q^2$) while shifting the size of the cascade band
+  $2D(p)f(p)$ by $-2(1+E)f^2$. Without returns ($H=0$), \eqref{eq:dp-dg}
+  reduces to $dp^\ast/d\gamma = -Dq\frac{E}{2-E}$: under convex demand
+  ($E>0$), cutting price expands both $D(p)$ and density $f(p)$ so strongly
+  that the classic Cournot price cut dominates; under linear demand ($E=0$),
+  margin extraction and volume loss cancel exactly ($dp^\ast/d\gamma=0$); and
+  under concave demand ($E<0$), density $f(p)$ rises with price so margin
+  extraction dominates ($dp^\ast/d\gamma>0$). Once returns are costly ($H>0$),
+  shrinking the cascade band saves reverse-logistics costs whenever $E>-1$,
+  adding an upward \emph{defensive screening force} proportional to $(1+E)H$
+  that can overturn the Cournot price cut.
+\item \emph{Every dollar of defensive price hike is a pure social deadweight
+  loss.} Consumers receive a direct synergy bonus $+q^2 D^2$ on $HH$ pairs
+  (marginal buyers in $A_1,A_2$ are locally indifferent) but lose
+  $2qD\,dp^\ast/d\gamma$ across all kept units. Crucially, because the
+  monopolist is at its independent optimum ($\Pi_0'(p_0)=0$), the extra
+  revenue it collects from raising price on inframarginal buyers ($+2qD\,dp$)
+  is \emph{exactly offset} by the monopoly markup lost on marginal buyers
+  priced out of the market ($-2fm_S(p_0)\,dp=-2qD\,dp$). Consequently, a
+  defensive price hike is not a benign transfer from buyers to the firm; it
+  enters total welfare one-for-one as deadweight loss:
+  \begin{equation}\label{eq:dW-decomp}
+    \left.\frac{dW^\ast}{d\gamma}\right|_{\gamma=0}
+    = \underbrace{2D^2 q^2(1-H)}_{\text{direct cascade profit}}
+    + \underbrace{D^2 q^2}_{\text{direct synergy on }HH}
+    - \underbrace{2qD\left.\frac{dp^\ast}{d\gamma}\right|_{\gamma=0}}_{\text{monopoly DWL from }dp^\ast}.
+  \end{equation}
+\end{enumerate}
+Because demand curvature $E$ pins down monopoly pass-through
+$\rho_c=1/(2-E)$—controlling how aggressively the firm converts return
+screening into higher prices—the interaction between $E$ and $H$ partitions
+the parameter space into sharp policy regimes.
 
 \begin{corollary}[Policy regimes under fixed quality]\label{cor:regimes}
 Assume $E\in(-1,2)$ and define the four thresholds
@@ -512,6 +549,8 @@ Assume $E\in(-1,2)$ and define the four thresholds
 \item[(i)] \emph{Convex demand ($E\in(0,2)$).} The thresholds satisfy
   $0<H_p<H_{\mathrm{CS}}<H_W<H_\Pi=1$:
   \begin{itemize}
+  \item For $H\in[0, H_p)$, classic Cournot pricing holds ($dp^\ast/d\gamma<0$)
+    and profit, consumer surplus, and total welfare all strictly rise.
   \item For $H\in(H_p, H_{\mathrm{CS}})$, returns reverse Cournot pricing
     ($dp^\ast/d\gamma>0$), yet profit, consumer surplus, and welfare all rise.
   \item For $H\in(H_{\mathrm{CS}}, H_W)$, consumers lose
@@ -529,9 +568,13 @@ Assume $E\in(-1,2)$ and define the four thresholds
   coincide: $H_p=0<H_{\mathrm{CS}}=H_W=H_\Pi=1$. Complementarity is a win--win
   for $H<1$ and a universal Pareto deterioration for $H>1$.
 \item[(iii)] \emph{Concave demand ($E\in(-1,0)$).} The ordering reverses to
-  $H_p<0<H_\Pi=1<H_W<H_{\mathrm{CS}}$: for $H\in(1, H_W)$, the market
-  \emph{under-provides} complementarity ($d\Pi^\ast/d\gamma<0$ while
-  $d\mathrm{CS}^\ast/d\gamma>0$ and $dW^\ast/d\gamma>0$).
+  $H_p<0<H_\Pi=1<H_W<H_{\mathrm{CS}}$: price always rises ($dp^\ast/d\gamma>0$);
+  complementarity is a win--win for $H<1$, the market \emph{under-provides}
+  complementarity for $H\in(1, H_W)$ ($d\Pi^\ast/d\gamma<0$ while
+  $d\mathrm{CS}^\ast/d\gamma>0$ and $dW^\ast/d\gamma>0$), firm losses outweigh
+  positive consumer gains for $H\in(H_W,H_{\mathrm{CS}})$ ($d\Pi^\ast/d\gamma<0$,
+  $dW^\ast/d\gamma<0$, $d\mathrm{CS}^\ast/d\gamma>0$), and universal Pareto
+  deterioration occurs for $H>H_{\mathrm{CS}}$.
 \end{enumerate}
 \end{corollary}
 
@@ -551,8 +594,8 @@ Assume $E\in(-1,2)$ and define the four thresholds
 
   % Shade Pareto deterioration (H > max(1, H_CS))
   \fill[gray!16] (0,1) -- (1.8,1) -- (1.8,1.45) -- (0,1.45) -- cycle;
-  \fill[gray!16] (-0.75,1.45) -- (0,1.45) -- (0,1) --
-    plot[domain=0:-0.45,samples=30] (\x, {(2+\x)/(2*(1+\x))}) -- (-0.45,1.45) -- cycle;
+  \fill[gray!16] (0,1) --
+    plot[domain=0:-0.4737,samples=30] (\x, {(2+\x)/(2*(1+\x))}) -- (0,1.45) -- cycle;
 
   % Vertical reference line at E = 1 (Exponential)
   \draw[thin,black!35] (1,0) -- (1,1.45);
@@ -564,7 +607,7 @@ Assume $E\in(-1,2)$ and define the four thresholds
   \draw[thick,red!70!black] (-0.75,1.125) -- (1.8,0.7)
     node[right,yshift=4pt,font=\footnotesize] {$H_W=1-\tfrac{E}{6}$};
   % H_CS = (2+E)/(2(1+E))
-  \draw[thick,blue!70!black,dashed] plot[domain=-0.42:1.8,samples=60] (\x, {(2+\x)/(2*(1+\x))});
+  \draw[thick,blue!70!black,dashed] plot[domain=-0.4737:1.8,samples=60] (\x, {(2+\x)/(2*(1+\x))});
   \node[blue!70!black,font=\footnotesize,anchor=north] at (0.55,0.80) {$H_{\mathrm{CS}}$};
   % H_p = E/(1+E) for E >= 0
   \draw[thick,teal!80!black,dotted] plot[domain=0:1.8,samples=50] (\x, {\x/(1+\x)})
@@ -592,19 +635,55 @@ complementarity while total welfare falls.}
 \label{fig:regimes}
 \end{figure}
 
-Figure~\ref{fig:regimes} maps the full $(E,H)$-plane, and cost pass-through
-explains every region intuitively. First, under convex demand ($E>0$), monopoly
-pass-through $\rho_c=1/(2-E)$ exceeds $1/2$: when the seller raises price to
-screen out cascade returners, it passes a large share of the return burden onto
-inframarginal buyers. Consumer surplus therefore turns negative first (at
-$H_{\mathrm{CS}}$), pulling total welfare negative (at $H_W=1-E/6$) while the
-monopolist still profits ($H<1$), creating the \emph{over-provision conflict
-wedge}. Second, under concave demand ($E<0$), pass-through is below $1/2$, so
-the monopolist absorbs most of the return burden itself; profit turns negative
-at $H=1$ while consumers and total welfare still gain, creating
-\emph{under-provision}. Third, once $H$ exceeds both $1$ and $H_{\mathrm{CS}}$,
-the cascade-return externality is so severe that a costless utility improvement
-($\gamma>0$) makes every market participant strictly worse off.
+Figure~\ref{fig:regimes} maps the full $(E,H)$-plane, and the interplay between
+pass-through $\rho_c=1/(2-E)$ and the deadweight-loss identity
+\eqref{eq:dW-decomp} illuminates the economics of every region.
+\begin{itemize}
+\item \emph{Convex demand ($E>0$, high pass-through $\rho_c>1/2$).} Because
+  pass-through is high, defensive price hikes dump a large share of the
+  cascade-return burden onto inframarginal buyers; as $H$ rises, consumers
+  therefore lose first ($H_{\mathrm{CS}}$), total welfare turns negative next
+  ($H_W$), and profit turns negative last ($H_\Pi=1$). Below $H_p$, cascade
+  orders are lucrative enough that the Cournot price cut dominates, shrinking
+  the monopoly distortion and generating a win--win. Between $H_p$ and
+  $H_{\mathrm{CS}}$, defensive screening flips price upward, yet the hike is
+  modest enough that consumers' direct synergy bonus ($+q^2D^2$) still
+  outweighs it. Between $H_{\mathrm{CS}}$ and $H_W$, the price hike wipes out
+  consumer synergy, though cascade profits remain large enough to keep net
+  welfare positive. Inside the \emph{over-provision conflict wedge}
+  $H\in(H_W,1)$, cascade orders are still slightly profitable ($m_C>0$), so
+  the monopolist wants to introduce complementarity; yet the monopoly
+  deadweight loss from its aggressive screening hike ($2qD\,dp^\ast/d\gamma$)
+  exceeds the combined direct profit and consumer synergy gains, causing
+  private profit to rise while society loses. Finally, above $H=1$, every
+  cascade order loses money ($m_C<0$), yet free returns induce marginal buyers
+  to keep placing synergy orders while ignoring $h$. The seller suffers direct
+  return losses and raises price sharply to screen them out, turning a
+  costless utility improvement into a universal Pareto deterioration.
+\item \emph{Linear demand ($E=0$, neutral pass-through $\rho_c=1/2$).} At
+  $E=0$, $dp^\ast/d\gamma=\frac{1}{2}DqH$, which makes
+  $d\mathrm{CS}^\ast/d\gamma=D^2q^2(1-H)$ exactly half of
+  $d\Pi^\ast/d\gamma=2D^2q^2(1-H)$. Private and social incentives are
+  therefore perfectly aligned: all three welfare thresholds collapse to $H=1$,
+  eliminating any conflict wedge.
+\item \emph{Concave demand ($E\in(-1,0)$, low pass-through $\rho_c<1/2$).}
+  Because pass-through is low, the seller absorbs most of the return burden
+  rather than passing it into price, reversing the order in which payoffs turn
+  negative: the firm loses first ($H=1$), total welfare turns negative next
+  ($H_W$), and consumers lose last ($H_{\mathrm{CS}}$). In the
+  \emph{under-provision wedge} $H\in(1,H_W)$, cascade orders are unprofitable
+  for the firm ($m_C<0$), yet the gentle price hike preserves enough consumer
+  synergy to outweigh both the hike and the firm's return loss—so society
+  wants complementarity while the monopolist rejects it. Between $H_W$ and
+  $H_{\mathrm{CS}}$ (the narrow unshaded wedge above $H_W$ in
+  Figure~\ref{fig:regimes}), consumers still gain while the firm's larger
+  return loss pulls total welfare negative; only above $H_{\mathrm{CS}}$ does
+  even the muted price hike overwhelm consumer synergy and produce Pareto
+  deterioration. (Corollary~\ref{cor:regimes} restricts to $E>-1$ because for
+  strongly concave demand with $E<-1$, density $f(p)$ rises so steeply with
+  $p$ that raising price expands rather than shrinks the cascade band
+  $2D(p)f(p)\gamma$, reversing the screening motive.)
+\end{itemize}
 
 \subsection{Global Closed-Form Benchmark: Exponential Valuations}
 \label{sec:exp}
@@ -646,7 +725,13 @@ Consequently, for \emph{every} such $\gamma>0$:
 Equation~\eqref{eq:exp-foc} shows that the local pricing threshold
 $H_p=\frac{1}{2}$ (from Corollary~\ref{cor:regimes} at $E=1$) is globally
 exact: the sign of $p^\ast(\gamma)-p_0$ depends solely on whether $H$ exceeds
-$1/2$, for every finite complementarity level $\gamma$. Table~\ref{tab:exp}
+$1/2$, for every finite complementarity level $\gamma$. The economic reason is
+transparent from~\eqref{eq:exp-Q}: because a cascade order requires
+\emph{two} valuations to cross the threshold, cascade volume
+$Q_C(p,\gamma)=2\gamma e^{\gamma-2p}$ decays \emph{twice as fast} in price as
+standalone volume $Q_S(p)=2e^{-p}$. Raising price therefore trims cascade
+orders at double the standalone rate, making the defensive screening motive
+proportional to $2H-1$ at every finite $\gamma>0$. Table~\ref{tab:exp}
 confirms every global welfare regime at $q=0.55$ (where the standalone defect
 rate is $R_0=0.450$).\footnote{All numerical tables, worked examples, and
 general-demand verification checks in this paper are deterministically
@@ -655,10 +740,13 @@ reproduced by the accompanying replication script
 equilibrium traverses each region of Figure~\ref{fig:regimes} in exact order:
 classic win--win price cut ($H=0.30$), pricing reversal with win--win welfare
 ($H=0.60$), consumer surplus loss ($H=0.80$), private--social conflict
-($H=0.90\in(5/6,1)$), and universal Pareto deterioration ($H=1.10$). Even for
-large complementarity ($\gamma=1.0$) at $H=1.10$, total welfare falls sharply
-after profit turns slightly positive, while the aggregate return rate surges
-from $45.0\%$ to $52.7\%$.
+($H=0.90\in(5/6,1)$), and universal Pareto deterioration ($H=1.10$). Notably,
+in the final row ($\gamma=1.0$, $H=1.10$), large complementarity triggers such
+a steep defensive price hike ($+0.1981$) that the higher price itself lifts the
+cascade margin $p^\ast-c_C$ back into positive territory, allowing profit to
+turn slightly positive ($+0.0006$)—precisely by pushing consumers and total
+welfare into a deep loss ($-0.0174$ and $-0.0168$) while the aggregate return
+rate surges from $45.0\%$ to $52.7\%$.
 
 \begin{table}[t]
 \centering
@@ -739,15 +827,25 @@ Evaluate $(E,H)$ at the independent optimum $(p_0(q_0),q_0)$.
 \end{enumerate}
 \end{proposition}
 
-Equation~\eqref{eq:dW-endog} cleanly separates the two channels governing social
-welfare. The first term is the fixed-quality effect from
-Proposition~\ref{prop:general}, which is negative in the conflict wedge. The
-second term is the quality-spillover externality on inframarginal consumers:
-because the firm chooses $q$ to equate marginal private profit with marginal
-investment cost ($\Pi_q^\ast=\Phi'$), the envelope theorem implies that
-first-order welfare gains from higher quality flow entirely through consumer
-surplus—both directly via higher fit probability ($\mathrm{CS}_0^\ast/q_0$) and
-indirectly via lower equilibrium prices ($2Dh/[(2-E)q_0]$).
+The economic mechanism in Proposition~\ref{prop:quality} has two reinforcing
+halves. First, in~\eqref{eq:cross-q-g}, complementarity boosts the marginal
+return to quality through two terms: the leading constant $2$ captures the
+\emph{joint-fit dividend}—because cascade orders survive only when both items
+work (probability $q^2$), higher quality raises cascade survival at rate
+$2q$ even when returns are costless ($H=0$)—while the $H$-dependent term
+captures the \emph{return-avoidance and market-expansion dividend} of cutting
+cascade handling losses and lowering the baseline monopoly price $p_0(q)$.
+Second,~\eqref{eq:dW-endog} separates the welfare response into the
+fixed-quality effect from Proposition~\ref{prop:general} (negative in the
+conflict wedge) and a strictly positive \emph{quality-spillover externality}
+on inframarginal buyers: because the firm chooses $q$ to equate marginal
+private profit with marginal investment cost ($\Pi_q^\ast=\Phi'$), the
+envelope theorem implies that first-order welfare gains from higher quality
+flow entirely through consumer surplus—both directly via higher fit
+probability ($\mathrm{CS}_0^\ast/q_0$) and indirectly via lower equilibrium
+prices ($2Dh/[(2-E)q_0]$). In effect, endogenous quality serves as a
+welfare-enhancing \emph{supply-side substitute} for welfare-destroying
+defensive price hikes.
 
 A concrete numerical comparison illustrates how powerful this reversal can be.
 Return to the conflict-wedge row of Table~\ref{tab:exp} under Exponential
@@ -834,7 +932,15 @@ against $r$ yields
 Under free returns ($\tau=0$), the cascade window $[P_C,r)=[p-\gamma,p)$ has
 width $\gamma>0$ for every positive synergy. Under any positive restocking fee
 $\tau>0$, the window shrinks to $\max\{0,\,\gamma-\tau/q^2\}$ and
-\emph{vanishes completely} whenever $\gamma\le\tau/q^2$.
+\emph{vanishes completely} whenever $\tau\ge q^2\gamma$. The intuition for the
+cutoff $\tau=q^2\gamma$ is immediate: consider the most favorable potential
+cascade buyer, whose standalone valuation sits right at $v_2=r=p-\tau$.
+Whether she keeps or returns good~$2$, its standalone value falls short of
+checkout price $p$ by exactly $\tau$, whereas she captures synergy $\gamma$
+only in the joint-fit state $(1,1)$ (probability $q^2$). Her expected net gain
+from ordering good~$2$ is therefore simply $q^2\gamma-\tau$; once
+$\tau\ge q^2\gamma$, no buyer with $v_2<r$ ever orders good~$2$, eliminating
+cascade returns altogether.
 
 \subsection{Equivalence under Independence, Pareto Dominance under Complementarity}
 
@@ -889,9 +995,12 @@ replaces that blunt tax on all purchases with a targeted charge on returned
 items alone. Because the fee prevents marginal synergy buyers from returning
 working items, the seller no longer needs a defensive price hike and instead
 cuts the effective price $P_S^\ast$ (restoring Cournot complementarity pricing
-for $E>0$). Both the avoided reverse-logistics waste and the lower effective
-price flow back to consumers—turning a free-return lose--lose into a strict
-Pareto improvement.
+for $E>0$). Notably, the total welfare gain $\frac{6}{2-E}D^2q^2H$ combines
+the seller's avoided handling waste ($2D^2q^2H$) with the eliminated monopoly
+deadweight loss from defensive pricing ($\frac{2(1+E)}{2-E}D^2q^2H$), and
+therefore grows sharply with pass-through $\rho_c=1/(2-E)$: the more convex
+demand is, the more damaging a free-return mandate becomes and the larger the
+Pareto gain from permitting a modest restocking fee.
 
 \subsection{Global Benchmark and Full Cost Recovery}
 
