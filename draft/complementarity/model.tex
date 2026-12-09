@@ -478,7 +478,8 @@ pass-through rate $\rho_c=1/(2-E)$.
 Let $p^\ast(\gamma)$, $\Pi^\ast(\gamma)$, $\mathrm{CS}^\ast(\gamma)$, and
 $W^\ast(\gamma)=\Pi^\ast(\gamma)+\mathrm{CS}^\ast(\gamma)$ denote equilibrium
 price, profit, consumer surplus, and total social welfare. All evaluations
-below are at $p_0$ (writing $D=D(p_0)$, $\eta=\eta(p_0)$, and $E=E(p_0)$).
+below are at $p_0$ (writing $D=D(p_0)$, $f=f(p_0)$, $\eta=\eta(p_0)$, and
+$E=E(p_0)$).
 
 \begin{proposition}[Local effects of complementarity]\label{prop:general}
 At $\gamma=0$, introducing complementarity shifts the equilibrium price,
@@ -511,24 +512,36 @@ order in which they build the results.
   $m_C(p_0)>0 \iff H<1$—\emph{irrespective of demand curvature $E$}. This is
   why the profit threshold is always $H_\Pi=1$.
 \item \emph{Price trades Cournot internalization against defensive
-  screening.} Complementarity earns extra profit
-  $\Gamma(p)=\gamma\cdot 2D(p)f(p)\,m_C(p)$ from the cascade band, and the
-  seller moves its price by trading off two opposing forces, which
-  \eqref{eq:dp-dg} separates cleanly:
+  screening.} Complementarity adds profit
+  $\Gamma(p)=2D(p)f(p)\gamma\,m_C(p)$, that is, (band size) $\times$ (cascade
+  margin), and the seller adjusts price to account for it. Differentiating at
+  $p_0$ reveals two channels:
+  \[
+    \Gamma'(p_0)=\gamma\Big[\underbrace{2Dfq^2}_{\text{margin }\uparrow}
+    -\underbrace{2(1+E)f^2m_C(p_0)}_{\text{band: shrinks if }E>-1}\Big].
+  \]
+  \emph{The margin channel} ($+2Dfq^2$): there are $2Df\gamma$ cascade units,
+  and a higher price raises the margin on each by $q^2$; this force always
+  favors a higher price. \emph{The band channel}: a higher price shrinks the
+  band by $2(1+E)f^2\gamma$ units (whenever $E>-1$), and each unit lost was
+  worth its margin $m_C(p_0)$—so this force favors a \emph{lower} price while
+  cascade units are profitable ($m_C(p_0)>0$, i.e.\ $H<1$) and a \emph{higher}
+  price once they lose money ($H>1$). Substituting
+  $m_C(p_0)=\frac{q^2D}{f}(1-H)$ gives the net response
   \[
     \left.\frac{dp^\ast}{d\gamma}\right|_{\gamma=0}
-    = \underbrace{-\,Dq\,\frac{E}{2-E}}_{\text{Cournot internalization}}
-    + \underbrace{Dq\,\frac{(1+E)H}{2-E}}_{\text{defensive screening}}.
+    =\frac{Dq}{2-E}\bigl[(1+E)H-E\bigr]
+    =\underbrace{-\,\frac{DqE}{2-E}}_{\text{Cournot}}
+    +\underbrace{\frac{Dq(1+E)H}{2-E}}_{\text{screening}}.
   \]
-  \emph{Cournot internalization} is the entire effect when returns are free
-  ($H=0$): a price cut widens the cascade band, whose size moves with price at
-  rate $(Df)'=-(1+E)f^2$, so the seller cuts price under convex demand
-  ($E>0$), leaves it unchanged under linear demand ($E=0$), and raises it under
-  concave demand ($E<0$). \emph{Defensive screening} switches on only when
-  returns are costly ($H>0$) and is positive whenever $E>-1$: because a higher
-  price narrows the band, the seller gains a separate motive to raise price and
-  economize on reverse-logistics costs. This force grows with the burden $H$
-  and can overturn the Cournot price cut.
+  The first term is the whole effect with free returns ($H=0$): the seller cuts
+  price under convex demand ($E>0$), leaves it at $p_0$ under linear demand
+  ($E=0$), and raises it under concave demand ($E<0$). The second term is
+  everything proportional to the return burden $H$, the \emph{screening} force:
+  costlier returns depress the cascade margin $m_C(p_0)$, weakening (and, for
+  $H$ past $E/(1+E)$, reversing) the seller's incentive to protect the band
+  with a low price. Since price is the seller's only lever on band size, costly
+  returns push it up and can overturn the Cournot price cut.
 \item \emph{A defensive price hike is pure social deadweight loss}, not a
   transfer from buyers to the firm. Begin with the case (the relevant one when
   $H$ is large) in which complementarity raises the price. Consumers then pay
