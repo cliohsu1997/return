@@ -514,53 +514,44 @@ order in which they build the results.
 \item \emph{Price trades Cournot internalization against defensive
   screening.} Complementarity adds profit
   $\Gamma(p)=2D(p)f(p)\gamma\,m_C(p)$, i.e.\ (band size) $\times$ (cascade
-  margin). Since the equilibrium price solves $\Pi_p(p^\ast,\gamma)=0$, the
-  implicit function theorem gives
-  \[
-    \left.\frac{dp^\ast}{d\gamma}\right|_{\gamma=0}
-    =-\frac{\Pi_{p\gamma}(p_0,0)}{\Pi_{pp}(p_0,0)},
-    \qquad \Pi_{pp}(p_0,0)=-2fq(2-E)<0,
-  \]
-  where $\Pi_{p\gamma}(p_0,0)\equiv\partial_p\Gamma_0(p_0)$ is the extra
-  marginal profit that complementarity creates per unit of price. Writing
-  $\Gamma_0(p)\equiv\Gamma(p)/\gamma=2D(p)f(p)m_C(p)$ for profit per unit of
-  complementarity, differentiating gives two channels:
+  margin). Since the equilibrium price solves $\Pi_p(p^\ast,\gamma)=0$ and
+  $\Pi_{pp}(p_0,0)=-2fq(2-E)<0$, the implicit function theorem gives
+  $\frac{dp^\ast}{d\gamma}|_0=-\Pi_{p\gamma}(p_0,0)/\Pi_{pp}(p_0,0)$: price
+  moves in the same direction as $\Pi_{p\gamma}(p_0,0)=\partial_p\Gamma_0(p_0)$,
+  the extra marginal profit that complementarity creates per unit of price
+  (with $\Gamma_0(p)=\Gamma(p)/\gamma$), scaled by the pass-through factor
+  $1/(2-E)$. That marginal profit has two terms,
   \[
     \Pi_{p\gamma}(p_0,0)=
     \underbrace{2Dfq^2}_{\text{margin }\uparrow}
-    \;-\;\underbrace{2(1+E)f^2m_C(p_0)}_{\text{band: shrinks if }E>-1}.
+    \;-\;\underbrace{2(1+E)f^2m_C(p_0)}_{\text{band: shrinks if }E>-1},
   \]
-  Dividing by $-\Pi_{pp}=2fq(2-E)$ (the pass-through scaling) converts each
-  channel into a price response. The \emph{margin channel} contributes
-  $+\frac{Dq}{2-E}$: a higher price raises by $q^2$ the margin on each of the
-  $2Df\gamma$ cascade units. The \emph{band channel} contributes
+  which dividing by $2fq(2-E)$ turns into two price responses. The \emph{margin
+  channel} contributes $+\frac{Dq}{2-E}$: a higher price earns $q^2$ more on
+  each of the $2Df\gamma$ cascade units. The \emph{band channel} contributes
   $-\frac{(1+E)Dq}{2-E}(1-H)$: a higher price shrinks the band by
-  $2(1+E)f^2\gamma$ units, each worth its margin $m_C(p_0)$. Using
-  $1-(1+E)(1-H)=-E+(1+E)H$, the two channels sum to
+  $2(1+E)f^2\gamma$ units, each worth its margin $m_C(p_0)$.
+
+  The net effect hinges on their relative size, which reads off directly at
+  $H=0$: there the band magnitude $2(1+E)f^2m_C(p_0)$ equals $(1+E)$ times the
+  margin magnitude $2Dfq^2$ (using $m_C(p_0)=q^2D/f$). The band channel
+  therefore dominates exactly when $E>0$, and the seller cuts price—the classic
+  Cournot complementarity price cut; at $E=0$ the two cancel and price is
+  unchanged, while at $E<0$ margin extraction dominates and the seller raises
+  price. In closed form,
   \[
     \left.\frac{dp^\ast}{d\gamma}\right|_{\gamma=0}
     =\frac{Dq}{2-E}\bigl[(1+E)H-E\bigr]
     =\underbrace{-\,\frac{DqE}{2-E}}_{\text{Cournot}}
     +\underbrace{\frac{Dq(1+E)H}{2-E}}_{\text{screening}}.
   \]
-  The two groupings answer different questions. The \emph{Cournot} term is the
-  two channels' $H$-independent parts, $\frac{Dq}{2-E}[1-(1+E)]$, and is the
-  entire effect under free returns ($H=0$). Its sign is set by how the two
-  channels' magnitudes compare: the margin channel has magnitude $2Dfq^2$,
-  while the band channel has magnitude $2(1+E)f^2m_C(p_0)$, which at $H=0$
-  (where $m_C(p_0)=q^2D/f$) is exactly $(1+E)$ times the margin channel. The
-  band therefore outweighs the margin precisely when $1+E>1$, i.e.\ $E>0$.
-  Hence the seller cuts price under convex demand ($E>0$): the near-threshold
-  density is thickest at low prices, so a price cut broadens the band by more
-  than the margin it forgoes—the classic Cournot complementarity price cut.
-  Under linear demand ($E=0$) the band channel is exactly as large as the
-  margin channel and the two cancel (no price change), and under concave
-  demand ($E<0$) the band channel is smaller, so margin extraction dominates
-  and the seller raises price. The \emph{screening} term is exactly the
-  $H$-dependent part of the band channel, $+\frac{(1+E)Dq}{2-E}H$: costlier
-  returns depress the cascade margin, so the seller stops protecting the band
-  with a low price and instead raises price to shrink it. This force overturns
-  the Cournot price cut once $H>E/(1+E)$.
+  The two labels merely regroup these channels: the \emph{Cournot} term collects
+  their $H$-independent parts, $\frac{Dq}{2-E}[1-(1+E)]$ (the whole $H=0$
+  effect), while the \emph{screening} term is the $H$-dependent part of the band
+  channel, $+\frac{(1+E)Dq}{2-E}H$. Costlier returns depress the cascade margin
+  $m_C(p_0)$, so the band stops being worth protecting with a low price; the
+  seller instead raises price to shrink it, overturning the Cournot price cut
+  once $H>E/(1+E)$.
 \item \emph{A defensive price hike is pure social deadweight loss}, not a
   transfer from buyers to the firm. Begin with the case (the relevant one when
   $H$ is large) in which complementarity raises the price. Consumers then pay
